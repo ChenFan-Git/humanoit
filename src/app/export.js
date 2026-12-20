@@ -25,7 +25,7 @@ export function measurements(ctx){
   for(const row of measurementRows(ctx))
     rows.push([row.group,row.label,row.unit,row.target,row.fitted,row.value,row.min,row.max,row.readOnly])
   // Excel needs the byte order mark to read Chinese labels.
-  return '\ufeff'+rows.map(r=>r.map(v=>quote(typeof v==='boolean'?v?'是':'否':typeof v==='string'?zh(v):v)).join(',')).join('\r\n')+'\r\n'
+  return '\ufeff'+rows.map(r=>r.map(v=>quote(typeof v==='boolean'?zh(v?'Yes':'No'):typeof v==='string'?zh(v):v)).join(',')).join('\r\n')+'\r\n'
 }
 export async function exportAsset(ctx,kind,save=download){
   if(!isCharacterFile(kind)&&!['glb','obj','assembly','animation','game','csv','maps','faceMaps'].includes(kind))

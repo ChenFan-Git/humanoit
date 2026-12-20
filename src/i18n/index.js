@@ -4,6 +4,8 @@
 // English names internally. This module only changes what the page shows: it
 // watches the DOM and swaps known English text for the Chinese dictionary.
 // An unknown string stays in English instead of breaking a control.
+// The language setting in src/app/i18n turns it on and off, so the page can
+// return to the original text at any time.
 import dictionary from './zh-CN.json'
 
 const {exact,patterns,heads,words}=dictionary
@@ -78,7 +80,7 @@ function compose(text,depth){
 function split(text,depth){
   // A list of names ("Sheer tights, Satin garter"), only when all are known.
   if(text.includes(', ')){
-    const names=text.split(', ').map(lookup)
+    const names=text.split(', ').map(name=>lookup(name)??compose(name,depth+1))
     if(names.every(name=>name!=null))return names.join('、')
   }
   // "Saved · 3 mm" and multi-sentence help reuse the dictionary piece by piece.
@@ -159,7 +161,8 @@ function translated(text,depth=0){
 // "33.94 in" is a length. "Step 2 in the list" is not.
 const inches=/(\d) ?in(?=$|\s*[·,，、)）/×]|\s*[\u3400-\u9fff])/g
 
-export function zh(source){
+// Translate whatever the language setting is. Use zh() for text on the page.
+export function chinese(source){
   if(typeof source!=='string'||!letters.test(source))return source
   const known=cache.get(source)
   if(known!==undefined)return known
@@ -176,36 +179,53 @@ export function zh(source){
   return out
 }
 
+let active=false
+export const zh=text=>active?chinese(text):text
+
 // English and Chinese words both find a control.
 export const searchable=text=>text+' '+zh(text)
 
 const attributes=['title','aria-label','placeholder','alt','aria-description','aria-valuetext','aria-roledescription','label','data-tooltip']
 const skip='script,style,noscript,textarea,code,pre,[contenteditable]:not([contenteditable=false]),[translate=no]'
-const shown=new WeakMap()
+
+// The original and the displayed text of every node this module has changed.
+// A live status may be replaced at any time, so an entry only counts while the
+// node still shows its translation.
+const texts=new WeakMap(),labels=new WeakMap()
+
+// The text the editor itself wrote into an element.
+export function sourceText(element){
+  let out=''
+  const walk=document.createTreeWalker(element,NodeFilter.SHOW_TEXT)
+  while(walk.nextNode()){
+    const node=walk.currentNode,known=texts.get(node)
+    out+=known?.shown===node.nodeValue?known.source:node.nodeValue
+  }
+  return out
+}
 
 function textNode(node){
   const text=node.nodeValue
-  if(!text||shown.get(node)===text||!letters.test(text))return
+  if(!text||texts.get(node)?.shown===text||!letters.test(text))return
   const parent=node.parentElement
   if(!parent||parent.closest(skip))return
   const value=zh(text)
   if(value===text)return
   // An option without a value attribute uses its text as the value.
   if(parent.localName==='option'&&!parent.hasAttribute('value'))parent.setAttribute('value',parent.text)
-  shown.set(node,value)
+  texts.set(node,{source:text,shown:value})
   node.nodeValue=value
 }
 
-const labels=new WeakMap()
 function attribute(el,name){
   const text=el.getAttribute(name)
   if(!text||!letters.test(text))return
   let known=labels.get(el)
-  if(known?.[name]===text)return
+  if(known?.[name]?.shown===text)return
   const value=zh(text)
   if(value===text)return
   if(!known)labels.set(el,known={})
-  known[name]=value
+  known[name]={source:text,shown:value}
   // Stylesheets and tools can still address a control by its original label.
   if(name==='aria-label')el.setAttribute('data-label-en',text)
   el.setAttribute(name,value)
@@ -222,20 +242,27 @@ function tree(root){
   }
 }
 
-function observe(doc){
-  new MutationObserver(records=>{
-    for(const r of records){
-      if(r.type==='childList')for(const node of r.addedNodes)tree(node)
-      else if(r.type==='characterData')textNode(r.target)
-      else if(!r.target.closest('[translate=no]'))attribute(r.target,r.attributeName)
+function restore(root){
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT)
+  for(let node=root;node;node=walk.nextNode()){
+    const known=node.nodeType===3?texts.get(node):labels.get(node)
+    if(!known)continue
+    if(node.nodeType===3){
+      if(node.nodeValue===known.shown)node.nodeValue=known.source
+      texts.delete(node)
+    }else{
+      for(const name in known)if(node.getAttribute(name)===known[name].shown)node.setAttribute(name,known[name].source)
+      node.removeAttribute('data-label-en')
+      labels.delete(node)
     }
-  }).observe(doc,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes})
-  tree(doc.documentElement)
+  }
 }
 
-if(typeof document!=='undefined'){
-  document.documentElement.lang='zh-CN'
-  observe(document)
+let observer,wrapped=false
+// Dialogs and canvas labels have no DOM to watch.
+function wrap(){
+  if(wrapped)return
+  wrapped=true
   for(const name of ['confirm','alert','prompt']){
     const native=window[name]
     window[name]=(message,...rest)=>native.call(window,zh(message),...rest)
@@ -243,4 +270,24 @@ if(typeof document!=='undefined'){
   const draw=CanvasRenderingContext2D.prototype.fillText
   CanvasRenderingContext2D.prototype.fillText=function(text,...rest){return draw.call(this,zh(String(text)),...rest)}
   window.__humanoitMissingChinese=()=>[...misses]
+}
+
+export function showChinese(on){
+  if(on===active)return
+  active=on
+  if(!on){
+    observer.disconnect()
+    restore(document.documentElement)
+    return
+  }
+  wrap()
+  observer??=new MutationObserver(records=>{
+    for(const r of records){
+      if(r.type==='childList')for(const node of r.addedNodes)tree(node)
+      else if(r.type==='characterData')textNode(r.target)
+      else if(!r.target.closest('[translate=no]'))attribute(r.target,r.attributeName)
+    }
+  })
+  observer.observe(document,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes})
+  tree(document.documentElement)
 }

@@ -39,7 +39,7 @@ description: 通过本地 MCP 工具查看并控制已配对的 Humanoit 编辑�
 
 ### 完成面部
 
-阅读 `humanoit://fitting`、`humanoit://face`、`humanoit://tripo` 和 `humanoit://wizard` 中的“头部”流程。专家的第一次审核只是开始。肖像专家必须把实际拟合贯彻到测量表面、眼睛、嘴唇、眉毛、皮肤、颈部和表情。在 `humanoit_head_overview` 中带上 `wizardId`，以便在“头部”节点中显示网格。在 `humanoit_fit_head` 中使用七个标记，并同时启用 `guardMotion` 和 `refine`。应用前检查预览。随后执行本地的 `fitPortrait` 各阶段，并进行同条件视图对比。把 `triptych`、`eyes` 和 `lips` 作为单独的“头部”辅助渲染发布。
+阅读 `humanoit://fitting`、`humanoit://face`、`humanoit://tripo` 和 `humanoit://wizard` 中的“头部”流程。专家的第一次审核只是开始。肖像专家必须把实际拟合贯彻到测量表面、眼睛、嘴唇、眉毛、皮肤、颈部和表情。在 `humanoit_head_overview` 中带上 `wizardId`，以便在“头部”节点中显示网格。在 `humanoit_fit_head` 中使用七个标记，并同时启用 `guardMotion` 和 `refine`。应用前检查预览。随后执行本地的 `fitPortrait` 各阶段，并进行同条件视图对比。把 `triptych`、`eyes` 和 `lips` 作为单独的“头部”辅助渲染发布。完整的无发扫描要请求 `intensive:true`，并检查头顶、后脑、带遮罩的体积、三角形中心和 42 视图的 scan-orbit 热力图。两个方向都要比较 orbit.before 和 orbit.after。编辑之后，用同一个 overviewId 调用 humanoit_verify_head 做只读复查，坐标系恢复方法见 humanoit://face。检查 `posture` 控件，并用 `headFrame` 配准配对图。形状使用 `fitPortrait` 的 `lip-shape` 阶段，颜色用 `lips` 单独处理。请求审核之前，同一张“头部”预览必须先后得到独立评审和负责人的 `headVerdict` PASS。准确的字段见 `humanoit://wizard`。
 
 <a id="custom-garments-belong-to-this-project"></a>
 

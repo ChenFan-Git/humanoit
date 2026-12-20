@@ -15,8 +15,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Humanoit 中文版启动器")]
 [assembly: AssemblyProduct("Humanoit 中文版")]
 [assembly: AssemblyDescription("启动本机的 Humanoit 编辑器和 Companion")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.0.2")]
+[assembly: AssemblyFileVersion("1.1.0.2")]
 
 static class Program {
   const string Id = "Local\\HumanoitZhLauncher";
@@ -72,10 +72,13 @@ class Launcher : Form {
     open.Click += delegate { if (failure != null) Show(log); else OpenEditor(); };
     Style(quit, "停止并退出", 156, Color.FromArgb(58, 52, 47), ForeColor);
     quit.Click += delegate { Close(); };
-    var help = new LinkLabel { Text = "使用说明", AutoSize = true, Location = new Point(340, 156),
+    var help = new LinkLabel { Text = "使用说明", AutoSize = true, Location = new Point(332, 146),
       LinkColor = Color.FromArgb(223, 147, 116), ActiveLinkColor = Color.White };
     help.LinkClicked += delegate { Show(Path.Combine(root, "使用说明.html")); };
-    Controls.AddRange(new Control[] { status, detail, open, quit, help });
+    var official = new LinkLabel { Text = "官方编辑器", AutoSize = true, Location = new Point(332, 169),
+      LinkColor = help.LinkColor, ActiveLinkColor = Color.White };
+    official.LinkClicked += delegate { Show("https://humanoit.dev/"); };
+    Controls.AddRange(new Control[] { status, detail, open, quit, help, official });
 
     Shown += delegate { Start(); };
     FormClosing += OnClosing;
@@ -142,7 +145,7 @@ class Launcher : Form {
         url = address;
         status.Text = "正在运行";
         detail.Text = "使用编辑器时请保持此窗口打开（可以最小化）。\n" +
-          "首次使用：点“新建项目”→“连接”→“允许连接”，再按提示下载角色文件（约 186 MB）。";
+          "首次使用：点“新建项目”→“连接”→“允许连接”，再按提示下载角色文件（约 185 MB）。";
         open.Enabled = true;
         OpenEditor();
       });

@@ -61,6 +61,12 @@ The editor applies a preset’s recommended fill when you choose it. Change it a
 
 Use **Anime face rig** in the viewport settings to switch between the illustrated and standard head within Anime. The illustrated head and grouped hair are preview effects. **Export → Viewport image** captures the visible style. Mesh exports use the underlying character geometry and native head.
 
+### Keep a gaze point while posing
+
+Under **Eyes → Motion → World target**, enter X, Y and Z in centimetres in the character's scene (Y up), or copy the current camera position once. Choose **Hold target**. Orbit the camera or turn the head in **Pose**: the point stays put. Static body and pose edits re-aim the eyes on release. Change coordinates and choose **Update target** to move it.
+
+The two eyes share an approximate direction, not separate near-focus angles. The panel reports travel limits; if a pose puts the point behind the face, the last gaze stays in place. **Release** keeps that expression. Editing gaze manually, undoing or loading a project releases the point. Only the ordinary eye pose is saved. Idle and cursor motion remain independent preview effects.
+
 ## Shape a face in three views
 
 Choose **Hair → Hairstyle → Shadow Blonde · Layered Waves** and preview **Smile** in **Face → Expression**. Open **Face → Precision → Points → Contour**. Select **Upper cheek · L** with **Mirror** on, then drag the point. Hold <kbd>Shift</kbd> to adjust depth. Keep the camera still and switch shading below the viewport.
@@ -81,6 +87,12 @@ Each stroke is one **Undo** step. Press <kbd>Esc</kbd> during a stroke to cancel
 
 The brush edits the neutral face beneath expressions. It respects pinned points and protects the lip opening, eyelids and neck attachment. The edits travel with the project and face preset. Save normally after checking the surface in **Clay** and **Studio**.
 
+## Hold a limb against a surface
+
+In **Pose → Skeleton → Support locks**, choose a hand, knee or foot and the side of a horizontal or vertical plane. Leave the level blank to hold its current skin contact, or enter a model coordinate in millimetres. Choose **Hold on plane**. A new lock on the same limb replaces the previous one.
+
+After a pose gesture the solver adjusts joint angles without stretching bones. The limb can slide along the plane. Check the remaining error: the floor, joint reach and other supports may prevent an exact fit. These temporary locks are for pose editing, not playback. **Release all** keeps the resulting pose. Resetting or switching poses, undo and reopening a project clear the locks. Only the resulting pose is saved.
+
 ## Fit a pair of hands
 
 On a character using the installed character package, open **Hands → Shape → Hand identity**. Choose **Tapered almond** on one side or both. Turn on **Include finger pose** to transfer the gesture too. To inspect the paired pose under its own lighting, choose **Open crossed hands study**. The editor keeps your current project open and adds a new Petite project tab. A standard camera view leaves the portrait crop.
@@ -92,6 +104,12 @@ On a character using the installed character package, open **Hands → Shape →
 5. After changing the pose or free edge, use **Hands → Measure → Check nail overlap**. This checks raised plates against one another and the character's skin, excluding each plate's own finger. It reports intersections in the current pose and leaves the geometry unchanged.
 
 **Save current** in the hand library stores a reusable identity on this site. Use **Save project** to keep the arms, camera, light rig and complexion with the hands. The optional Soft Porcelain skin is installed separately through **Settings → Integrations → Packages**.
+
+## Check a pose for contact
+
+In **Pose → Skeleton → Contact inspector**, pick a hand, forearm, thigh or foot. Check against a horizontal support (height in millimetres above the floor) or another region. Enable **Recheck after pose edits** to repeat the check on release. It measures the posed skin, not clothing or a motion preview, and never moves the character.
+
+The support reading uses the lowest point. Region checks use skin weights to select patches, test triangle crossings and sample vertex-to-face distances on both sides. A gap can overestimate edge-to-edge clearance. Overlap is an estimate near the surface, not how far to move a whole limb. A crossing can have no measurable vertex depth. Check the pose from the side too.
 
 ## Paint a streak of color
 
@@ -115,6 +133,12 @@ The loop interpolates between 50 poses. The sweater runs on the CPU. Pattern gar
 Humanoit keeps up to 512 MiB of assembled standing previews and 160 MiB of native cloth results in IndexedDB. Use the same browser profile, host and port to reuse the cache. Clearing site data or changing solver versions can require another bake.
 
 </details>
+
+## Transfer a pose to another body
+
+In **Pose → Preview → Transfer pose**, choose **Copy pose** on an editable static pose. Open another body in the same editor and choose **Fit to this body**. Undo restores the previous pose. The temporary clipboard lasts until you clear it or reload the page. It copies pose controls, not the source character's face, digit shape or wardrobe.
+
+The fit tracks the closest hand contact within 8 mm of the torso or thighs and feet within 8 mm of the floor. A material point can move with the receiving surface. The reported error combines those anchors; it is not a check for all overlaps. Inspect fingers and both profiles. It does not transfer captured rig offsets, solve fabric or match another character in the scene.
 
 ## Save, rig and export
 

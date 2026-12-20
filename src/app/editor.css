@@ -383,8 +383,10 @@ button.danger{color:#ed8a7e}button.primary.danger{background:#ae3755;color:white
 @container stage (max-width:670px){
  .stage :is(.show-clothes,.show-hair){font-size:0;gap:0;margin:0 3px}
  .stage :is(.show-clothes,.show-hair) .tlabel:after{font-size:11px;margin-left:4px}
- .show-clothes .tlabel:after{content:"服装"}
- .show-hair .tlabel:after{content:"头发"}
+ .show-clothes .tlabel:after{content:"Clothes"}
+ .show-hair .tlabel:after{content:"Hair"}
+ :lang(zh-CN) .show-clothes .tlabel:after{content:"服装"}
+ :lang(zh-CN) .show-hair .tlabel:after{content:"头发"}
 }
 @container stage (max-width:610px){
  .stage-right .snap,.cam-selector>.ic:first-child{display:none}

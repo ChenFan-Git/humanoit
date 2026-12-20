@@ -2,6 +2,8 @@
 
 当形状已经足够像、可以评判外观，或者同一份几何换了光照就显得不对时，使用 [portrait-style](../../../scripts/fit/portrait-style.mjs)。该对比在隔离的本地 Chrome 会话中运行，以 Petite 起始模板为基础，头发隐藏。每一行都有一个可导入的私有项目。用户的编辑器、项目和资源库不受影响。
 
+向导的 `fitPortrait` 把 `lip-shape`（只改形状）与 `lips`（只改表面）分开。这个私有命令行工具在 `lip-shape` 试验中同时处理两者。采用胜出的形状之前，请单独比较色调。
+
 ## 选择输入
 
 - 新的拟合，使用[第一轮候选](../../humanoit-fitting/references/first-pass.md#portrait-with-a-private-head-mesh)的 JSON。编辑器需要本地 Creator 资源包和开发 URL。自动拟合必须有一张取景合格、只含一个人的正面裁切图。用第二张照片检查侧面。

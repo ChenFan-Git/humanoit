@@ -2,33 +2,36 @@
 
 <p align="center">在浏览器里捏 3D 角色：脸型、发型、穿搭、姿势、表情。<br>解压，双击，就能启动。</p>
 
-> **这是非官方的简体中文修改版。** 原项目是 [azakhary/humanoit](https://github.com/azakhary/humanoit)，作者 Avetis Zakharyan。原作者没有参与、也没有认可这个版本。中文版的问题请在本仓库反馈，不要去打扰原作者。英文原版说明见 [README.md](../README.md)。
+> **这是非官方的简体中文整合版。** 官方编辑器在 **[humanoit.dev](https://humanoit.dev/)**，打开网页就能用，功能也最新。原项目是 [azakhary/humanoit](https://github.com/azakhary/humanoit)，作者 Avetis Zakharyan。原作者同意这个版本使用 Humanoit 的名称、标志和界面图片，但没有参与制作。中文版的问题请在本仓库反馈，不要去打扰原作者。英文原版说明见 [README.md](../README.md)。
 
 <p align="center"><img src="../docs/zh-CN/images/overview.webp" width="70%" alt="中文版编辑器：左侧是服装面板，右侧是穿毛衣和格子裙的 3D 角色"></p>
 
 ## 和原版有什么不同
 
-| | 原版 | 中文整合版 |
+| | 官方版 | 中文整合版 |
 | --- | --- | --- |
-| 界面和教程 | 英文 | 简体中文，7500 多条译文，包括报错提示 |
-| 启动方式 | 安装 Node.js，在终端运行命令 | Windows 上解压后双击 EXE |
-| 运行环境 | 自己准备，或由 Companion 下载 | Node.js 和 Python 已经打包在内 |
-| 项目文件 | `.humanoit` | 格式相同 |
+| 使用方式 | 打开 [humanoit.dev](https://humanoit.dev/)，或用命令行在本机运行 | Windows 上解压后双击 EXE，在本机运行 |
+| 版本 | 1.2.0，持续更新 | 以 1.1.0 之后、仍可在本机独立运行的版本为基础，加入了部分后续更新 |
+| 中文 | 可在设置中切换，覆盖常用面板 | 默认中文，7600 多条译文，包括专业工具、报错和 AI 助手说明，也能切回英文 |
+| 中文教程 | 快速入门一页 | 11 篇，随包附带 |
+| 运行环境 | 网页版不需要，本机运行要准备 Node.js | Node.js 和 Python 已经打包在内 |
 
-<p align="center"><img src="../docs/zh-CN/images/compare.webp" width="80%" alt="同一个面部面板的英文原版和中文版对比"></p>
+想用最新功能，请选官方版。想在自己电脑上运行、看中文教程，可以用这个版本。
+
+<p align="center"><img src="../docs/zh-CN/images/compare.webp" width="80%" alt="同一个面部面板的英文和中文界面"></p>
 
 ## 下载和启动
 
-1. 打开本仓库首页右侧的 **Releases**，下载 `Humanoit-zh-CN-v1.1.0-Windows-x64.zip`。
+1. 打开本仓库首页右侧的 **Releases**，下载 `Humanoit-zh-CN-v1.1.0-r2-Windows-x64.zip`。
 2. **完整解压**到较短的路径，例如 `D:\Humanoit`。
 3. 双击 **启动 Humanoit 中文版.exe**，几秒后会用 Chrome 或 Edge 打开编辑器。
-4. 第一次使用时点 **新建项目 → 连接 → 允许连接**，阅读条款后下载角色文件，最多约 186 MB。
+4. 第一次使用时点 **新建项目 → 连接 → 允许连接**，阅读条款后下载角色文件，最多约 185 MB。
 
 <p align="center"><img src="../docs/zh-CN/images/launcher.webp" width="436" alt="启动器窗口，显示“正在运行”"></p>
 
 需要 64 位 Windows 10 或 11，以及桌面版 Chrome 或 Edge。启动器没有购买代码签名证书，Windows 可能会弹出提醒，请先确认文件来自本仓库。
 
-第一次启动时，程序会从原作者网站 humanoit.dev 下载约 4 MB 的界面图片。角色文件来自 Epic Games 等发布方，按条款不能转发。这两类文件都不在压缩包里，由每个人的电脑直接下载。完整说明见 [使用说明](../docs/zh-CN/使用说明.md)。
+角色文件来自 Epic Games 等发布方，按条款不能转发，所以不在压缩包里，由每个人的电脑直接下载。完整说明见 [使用说明](../docs/zh-CN/使用说明.md)。
 
 ## 能做什么
 
@@ -61,8 +64,13 @@ npm run package:zh-cn
 
 压缩包会生成在 `output/portable`。各个文件的作用见 [portable/README.md](../portable/README.md)。
 
+## 致谢
+
+- [Avetis Zakharyan](https://github.com/azakhary) 和 [Humanoit 贡献者](https://github.com/azakhary/humanoit/graphs/contributors)：编辑器本身，以及这一版加入的新功能
+- 官方简体中文界面的译者 [@trsoliu](https://github.com/trsoliu)（[#17](https://github.com/azakhary/humanoit/pull/17)）和 [@HYQ-MSY](https://github.com/HYQ-MSY)（[#51](https://github.com/azakhary/humanoit/pull/51)）：语言切换功能和官方译文
+
 ## 许可
 
 Humanoit 的原创代码和文档使用 [MIT 许可证](../LICENSE)，版权归 Avetis Zakharyan 和 Humanoit 贡献者所有。这里新增的翻译和启动程序同样使用 MIT 许可证。
 
-原项目的模型、数据、美术素材和品牌**不在** MIT 许可范围内，第三方组件也有各自的条款，详见 [LICENSES.md](../LICENSES.md) 和它的 [中文参考译文](../docs/zh-CN/许可清单译文.md)。
+原项目的模型、数据、美术素材和品牌**不在** MIT 许可范围内。原作者同意这个版本使用 Humanoit 的名称、标志和自有界面图片（[Issue #47](https://github.com/azakhary/humanoit/issues/47)）。第三方组件也有各自的条款，详见 [LICENSES.md](../LICENSES.md) 和它的 [中文参考译文](../docs/zh-CN/许可清单译文.md)。

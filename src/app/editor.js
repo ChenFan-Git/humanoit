@@ -9,6 +9,7 @@ import {measurementPreview} from './measurement-preview.js'
 import {bindControl} from './control-properties.js'
 import {markerProperties} from './selection-properties.js'
 import {posing} from './pose-gizmo.js'
+import {applySupports} from './support-locks.js'
 import {jointProperties} from './parts.js'
 import {clothingWorkspace} from '../clothing/workspace.js'
 import {getAsset,cacheClothPreview} from './storage.js'
@@ -18,6 +19,8 @@ import {identityKey,isRigged,checkRig,lockMessage} from '../rig/schema.js'
 import {resetPoint,restoreTab} from './reset.js'
 import {eyePresets,checkedPair} from '../portrait/creator-eyes.js'
 import {eyePlayback} from '../app/eye-playback.js'
+import {aimAtTarget} from './gaze-target.js'
+import {gazeChanged} from '../posing/gaze-target.js'
 import {dynamics,isLab} from './dynamics.js'
 import {footLift} from './foot-lift.js'
 import {motionPlayback} from './motion.js'
@@ -168,7 +171,10 @@ const ctx={
     if(first)ctx.pending=ctx.checkpoint()
     const end=phase!=='drag',{panel,measure,resetFit,scene=true,range,fit}=options
     try{
+      const goal=ctx.gazeGoal
       write(ctx.s)
+      // Gaze edits can come from Eyes, Expression, Precision or the raw rig.
+      if(goal&&goal===ctx.gazeGoal&&gazeChanged(ctx.pending.s.head,ctx.s.head))ctx.gazeGoal=null
       if(isRigged(ctx.pending.s)&&identityKey(ctx.s)!==identityKey(ctx.pending.s)){
         ctx.s=ctx.pending.s;ctx.pending=null
         ctx.panel(true);ctx.repaint();ctx.notify(lockMessage)
@@ -232,6 +238,8 @@ const ctx={
         }
       }
       const adjust=end&&(range||measure||ctx.rebounds)
+      if(scene&&end&&pose&&ctx.supports?.size)applySupports(ctx)
+      if(scene&&end&&ctx.gazeGoal&&(pose||ctx.tab==='Body'||ctx.s.pose!==ctx.pending.s.pose))aimAtTarget(ctx)
       if(scene)ctx.draw(!!fit,measure&&!resetFit,adjust,bodyEditing,options.blendPreview)
       else if(adjust)ctx.cachedBounds=ctx.rangeTable()
       // A slider release is another solve. Preserve its result even after
@@ -258,10 +266,12 @@ const ctx={
     ctx.error(err)
   },
   async setup(state,{fit=true,restore=false,id,origin,tab,sub,keep=false,newProject=false,fresh=false,assistantSignal}={}){
+    ctx.supports?.clear()
     ctx.bodyPreview=null;ctx.measurements.cancel()
     ctx.footLift.cancel(false)
     ctx.beforeFootTests=null
     ctx.footCloseUp=null
+    ctx.gazeGoal=null
     if(newProject){
       ctx.resumeDynamic=null
       if(ctx.assistant.enabled&&!ctx.assistant.openingProject(assistantSignal))ctx.assistant.leaveProject()
@@ -566,6 +576,7 @@ const ctx={
     if(ctx.tab!=='Hands'||!ctx.isolatedHands)ctx.focus(ctx.tab.toLowerCase())
   },
   setPose(id){
+    ctx.supports?.clear()
     ctx.motion.stop(false)
     const reframePair=ctx.isolatedHands&&(id!==ctx.s.pose||ctx.s.poseOffsets||ctx.s.poseGround!=null)
     ctx.edit(s=>{
@@ -780,7 +791,7 @@ function refreshAccessories(){
 }
 window.addEventListener('humanoit-accessories-changed',refreshAccessories)
 window.addEventListener('humanoit-library-installed',()=>{
-  if(ctx.tab==='Face'||ctx.tab==='Hair')ctx.panel(true)
+  if(ctx.tab==='Face'||ctx.tab==='Hair'||ctx.tab==='Feet')ctx.panel(true)
   else refreshAccessories()
 })
 bindDialogs(ctx)
@@ -830,7 +841,7 @@ export async function start(choice){
       (params.has('preset')?params.get('study'):preview?.study??draft?.study)==='footsie'
     if(footStudy){
       try{await (await import('./footsie-profile.js')).footsieStudy(state)}
-      catch{warning='Footsie 2 needs the local foot profile in Settings → Integrations → Packages.'}
+      catch{warning='Download both Footsie 2 packages in Settings → Integrations → Packages.'}
     }
     const tryOn=!footStudy&&!study&&!choice&&!requestedFile&&engine==='epic'&&
       starter.bodies.some(body=>body.id===key)&&starter.garments.some(g=>g.id===garment)

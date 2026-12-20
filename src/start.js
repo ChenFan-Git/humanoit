@@ -1,4 +1,3 @@
-import './i18n/index.js'
 import {startUsage} from './platform/web/usage.js'
 
 // Check for the licensed local pack before evaluating any dependent modules.
@@ -11,6 +10,8 @@ const entries={
 }
 async function start(){
   const entry=document.querySelector('#app[data-entry]').dataset.entry
+  const {initLocale}=await import('./app/i18n/editor-locale.js')
+  await initLocale()
   const web=import.meta.env.MODE==='web'
   const editorReady=web&&entry==='editor'?startUsage():undefined
   if(web&&entry==='editor'){

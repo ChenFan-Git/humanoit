@@ -9,12 +9,16 @@ export function showAbout(){
   const credits=attr(h('a','','Licenses and credits'),{
     href:'./licenses/index.html',target:'_blank',rel:'noopener'
   })
+  // The author asked for a link that leads people to the official editor.
+  const official=attr(h('a','','Official editor: humanoit.dev'),{
+    href:'https://humanoit.dev/',target:'_blank',rel:'noopener'
+  })
   dialog.append(
     div('modal-top',h('h2','','About Humanoit'),tool('X','Close dialog',close)),
     div('modal-main',
       div('about-brand',logo,div('',h('strong','','Humanoit Editor'),span('','Version '+pkg.version))),
       h('p','','Create and animate 3D characters in your browser. Shape faces and bodies, style hair and clothing, and preview motion in one workspace.'),
-      div('about-technology',credits)))
+      div('about-technology',h('p','','Unofficial Chinese edition '+pkg.zhEdition+', not made by the original author.'),official,credits)))
   const usage=import.meta.env.MODE==='web'?usagePreference():null
   if(usage!==null){
     const control=toggle('Include this browser in usage counts',usage,enabled=>{

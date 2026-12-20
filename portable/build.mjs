@@ -12,6 +12,7 @@ import {models} from '../services/package-catalog.mjs'
 import {serverMessages,translateStrings} from './zh/strings.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
+const {version,zhEdition}=JSON.parse(await readFile(join(root,'package.json'),'utf8'))
 const name='Humanoit中文版',exe='启动 Humanoit 中文版.exe'
 const out=join(root,'output/portable'),stage=join(out,name),runtimes=join(root,'output/portable-runtimes')
 const from=(...parts)=>join(root,...parts),to=(...parts)=>join(stage,...parts)
@@ -21,21 +22,10 @@ await mkdir(out,{recursive:true})
 await stageShared(stage)
 await cp(from('output/web'),to('output/web'),{recursive:true})
 for(const file of ['web','coffee','donate','usage','usage-page'])await cp(from('deploy',file+'.mjs'),to('deploy',file+'.mjs'))
-for(const file of ['launch','images'])await cp(from('portable',file+'.mjs'),to('portable',file+'.mjs'))
+await cp(from('portable/launch.mjs'),to('portable/launch.mjs'))
 
-// The artwork is not covered by the MIT License. List it for the first start
-// instead of shipping it. The separate Companion archive holds copies of the
-// hair busts and is not needed, because the launcher already runs Companion.
-const images=[]
-for(const entry of await readdir(to('output/web'),{recursive:true,withFileTypes:true})){
-  if(!entry.isFile()||!/\.(webp|png|jpe?g|gif|avif|svg|ico)$/i.test(entry.name))continue
-  const file=join(entry.parentPath,entry.name),data=await readFile(file)
-  images.push({path:relative(to('output/web'),file).split(sep).join('/'),bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')})
-  await rm(file)
-}
-images.sort((a,b)=>a.path<b.path?-1:1)
-await writeFile(to('portable/images.json'),JSON.stringify({files:images}))
-await rm(to('public/hair-bust'),{recursive:true,force:true})
+// The separate Companion archive is not needed, because the launcher already
+// runs Companion.
 await rm(to('output/web/companion'),{recursive:true,force:true})
 await cp(join(runtimes,'node/bin'),to('bin'),{recursive:true})
 
@@ -97,9 +87,16 @@ async function collect(dir){
   }
 }
 await collect(stage)
-const artwork=Object.keys(files).filter(key=>/\.(webp|png|jpe?g|gif|avif)$/i.test(key)&&!key.includes('/python/'))
-if(artwork.length)throw Error('Artwork in the package:\n'+artwork.join('\n'))
-const zip=join(out,'Humanoit中文版-v1.1.0-Windows-x64.zip')
+// The author allows this edition to include Humanoit's own interface artwork
+// (azakhary/humanoit#47). Any other image needs its own permission.
+const images=async dir=>(await readdir(dir,{recursive:true,withFileTypes:true})).filter(entry=>entry.isFile()&&/\.(webp|png|jpe?g|gif|avif)$/i.test(entry.name))
+const digest=data=>createHash('sha256').update(data).digest('hex')
+const own=new Map(await Promise.all((await images(from('public'))).map(async entry=>[digest(await readFile(join(entry.parentPath,entry.name))),entry.name])))
+const packed=Object.keys(files).filter(key=>/\.(webp|png|jpe?g|gif|avif)$/i.test(key)&&!key.includes('/python/'))
+const foreign=packed.filter(key=>!own.delete(digest(files[key][0]))&&!key.includes('/public/hair-bust/')&&!key.includes('/output/web/hair-bust/'))
+if(foreign.length)throw Error('Unknown images in the package:\n'+foreign.join('\n'))
+if(own.size)throw Error('Missing interface images:\n'+[...own.values()].join('\n'))
+const zip=join(out,'Humanoit-zh-CN-v'+version+'-r'+zhEdition+'-Windows-x64.zip')
 await writeFile(zip,zipSync(files))
 const longest=Object.keys(files).reduce((a,b)=>b.length>a.length?b:a)
 console.log(Object.keys(files).length+' files, '+(bytes/1e6).toFixed(1)+' MB, zip '+((await stat(zip)).size/1e6).toFixed(1)+' MB; longest path '+longest.length+' '+longest)

@@ -5,7 +5,9 @@ description: 使用 Tripo 或其他已授权的 3D 代理模型，解决 Humanoi
 
 # 把重建结果当作深度参考
 
-**新建人物向导。** 十张视图全部批准后，按照[向导的“头部”流程](../humanoit-wizard/SKILL.md#lead-with-head-after-approval)或 `humanoit://wizard` 操作。启用 Tripo 时，先做已批准的头部扫描，恢复已有任务，或使用已授权的网格。任何提交之前都要检查 `head.job` 和 `head.scanFile`。完成七个特征点的测量拟合，以及肖像、视线、嘴唇、动作和颈部检查。停用 Tripo 时，使用已授权的本地依据。下文关于如何选择重建方式的一般建议，只适用于这套明确的向导流程之外。向导的“头部”对比，要通过 `fit-preview` 或 `review-sheet`，把已批准的 `face-front` 和 `face-side` 放在拟合后的无发正面和左侧面旁边。扫描只用于表面测量，原始照片只用于外观细节。
+**新建人物向导。** 十张视图全部批准后，按照[向导的“头部”流程](../humanoit-wizard/SKILL.md#lead-with-head-after-approval)或 `humanoit://wizard` 操作。启用 Tripo 时，先做已批准的头部扫描，恢复已有任务，或使用已授权的网格。任何提交之前都要检查 `head.job` 和 `head.scanFile`。完成七个特征点的测量拟合，以及肖像、视线、嘴唇、动作和颈部检查。停用 Tripo 时，使用已授权的本地依据。下文关于如何选择重建方式的一般建议，只适用于这套明确的向导流程之外。向导的“头部”对比，要通过 `fit-preview` 或 `review-sheet`，把已批准的 `face-front` 和 `face-side` 放在拟合后的无发正面和左侧面旁边。完整的无发扫描要请求 `intensive:true`，并检查带遮罩的体素重叠和三角形中心。头顶和后脑要单独检查，核实方法见 `humanoit://face`。扫描只用于表面测量，原始照片只用于外观细节。
+
+对于已核实的完整无发扫描，使用 [360 度头部核实](../humanoit-face/SKILL.md#verify-a-registered-head-through-360-degrees)。检查 intensive 拟合的 `orbit` 报告、热力图和体积有效性。修正之后，在同一坐标系中使用 `humanoit_verify_head`。42 个投影来自同一个网格，不能独立证实 Tripo 从两张已批准图像中推测出来的特征。不确定的区域保持未验证。
 
 ## 判断代理模型是否有用
 

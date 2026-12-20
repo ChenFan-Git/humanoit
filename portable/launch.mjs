@@ -127,19 +127,7 @@ try{
   await seedModels()
   const port=await editor()
   await companion(port)
-  const {fetchImages,missingImages}=await load('portable/images.mjs')
-  const missing=missingImages(root)
-  let images
-  if(missing.length){
-    say('note','首次启动：正在从原作者网站下载界面图片（约 4 MB，只需一次）…')
-    // Do not hold the editor back on a slow network. It works without them.
-    images=fetchImages(root,missing)
-    await Promise.race([images,new Promise(done=>setTimeout(done,20000).unref())])
-  }
   say('ready','http://localhost:'+port+'/')
-  images?.then(failed=>{
-    if(failed)say('note','有 '+failed+' 张界面图片没有下载成功，编辑器仍可正常使用。确认网络能访问 humanoit.dev 后重新启动，会自动补上。')
-  })
 }catch(error){
   say('error',String(error.message).replace(/\s+/g,' '))
   console.error(error)

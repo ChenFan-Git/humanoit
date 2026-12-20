@@ -30,6 +30,7 @@ node scripts/precision/fit-reference.mjs "$mesh" --out "$study/source"
 # 以原始尺寸打开 overview.png，填写 marks.json 中的七项。
 node scripts/precision/fit-reference.mjs "$mesh" --marks "$study/source/marks.json" \
   --guard-motion --refine --out "$study/fit"
+# 完整的无发扫描，在第二条命令中加上 --intensive。
 node scripts/fit/portrait-proof.mjs "$study/fit/candidate.face.json" \
   --reference "$front" --compare-front --out "$study/views"
 ```
@@ -37,6 +38,7 @@ node scripts/fit/portrait-proof.mjs "$study/fit/candidate.face.json" \
 - 概览图为 900 × 900 px。需要时，在第一条命令中加 `--turn 90`（或 180、270）。使用从左上角算起的像素坐标对，并阅读每个顶点的标签。在实际表面上核实鼻底和下巴。如果有匹配的**拟合滑块 → 报告**，直接复用，不必重新标记。没有文件哈希的旧报告，要目视核对。编辑器也可以通过**加载标记**接受 `marks.json`。
 - CLI 从 Petite 开始。要接着之前的结果做，在求解和验证命令中使用 `--baseline "$prior"`。二进制的 Creator 基准会生成 `candidate.face`，请使用实际的输出文件名。测试全新运行时，不要从现成答案开始。比较不同求解方案时，保持同样的源文件、初始身份和标记。新的基准会改变配准和可用的采样点。
 - **导入之前先阅读结果。** 退出码 1 表示仍有动作警告，请检查出问题的姿势。退出码 2 表示设置或拟合失败。第一轮调整原生滑块。眨眼触发警告时，`--guard-motion` 会尝试回退相关的眼部编辑。`--refine` 会在可靠的大面积皮肤上，尝试一层稀疏而有限的精修点。两者都可能拒绝执行。查看 `guardMotion`、`points`、`motion` 和各区域的变差情况。瞳孔位置、不对称和表情要自己检查。
+- **完整头部。** `--intensive` 包含受保护的动作检查和精修。按[面部指南](../../humanoit-face/SKILL.md)的说明检查 `detail.before`、`detail.after`、`detail.passes` 和 `detail.triangles`。要在固定配准下比较，使用相同的标记和基准，加上 `--edited "$candidate" --inspect-edit`，即可测量体积和三角形中心而不修改候选。
 - 在 `report.json` 中，比较 `history[0].validation`、最后一个滑块步骤和 `candidate`。检查最差区域的 p90 和排除情况。`coverage` 会对照未裁剪的扫描，独立采样头顶、后脑和耳朵。`probes` 测量单个滑块试验，以及预留面部皮肤的最大位移。这些试验互相独立，也没有应用。使用任何差值之前，先确认代理模型确实有相应的结构。头发、粘连的耳朵、缺失区域和配准误差，都可能成为主要因素。
 - 检查 `views/sheet.png`。它单独显示原图，并用可重复的相机显示裸头、中性角度、半闭眼、张开下颌和下颌底部的明暗。它不会配准照片、拟合色素、显示最终头发或验证接触。通过编辑器的面部文件控件载入候选，并在预期的身体上重新检查。按[面部指南](../../humanoit-face/SKILL.md)求解眼睛、嘴唇、皮肤和光照。交换文件不包含的外观设置，请用完整项目或面部预设保存。
 

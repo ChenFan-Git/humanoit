@@ -849,10 +849,6 @@
    "传入最近一次 humanoit_get_preview 的完整结果，以拒绝过期的编辑。"
   ],
   [
-   "Search sliders and color channels by ID, label or group. Query iris for the active eye material on each side, baseColor for skin, lipColor or browColor for face pigments. Returns values, ranges and units. For exact reads pass ids. Requires control.",
-   "按 ID、标签或分组搜索滑块和颜色通道。查询 iris 可得到两侧当前的眼睛材质，baseColor 为皮肤，lipColor 或 browColor 为面部色素。返回数值、范围和单位。要精确读取请传入 ids。需要控制权限。"
-  ],
-  [
    "Apply character sliders together as one undoable edit. Use IDs and units from humanoit_list_controls. Pass expected from the latest read to reject stale batches. Body measurements set pins. Sculpt edits enable sculpt. Hand and foot surface edits enable detail on that side. Color channels use whole sRGB bytes (0–255). Color edits select Studio shading and preserve the active eye material. Use innerMix, lipTint and lipLowerMix for pigment strength. Requires control.",
    "把多个角色滑块作为一次可撤销的编辑一起应用。ID 和单位以 humanoit_list_controls 为准。传入最近一次读取的 expected，以拒绝过期的批次。身体测量值会设置固定值。雕刻编辑会启用雕刻。手部和脚部的表面编辑会启用该侧的细节。颜色通道使用 sRGB 整数字节（0–255）。颜色编辑会切换到 Studio 着色，并保留当前眼睛材质。色素强度请用 innerMix、lipTint 和 lipLowerMix。需要控制权限。"
   ],
@@ -1097,10 +1093,6 @@
    "把 Projects 中独立的头部 GLB 或 OBJ 渲染成 900 × 900 的“面部精修”特征点图像。调整 turn 重复渲染，直到正对镜头。带上 wizardId 可把此概览发布到“头部”并跟踪其测量拟合。需要控制权限、项目文件权限和截图权限。"
   ],
   [
-   "Preview editable head changes. guardMotion attempts a bounded eye rollback, refine adds up to 64 safe precision points. Both default off. Every candidate is checked across 101 blink steps and 16 other poses. A null fitId means no safe change. Supply seven [x,y] pixel pairs from the latest head overview, origin top left. Mark four eye corners from screen left to right, nose tip, nose base and front of chin. Compare reserved surface distances in mm by region, including regressions. Keep fitBite off unless jaw and dental changes are intended. Requires control and project files.",
-   "预览可编辑的头部修改。guardMotion 会尝试有限的眼部回退，refine 最多添加 64 个安全的精修点，两者默认关闭。每个候选结果都会在 101 个眨眼步骤和另外 16 个姿势中检查。fitId 为 null 表示没有安全的修改。请从最近一次头部概览提供七组 [x,y] 像素坐标，原点在左上角。依次标记屏幕从左到右的四个眼角、鼻尖、鼻底和下巴前端。按区域比较预留的表面距离（mm），包括变差的部分。除非确实要修改下颌和牙齿，否则保持 fitBite 关闭。需要控制权限和项目文件权限。"
-  ],
-  [
    "Apply the latest reviewed isolated head preview to the unchanged character. Undo restores the prior shape. Requires control and project files.",
    "把最近一次已审核的独立头部预览应用到未变动过的角色。撤销可恢复之前的形状。需要控制权限和项目文件权限。"
   ],
@@ -1195,14 +1187,6 @@
   [
    "Read one private image from the selected New Human workflow. Requires control and capture.",
    "从所选“新建人物”工作流中读取一张私有图像。需要控制权限和截图权限。"
-  ],
-  [
-   "Write progress, chat, output slots or apparel changes, restart a branch, fitPhotos for body or a photo-only head, fitPortrait for a frontal skin, complexion, brows, eyes, lighting or lips pass, retainHead to decline a measured mesh fit with a reason, fitHair for opted-in local SAFE-Hair research, or request an authorized paid generation or scan. The tenth preview triggers user review. Submit fitted parts with status review and agents:[] while visible. For garments and Clothing read humanoit://clothing. Name layers and features with apparelBrief, show fit-preview drafts immediately, capture detail for every garment layer and every feature including the weakest, test light and sewn motion. Use apparelVerdict to record REWORK for visible misses and UNVERIFIED for missing proof. Require independent critic first, maker and lead PASS for the same version. Lead rechecks defects with correction and closes listing their revisions. Submit Clothing after every piece passes and the artist approves. Only the artist can accept a draft with exceptions. Use done only for Assembly. Remove returned workers. For a dependency send progress with agents:[] and a waiting summary. The editor captures the front and left beside their references. Only the artist approves. A rejected decision means revise from the latest feedback and request review again. Use the latest revision. Poll on conflict. Requires control and capture. Scan also requires project files.",
-   "写入进度、聊天、输出槽位或服饰变更；重新开始某个分支；用 fitPhotos 处理身体或仅有照片的头部；用 fitPortrait 处理正面的皮肤、肤色、眉毛、眼睛、光照或嘴唇；用 retainHead 说明理由并拒绝测量得到的网格拟合；用 fitHair 进行用户已同意的本地 SAFE-Hair 研究；或请求已授权的付费生成或扫描。第十张预览会触发用户审核。请在内容可见时，以状态 review 和 agents:[] 提交拟合好的部件。服装单品和“服装”节点请阅读 humanoit://clothing。用 apparelBrief 命名图层和特征，立即展示 fit-preview 草稿，截取每个服装图层和每个特征（包括最薄弱处）的细节，并测试光照和缝制动态。用 apparelVerdict 记录结论：有可见差距为 REWORK，缺少证据为 UNVERIFIED。同一版本必须先由独立评审、再由制作者和负责人都给出 PASS。负责人用 correction 复查缺陷，并用 closes 列出对应的 revision。所有单品通过且创作者批准后，再提交“服装”。只有创作者可以接受带例外的草稿。done 只用于“最终拟合”。移除已结束的工作者。等待依赖项时，发送 agents:[] 的进度和说明等待内容的摘要。编辑器会把正面和左侧截图放在对应参考图旁边。只有创作者可以批准。被拒绝时，请根据最新反馈修改并再次请求审核。使用最新的 revision，冲突时重新轮询。需要控制权限和截图权限。扫描还需要项目文件权限。"
-  ],
-  [
-   "For a fitting comparison use slot \"fit-preview\" and capture:{} on Body, Head, Hair, Clothing or an apparel child with referenceViews. The editor pairs the approved Preview assets with fresh front and left captures, keeping the node in progress. Identify each garment with apparelBrief before its first preview. For Head use face-front and face-side, never an original photo. Publish the separate three-angle Head render as \"triptych\". Other slots accept capture (humanoit_capture settings) or an external image chunk (max 49152 base64 characters, offset starts at 0, continue at nextOffset until final). Requires control and capture.",
-   "拟合对比请在“身体”“头部”“头发”“服装”或带 referenceViews 的服饰子节点上使用 slot \"fit-preview\" 和 capture:{}。编辑器会把已批准的预览素材与新的正面和左侧截图配对，并让节点保持进行中。每件服装首次预览前，先用 apparelBrief 标识。“头部”使用 face-front 和 face-side，绝不使用原始照片。另外把三角度头部渲染发布为 \"triptych\"。其他槽位接受 capture（humanoit_capture 的设置）或外部图像 chunk（最多 49152 个 base64 字符，offset 从 0 开始，按 nextOffset 继续直到 final）。需要控制权限和截图权限。"
   ],
   [
    "Choose one capture or chunk.",
@@ -1363,10 +1347,6 @@
   [
    "Once I approve the master, generate the ten preview views. Publishing the tenth opens my approval step. Do not mark previews done. On my approval lead with Head. Read head.nextStep. When Tripo is enabled, monitor its automatic head scan or recover the same job with {\"type\":\"scan\",\"nodeId\":\"head\"} before fitting. Reuse an existing head file. Start Body, Hair and Clothing in parallel, marking each active node working with the latest revision. Do not write progress over a running job.",
    "我批准主图后，生成十张预览视图。发布第十张会打开我的批准步骤，不要把预览标记为 done。我批准后，先做“头部”，阅读 head.nextStep。启用 Tripo 时，跟踪自动开始的头部扫描，或在拟合之前用 {\"type\":\"scan\",\"nodeId\":\"head\"} 恢复同一个任务。已有的头部文件要复用。并行开始身体、头发和服装，用最新的 revision 把每个进行中的节点标记为 working。不要在任务运行期间写入进度。"
-  ],
-  [
-   "Follow the full face workflow in humanoit://wizard and humanoit://face. Keep the face specialist working through geometry, appearance and final verification. For a scan, include wizardId on humanoit_head_overview. Mark seven landmarks and run humanoit_fit_head with guardMotion and refine both true. Review before applying. Only with Tripo off and no mesh, use fitPhotos for Head. Use fitPortrait for eyes, skin, brows, lighting and lips. Publish triptych, eyes and lips as supporting Head captures. Check the neck and expressions before finishing.",
-   "按照 humanoit://wizard 和 humanoit://face 中的完整面部流程操作。让面部专家持续负责几何、外观和最终核实。使用扫描时，在 humanoit_head_overview 中带上 wizardId。标记七个特征点，并在 guardMotion 和 refine 都为 true 的情况下运行 humanoit_fit_head。应用之前先审核。只有在 Tripo 关闭且没有网格时，“头部”才使用 fitPhotos。眼睛、皮肤、眉毛、光照和嘴唇使用 fitPortrait。把 triptych、eyes 和 lips 作为“头部”的辅助截图发布。完成之前检查颈部和表情。"
   ],
   [
    "Every fitting comparison, including in chat, must match my approved Preview assets to the fitted character. Head uses face-front beside the fitted bald front and face-side beside the fitted bald left profile. Hair uses hair-front and hair-side, Body uses body-front and body-side, Clothing uses dressed-front and dressed-side. Original photos are for detail checks only. For a work-in-progress comparison call humanoit_wizard_publish with the latest wizardId, revision, nodeId, slot \"fit-preview\" and capture:{}. Read outputs[\"fit-preview\"] with humanoit_wizard_image. During review show outputs[\"review-sheet\"]. Never substitute a photo collage or a triptych.",
@@ -2653,24 +2633,12 @@
    "在 head 上用同样的已批准视图使用 scan，这会复用已保存的任务。如果已有私有头部网格，改用 humanoit_head_overview，并带上 wizardId 及其文件。绝不要为了重试下载而重新开始节点。"
   ],
   [
-   "Use humanoit_head_overview with wizardId and head.scanFile. Mark seven landmarks, then run humanoit_fit_head with guardMotion and refine. Keep the editor unchanged until the decision.",
-   "用 wizardId 和 head.scanFile 调用 humanoit_head_overview。标记七个特征点，然后在启用 guardMotion 和 refine 的情况下运行 humanoit_fit_head。作出决定之前不要改动编辑器。"
-  ],
-  [
    ". Recheck the seven marks with the same scan, or use retainHead with the measured reason. Do not apply an unsafe fit.",
    "。用同一份扫描重新检查七个标记，或用 retainHead 写明测量理由。不要应用不安全的拟合。"
   ],
   [
    "Review the held-out distances, regressions and motion. Apply a safe improvement via humanoit_apply_head_fit, or use retainHead with the specific reason for keeping the original. Refresh an expired preview from the same file.",
    "检查预留采样距离、变差项和动作。通过 humanoit_apply_head_fit 应用安全的改进，或用 retainHead 写明保留原头部的具体理由。预览过期时，用同一文件刷新。"
-  ],
-  [
-   "Use fitPortrait for appearance and check the eyes, lips, skin, lighting and neck. Publish supporting Head captures in slots ",
-   "用 fitPortrait 处理外观，并检查眼睛、嘴唇、皮肤、光照和颈部。把“头部”的辅助截图发布到以下槽位："
-  ],
-  [
-   " Check expression and neck join. Request review for a fresh review-sheet.",
-   " 检查表情和颈部接缝，然后请求审核以获取新的 review-sheet。"
   ],
   [
    "Tripo is enabled. Complete or recover the Head scan first. Use the approved previews without restarting.",
@@ -2743,6 +2711,146 @@
   [
    " awaiting review",
    " 项等待审核"
+  ],
+  [
+   "Search sliders and color channels by ID, label or group. Query posture for local neck and head pitch. Query iris for the active eye material on each side, baseColor for skin, lipColor or browColor for face pigments. Returns values, ranges and units. For exact reads pass ids. Requires control.",
+   "按 ID、标签或分组搜索滑块和颜色通道。查询 posture 可得到颈部和头部的局部俯仰。查询 iris 可得到两侧当前的眼睛材质，baseColor 为皮肤，lipColor 或 browColor 为面部色素。返回数值、范围和单位。要精确读取请传入 ids。需要控制权限。"
+  ],
+  [
+   "Preview editable head changes. guardMotion attempts a bounded eye rollback, refine adds up to 64 safe precision points. Both default off. On a verified bald scan use intensive:true for guarded multi-scale refinement up to 256 total, held-out triangle centres and masked 1 mm volume overlap. Intensive also returns a 42-view depth map, visible surface distances both ways, contour gaps, normal and curvature errors and section deltas. Requires captures for intensive. Inspect open rays, validity, skull and lips separately. Every candidate is checked across 101 blink steps and 16 other poses. A null fitId means no safe change. Supply seven [x,y] pixel pairs from the latest head overview, origin top left. Mark four eye corners from screen left to right, nose tip, nose base and front of chin. Compare reserved surface distances in mm by region, including regressions. Keep fitBite off unless jaw and dental changes are intended. Requires control and project files.",
+   "预览可编辑的头部修改。guardMotion 会尝试有限的眼部回退，refine 最多添加 64 个安全的精修点，两者默认关闭。对于已核实的无发扫描，使用 intensive:true 进行受保护的多尺度精修（总数最多 256 个点），并检查预留的三角形中心和带遮罩的 1 mm 体积重叠。intensive 还会返回 42 个视图的深度图、双向可见表面距离、轮廓间隙、法线和曲率误差，以及截面差值；它需要截图权限。未闭合的射线、有效性、头骨和嘴唇要分别检查。每个候选结果都会在 101 个眨眼步骤和另外 16 个姿势中检查。fitId 为 null 表示没有安全的修改。请从最近一次头部概览提供七组 [x,y] 像素坐标，原点在左上角。依次标记屏幕从左到右的四个眼角、鼻尖、鼻底和下巴前端。按区域比较预留的表面距离（mm），包括变差的部分。除非确实要修改下颌和牙齿，否则保持 fitBite 关闭。需要控制权限和项目文件权限。"
+  ],
+  [
+   "Measure the current editable head without changing it. Pass the overviewId from the intensive fit to reuse the frozen scan registration after edits. For a new baseline use a fresh standalone overview and its seven marks. Returns 42 views, bidirectional surface distances, section deltas and a heatmap. Check scan quality and registration separately. Requires control, project files and captures.",
+   "测量当前可编辑的头部，不做任何修改。编辑之后，传入 intensive 拟合的 overviewId，可以沿用固定的扫描配准。要建立新的基准，请使用一份新的独立概览及其七个标记。返回 42 个视图、双向表面距离、截面差值和热力图。扫描质量和配准要另行检查。需要控制权限、项目文件权限和截图权限。"
+  ],
+  [
+   "Use the intensive fit overviewId alone, or supply seven marks with a new standalone overview.",
+   "请只传入 intensive 拟合的 overviewId，或提供七个标记和一份新的独立概览。"
+  ],
+  [
+   "Check crown and chin height",
+   "请检查头顶和下巴的高度"
+  ],
+  [
+   "Write progress, chat, output slots or apparel changes, restart a branch, fitPhotos for body or a photo-only head, fitPortrait for a frontal skin, complexion, brows, eyes, lighting, lips (surface) or lip-shape (geometry only) pass, retainHead to decline a measured mesh fit with a reason, fitHair for opted-in local SAFE-Hair research, or request an authorized paid generation or scan. The tenth preview triggers user review. Submit fitted parts with status review and agents:[] while visible. For Head publish triptych, eyes, lips and fit-preview. Require headVerdict critic then lead PASS with preview ID and geometry, portrait and motion findings. Rework visible misses. For garments and Clothing read humanoit://clothing. Name layers and features with apparelBrief, show fit-preview drafts immediately, capture detail for every garment layer and every feature including the weakest, test light and sewn motion. Use apparelVerdict to record REWORK for visible misses and UNVERIFIED for missing proof. Require independent critic first, maker and lead PASS for the same version. Lead rechecks defects with correction and closes listing their revisions. Submit Clothing after every piece passes and the artist approves. Only the artist can accept a draft with exceptions. Use done only for Assembly. Remove returned workers. For a dependency send progress with agents:[] and a waiting summary. The editor captures the front and left beside their references. Only the artist approves. A rejected decision means revise from the latest feedback and request review again. Use the latest revision. Poll on conflict. Requires control and capture. Scan also requires project files.",
+   "写入进度、聊天、输出槽位或服饰变更；重新开始某个分支；用 fitPhotos 处理身体或仅有照片的头部；用 fitPortrait 处理正面的皮肤、肤色、眉毛、眼睛、光照、lips（仅表面）或 lip-shape（仅几何）；用 retainHead 说明理由并拒绝测量得到的网格拟合；用 fitHair 进行用户已同意的本地 SAFE-Hair 研究；或请求已授权的付费生成或扫描。第十张预览会触发用户审核。请在内容可见时，以状态 review 和 agents:[] 提交拟合好的部件。“头部”需要发布 triptych、eyes、lips 和 fit-preview，并要求先由评审、再由负责人以 headVerdict 给出 PASS，附上预览 ID 以及几何、肖像和动作的检查结果。有可见差距就返工。服装单品和“服装”节点请阅读 humanoit://clothing。用 apparelBrief 命名图层和特征，立即展示 fit-preview 草稿，截取每个服装图层和每个特征（包括最薄弱处）的细节，并测试光照和缝制动态。用 apparelVerdict 记录结论：有可见差距为 REWORK，缺少证据为 UNVERIFIED。同一版本必须先由独立评审、再由制作者和负责人都给出 PASS。负责人用 correction 复查缺陷，并用 closes 列出对应的 revision。所有单品通过且创作者批准后，再提交“服装”。只有创作者可以接受带例外的草稿。done 只用于“最终拟合”。移除已结束的工作者。等待依赖项时，发送 agents:[] 的进度和说明等待内容的摘要。编辑器会把正面和左侧截图放在对应参考图旁边。只有创作者可以批准。被拒绝时，请根据最新反馈修改并再次请求审核。使用最新的 revision，冲突时重新轮询。需要控制权限和截图权限。扫描还需要项目文件权限。"
+  ],
+  [
+   "For a fitting comparison use slot \"fit-preview\" and capture:{} on Body, Head, Hair, Clothing or an apparel child with referenceViews. The editor pairs the approved Preview assets with fresh front and left captures, keeping the node in progress. Identify each garment with apparelBrief before its first preview. For Head use face-front and face-side, never an original photo. For matched scale supply headFrame as taught in humanoit://wizard. Publish the separate three-angle Head render as \"triptych\". Other slots accept capture (humanoit_capture settings) or an external image chunk (max 49152 base64 characters, offset starts at 0, continue at nextOffset until final). Requires control and capture.",
+   "拟合对比请在“身体”“头部”“头发”“服装”或带 referenceViews 的服饰子节点上使用 slot \"fit-preview\" 和 capture:{}。编辑器会把已批准的预览素材与新的正面和左侧截图配对，并让节点保持进行中。每件服装首次预览前，先用 apparelBrief 标识。“头部”使用 face-front 和 face-side，绝不使用原始照片。需要统一比例时，按 humanoit://wizard 的说明提供 headFrame。另外把三角度头部渲染发布为 \"triptych\"。其他槽位接受 capture（humanoit_capture 的设置）或外部图像 chunk（最多 49152 个 base64 字符，offset 从 0 开始，按 nextOffset 继续直到 final）。需要控制权限和截图权限。"
+  ],
+  [
+   "Use headFrame on Head fit-preview only.",
+   "headFrame 只能用于“头部”的 fit-preview。"
+  ],
+  [
+   "Check crown and chin marks.",
+   "请检查头顶和下巴的标记。"
+  ],
+  [
+   "The face changed during capture. Check the fit again.",
+   "截图期间面部发生了变化，请重新检查拟合。"
+  ],
+  [
+   "Follow the full face workflow in humanoit://wizard and humanoit://face. Keep the face specialist working through geometry, appearance and final verification. For a scan, include wizardId on humanoit_head_overview. Mark seven landmarks and run humanoit_fit_head with guardMotion and refine both true. For a complete bald scan add intensive:true. Check scan-orbit, both distance directions, masked volume, crown, back, lip bands and triangle centers. Recheck later edits with humanoit_verify_head using the same overviewId. Review before applying. Only with Tripo off and no mesh, use fitPhotos for Head. Use fitPortrait for eyes, skin, brows, lighting and lips. Publish triptych, eyes and lips as supporting Head captures. Check posture offsets, match scale with headFrame, use lip-shape for 3D form separately from lips for color. Test moving light, partial expressions and the neck join. Show drafts. Require independent critic and personal lead headVerdict PASS for the same fit-preview. Rework every visible discrepancy before Head review.",
+   "按照 humanoit://wizard 和 humanoit://face 中的完整面部流程操作。让面部专家持续负责几何、外观和最终核实。使用扫描时，在 humanoit_head_overview 中带上 wizardId。标记七个特征点，并在 guardMotion 和 refine 都为 true 的情况下运行 humanoit_fit_head。完整的无发扫描再加上 intensive:true。检查 scan-orbit、双向距离、带遮罩的体积、头顶、后脑、唇部区域和三角形中心。之后的编辑用同一个 overviewId 通过 humanoit_verify_head 复查。应用之前先审核。只有在 Tripo 关闭且没有网格时，“头部”才使用 fitPhotos。眼睛、皮肤、眉毛、光照和嘴唇使用 fitPortrait。把 triptych、eyes 和 lips 作为“头部”的辅助截图发布。检查 posture 偏移，用 headFrame 统一比例；3D 唇形用 lip-shape，与只处理颜色的 lips 分开。测试移动光源、半程表情和颈部接缝。及时展示草稿。同一张 fit-preview 必须有独立评审和负责人本人的 headVerdict PASS。“头部”送审之前，返工每一处可见差异。"
+  ],
+  [
+   "Use humanoit_head_overview with wizardId and head.scanFile. Mark seven landmarks, then run humanoit_fit_head with guardMotion and refine. For a verified bald head use intensive:true. Check scan-orbit, volume validity, crown, rear and triangle centres. Keep the editor unchanged until the decision.",
+   "用 wizardId 和 head.scanFile 调用 humanoit_head_overview。标记七个特征点，然后在启用 guardMotion 和 refine 的情况下运行 humanoit_fit_head。已核实的无发头部使用 intensive:true。检查 scan-orbit、体积有效性、头顶、后脑和三角形中心。作出决定之前不要改动编辑器。"
+  ],
+  [
+   "Inspect scan-orbit, both distance directions and the worst contour. ",
+   "检查 scan-orbit、双向距离和最差的轮廓。"
+  ],
+  [
+   "Rework Head",
+   "返工“头部”"
+  ],
+  [
+   " Recheck and publish a fresh fit-preview.",
+   " 请重新检查，并发布新的 fit-preview。"
+  ],
+  [
+   "Recheck geometry edits with humanoit_verify_head using the intensive overviewId. ",
+   "几何编辑之后，用 intensive 拟合的 overviewId 通过 humanoit_verify_head 复查。"
+  ],
+  [
+   "Check pitch and scale first. Use fitPortrait lip-shape for geometry, lips for color. Check eyes, brows, skin, lighting and neck. Publish supporting Head captures in slots ",
+   "先检查俯仰和比例。几何用 fitPortrait 的 lip-shape，颜色用 lips。检查眼睛、眉毛、皮肤、光照和颈部。把“头部”的辅助截图发布到以下槽位："
+  ],
+  [
+   "Head ready for review",
+   "“头部”可以送审"
+  ],
+  [
+   "Keep the character unchanged. Request review with agents:[] and inspect the fresh review-sheet.",
+   "保持角色不变。用 agents:[] 请求审核，并检查新的 review-sheet。"
+  ],
+  [
+   "Lead inspection",
+   "负责人检查"
+  ],
+  [
+   "Inspect this exact preview and crops personally. Record lead headVerdict with geometry, portrait and motion findings.",
+   "请亲自检查这张预览和各处裁切。以负责人身份记录 headVerdict，写明几何、肖像和动作的检查结果。"
+  ],
+  [
+   " Inspect front, profile, light sweep, expressions and neck join. Record headVerdict critic then lead on the same preview. Rework every visible defect.",
+   " 检查正面、侧面、光照扫描、表情和颈部接缝。对同一张预览，先记录评审的 headVerdict，再记录负责人的。返工每一处可见缺陷。"
+  ],
+  [
+   "A fresh Head fit-preview and independent critic and lead headVerdict PASS are required.",
+   "需要新的“头部”fit-preview，以及独立评审和负责人的 headVerdict PASS。"
+  ],
+  [
+   "Stop motion and finish editing before checking Head.",
+   "检查“头部”之前，请停止动作并完成编辑。"
+  ],
+  [
+   "Publish a new Head fit-preview for this version before critique.",
+   "评审之前，请为此版本发布新的“头部”fit-preview。"
+  ],
+  [
+   "Correct the defects and publish a new Head fit-preview.",
+   "请修正缺陷，并发布新的“头部”fit-preview。"
+  ],
+  [
+   "Refresh Head captures for this version: ",
+   "请为此版本重新截取“头部”："
+  ],
+  [
+   "An independent critic must pass this candidate before the lead.",
+   "此候选必须先通过独立评审，再由负责人检查。"
+  ],
+  [
+   "Include geometry, portrait and motion evidence for lead PASS.",
+   "负责人给出 PASS 时，请附上几何、肖像和动作的依据。"
+  ],
+  [
+   "Wait for Head to finish.",
+   "请等待“头部”完成。"
+  ],
+  [
+   "Check the lip trace and contact in Fit lips.",
+   "请在“拟合嘴唇”中检查唇部描线和接触。"
+  ],
+  [
+   "Checking lip form through blink, smile and open jaw",
+   "正在眨眼、微笑和张嘴过程中检查唇形"
+  ],
+  [
+   "Lip shape failed motion checks. Inspect the contact line and teeth.",
+   "唇形没有通过动作检查，请检查唇缝和牙齿。"
+  ],
+  [
+   "Lip shape error ",
+   "唇形误差 "
+  ],
+  [
+   ". Check seam, profile and expressions.",
+   "。请检查唇缝、侧面和表情。"
   ]
  ],
  "files": {

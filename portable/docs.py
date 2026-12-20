@@ -1,5 +1,5 @@
 # Chinese Markdown guides -> plain HTML pages that open with a double-click.
-import html, pathlib, re, shutil
+import html, json, pathlib, re, shutil
 import markdown
 root = pathlib.Path(__file__).resolve().parent.parent
 src, out = root / 'docs/zh-CN', root / 'output/zh-docs'
@@ -26,19 +26,21 @@ def page(name, up):
 for n in order: (out / '中文文档' / f'{n}.html').write_text(page(n, False), 'utf8')
 for f in ['LICENSE', 'LICENSES.md', 'AUTHORS']:
     shutil.copy(root / f, out / '许可与声明' / (f if '.' in f else f + '.txt'))
-(out / '许可与声明' / '中文版修改说明.txt').write_text('''本软件是 Humanoit v1.1.0 的非官方简体中文修改版。
-原项目：https://github.com/azakhary/humanoit（提交 29ef3b4），作者 Avetis Zakharyan，代码使用 MIT 许可证。
+(out / '许可与声明' / '中文版修改说明.txt').write_text('''本软件是 Humanoit v1.1.0 的非官方中文整合版（第 ''' + str(json.loads((root / 'package.json').read_text('utf8'))['zhEdition']) + ''' 版）。
+官方编辑器：https://humanoit.dev/
+原项目：https://github.com/azakhary/humanoit，作者 Avetis Zakharyan，代码使用 MIT 许可证。
+本版以原项目提交 8eb6077 为基础，并加入了之后仍能在本机独立运行的一部分官方更新。
 
 修改内容：
-1. 增加简体中文界面和中文文档。界面翻译在显示时进行，项目文件格式与原版相同。
+1. 增加中文文档，并扩充官方的简体中文界面，默认显示中文，可在设置中切换为英文。界面翻译在显示时进行，项目文件格式与原版相同。
 2. 增加 Windows 启动程序，随附 Node.js、Python、NumPy、SciPy 和 Google MediaPipe 特征点模型。
 3. 关闭命令行版 Companion 的自动更新。
 4. 将提供给 AI 助手的说明、工具描述、状态提示和复制的指令译为中文，工具名、参数和标识保持原样。
 5. 许可与鸣谢页面改为中文参考译文，链接的许可证原文未改动。
-6. 界面图片不在原项目的 MIT 许可范围内，因此没有随附，首次启动时从原作者网站 humanoit.dev 或原项目仓库下载。
+6. 附带 Humanoit 自有的界面图片。它们不在 MIT 许可范围内，由原作者同意随本整合版提供（见原项目 Issue #47），再用于其他用途需另行取得同意。
 7. 去掉了单独下载用的 Companion 安装包，启动程序已经自带 Companion。
 
-翻译和启动程序同样按 MIT 许可证提供。原作者未参与、也未认可此修改版。
+翻译和启动程序同样按 MIT 许可证提供。原作者同意使用 Humanoit 的名称、标志和界面图片，但没有参与制作此版本，也不为它提供支持。
 第三方组件的许可证见 output/web/licenses、mcp/Dependencies.txt、bin/LICENSE 和 python 文件夹。
 ''', 'utf-8-sig')
 # Every local link must point to a page that exists.

@@ -8,7 +8,7 @@
 | `icon.py` | 画启动器图标 |
 | `docs.py` | 把 `docs/zh-CN` 的教程转成网页 |
 | `npm run build:web` | 构建中文编辑器 |
-| `build.mjs` | 编译启动器，收集文件，生成压缩包 |
+| `build.mjs` | 编译启动器，收集文件（不含原项目的界面图片），生成压缩包 |
 
 其他文件：
 
@@ -20,5 +20,6 @@
 | `zh/mcp`、`zh/skills`、`zh/public` | AI 助手说明和许可页面的中文版 |
 | `Launcher.cs` | Windows 启动窗口 |
 | `launch.mjs` | 启动编辑器和 Companion |
+| `images.mjs` | 首次启动时从原作者网站下载界面图片，并核对校验值 |
 
 改进翻译时，编辑 `zh-CN.json` 或 `zh/strings.json` 后重新构建即可。原版更新后，如果某条服务端原文已经不存在，构建会停下并列出它。

@@ -35,6 +35,8 @@ for f in ['LICENSE', 'LICENSES.md', 'AUTHORS']:
 3. 关闭命令行版 Companion 的自动更新。
 4. 将提供给 AI 助手的说明、工具描述、状态提示和复制的指令译为中文，工具名、参数和标识保持原样。
 5. 许可与鸣谢页面改为中文参考译文，链接的许可证原文未改动。
+6. 界面图片不在原项目的 MIT 许可范围内，因此没有随附，首次启动时从原作者网站 humanoit.dev 或原项目仓库下载。
+7. 去掉了单独下载用的 Companion 安装包，启动程序已经自带 Companion。
 
 翻译和启动程序同样按 MIT 许可证提供。原作者未参与、也未认可此修改版。
 第三方组件的许可证见 output/web/licenses、mcp/Dependencies.txt、bin/LICENSE 和 python 文件夹。

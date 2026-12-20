@@ -146,6 +146,9 @@ class Launcher : Form {
         open.Enabled = true;
         OpenEditor();
       });
+    } else if (e.Data.StartsWith("@note ")) {
+      var note = e.Data.Substring(6);
+      Ui(delegate { detail.Text = note; });
     } else if (e.Data.StartsWith("@error ")) {
       var message = e.Data.Substring(7);
       Ui(delegate { Fail(message); });

@@ -2,6 +2,7 @@ import {attr,button,div,h,icon,info,span} from '../ui.js'
 import {integrationPages} from '../api-keys.js'
 import {settingsSession} from './session.js'
 import {settingsPages} from './pages.js'
+import {searchable} from '../../i18n/index.js'
 import './settings.css'
 
 export function settingsDialog(ctx,start='editor'){
@@ -42,7 +43,8 @@ export function settingsDialog(ctx,start='editor'){
       page.control=button(page.title,()=>show(page),'','settings-item')
       list.append(page.control)
       page.index=[group.title,page.title,page.aliases,page.content.textContent,
-        ...Array.from(page.content.querySelectorAll('[aria-label]'),el=>el.getAttribute('aria-label'))].join(' ').toLowerCase()
+        ...Array.from(page.content.querySelectorAll('*'),el=>el.children.length?'':el.textContent),
+        ...Array.from(page.content.querySelectorAll('[aria-label]'),el=>el.getAttribute('aria-label'))].map(text=>searchable(text||'')).join(' ').toLowerCase()
       const scope=page.scope||(page.project?'Current project':page.account?'Local account':'This browser')
       const note=page.project?'Save the project to keep these changes in its file.':
         page.account?'Saved on this computer for your account. Keys stay out of project files.':null

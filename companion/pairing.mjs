@@ -19,7 +19,7 @@ function readConnections(file){
       if(/^[a-f0-9]{64}$/.test(hash)&&typeof origin==='string')saved.set(hash,origin)
     }
   }catch(error){
-    if(error.code!=='ENOENT')console.warn('Could not read saved Companion connections. Connect again to approve this editor.')
+    if(error.code!=='ENOENT')console.warn('无法读取已保存的 Companion 连接，请重新连接并批准此编辑器。')
   }
   return saved
 }
@@ -88,7 +88,7 @@ function page(res,body,script=''){
   res.setHeader('Content-Security-Policy',`default-src 'none'; connect-src 'self'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`)
   res.setHeader('Content-Type','text/html; charset=utf-8')
   res.end(`<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Humanoit Companion</title>
 <style nonce="${nonce}">
@@ -112,9 +112,9 @@ ${body}</main>${script?`<script nonce="${nonce}">${script}</script>`:''}</body><
 }
 
 export function readyPage(res){
-  page(res,`<h1>Ready to connect</h1>
-<p>Return to Humanoit in your browser. If it doesn’t reconnect automatically, choose Connect. Allow local network access if prompted, then check the editor address before approving.</p>
-<p>Keep Humanoit Companion running while using native features. You can close this tab.</p>`)
+  page(res,`<h1>已准备好连接</h1>
+<p>请返回浏览器中的 Humanoit。如果没有自动重新连接，请选择“连接”。如有提示，请允许访问本地网络，并在批准前核对编辑器地址。</p>
+<p>使用本机功能时请保持 Humanoit Companion 运行。此标签页可以关闭。</p>`)
 }
 
 export function connectPage(res,query,origins,grants){
@@ -125,18 +125,18 @@ export function connectPage(res,query,origins,grants){
   if(!challenge)return res.writeHead(429).end()
   // origin is a canonical, validated web origin. All other substitutions are
   // restricted to UUID/base64url characters. The URL never carries a grant.
-  page(res,`<h1>Allow this editor to connect?</h1>
+  page(res,`<h1>允许此编辑器连接？</h1>
 <code>${origin}</code>
-<p>This site can bake cloth and voice, process hair locally and change your provider settings. It can read verified character packages and install models or hair software. AI tools can send images to Google or Tripo and incur charges.</p>
-<p role="status">Only allow a site you trust. ${remember?'This browser can reconnect after Companion restarts until you choose Disconnect in Humanoit.':'Access ends when you disconnect, quit Companion or the temporary session expires.'}</p>
-<footer><button id="cancel">Cancel</button><button id="allow">Allow connection</button></footer>`,`
+<p>此网站可以烘焙布料和语音、在本地处理头发，并更改你的服务商设置。它可以读取经过校验的角色资源包，并安装模型或头发软件。AI 工具可能会将图片发送给 Google 或 Tripo，并产生费用。</p>
+<p role="status">请只允许你信任的网站。${remember?'在你于 Humanoit 中选择“断开连接”之前，Companion 重启后此浏览器可以自动重新连接。':'断开连接、退出 Companion 或临时会话过期后，访问权限即失效。'}</p>
+<footer><button id="cancel">取消</button><button id="allow">允许连接</button></footer>`,`
 const allow=document.querySelector('#allow')
 const statusText=document.querySelector('[role=status]')
 const editor=window.opener
 document.querySelector('#cancel').onclick=()=>window.close()
 function retry(){
   allow.disabled=true
-  statusText.textContent='Return to the editor and choose Connect again.'
+  statusText.textContent='请返回编辑器并重新选择“连接”。'
 }
 if(!editor||editor.closed)retry()
 allow.onclick=async event=>{

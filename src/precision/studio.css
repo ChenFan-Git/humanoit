@@ -42,7 +42,7 @@ input[type=number]{width:71px;text-align:right;border:1px solid var(--edge);bord
 @media(max-width:720px){.base-title{margin:0;white-space:nowrap}.base-title h3{display:none}}
 
 /* Use the same NixieFX surface and controls as the character workspace. */
-:root{--mono:'JetBrains Mono',monospace;--paper:var(--pg-panel);--fill:var(--pg-sunken);--ink:var(--pg-text);--sub:var(--pg-text-2);--accent:var(--pg-accent-2);color-scheme:dark}
+:root{--mono:'JetBrains Mono',Consolas,'Microsoft YaHei UI','PingFang SC',monospace;--paper:var(--pg-panel);--fill:var(--pg-sunken);--ink:var(--pg-text);--sub:var(--pg-text-2);--accent:var(--pg-accent-2);color-scheme:dark}
 body{background:var(--pg-app);color:var(--pg-text);font:12px/1.45 var(--pg-interface-font);--ink:var(--pg-text);--accent:var(--pg-accent-2);--edge:var(--pg-border-2);--wash:#49352c}
 #app{grid-template:46px minmax(0,1fr)/minmax(0,1fr) 8px clamp(326px,var(--right-width,380px),43vw);gap:10px 5px;padding:0 10px 10px}
 header{background:linear-gradient(#2d2925,#25211f);margin-inline:-10px;padding:0 14px}

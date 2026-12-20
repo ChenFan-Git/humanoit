@@ -6,7 +6,7 @@
 @import '@fontsource/michroma/latin-400.css';
 @import '@fontsource/jetbrains-mono/latin-400.css';
 :root {
-  --pg-interface-font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --pg-interface-font: "IBM Plex Sans", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
   --pg-logo-font: "Michroma", "IBM Plex Sans", sans-serif;
   --pg-app: #1c1a18;
   --pg-panel: #252220;

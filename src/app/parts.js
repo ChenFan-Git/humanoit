@@ -419,7 +419,7 @@ export function jointProperties(ctx,id,end=null){
       if(ctx.joint!==id||ctx.boneEnd!==end)return
       ctx.joint=ctx.boneEnd=null
       ctx.guides.paint()
-      const picker=ctx.dom.editor.querySelector('[aria-label="Selected joint"]')
+      const picker=ctx.dom.editor.querySelector('[aria-label="Selected joint"],[data-label-en="Selected joint"]')
       if(picker)picker.value=''
     },
     render(watch){

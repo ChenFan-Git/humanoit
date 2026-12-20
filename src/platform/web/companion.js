@@ -1,3 +1,4 @@
+import {zh} from '../../i18n/index.js'
 import {supportsPackageRoute} from '../../../services/package-catalog.mjs'
 import {companionCommand} from './install-command.js'
 import {companionPurpose} from './install-instructions.js'
@@ -57,7 +58,7 @@ function approve(signal,remember,offline){
   const popup=window.open('about:blank',nonce,'popup,width=490,height=515')
   if(!popup)throw Error('Allow pop-ups for this editor and choose Connect again.')
   popup.document.title='Humanoit Companion'
-  popup.document.body.textContent='Looking for Humanoit Companion on this computer…'
+  popup.document.body.textContent=zh('Looking for Humanoit Companion on this computer…')
   return new Promise((resolve,reject)=>{
     let done=false
     function finish(grant,reason){

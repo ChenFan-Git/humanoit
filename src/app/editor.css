@@ -3,7 +3,7 @@
   --sub:var(--pg-text-2);--faint:#978d84;--line:var(--pg-border);--hair:#332f2b;
   --fill:var(--pg-sunken);--hover:var(--pg-hover);--accent:var(--pg-accent-2);
   --strong:#ffb492;--soft:#49352c;--gap:12px;--head:46px;
-  --mono:'JetBrains Mono',monospace;
+  --mono:'JetBrains Mono',Consolas,'Microsoft YaHei UI','PingFang SC',monospace;
 }
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--pg-border-3) transparent}
 body,h1,h2,h3,p,figure,hr{margin:0}
@@ -383,8 +383,8 @@ button.danger{color:#ed8a7e}button.primary.danger{background:#ae3755;color:white
 @container stage (max-width:670px){
  .stage :is(.show-clothes,.show-hair){font-size:0;gap:0;margin:0 3px}
  .stage :is(.show-clothes,.show-hair) .tlabel:after{font-size:11px;margin-left:4px}
- .show-clothes .tlabel:after{content:"Clothes"}
- .show-hair .tlabel:after{content:"Hair"}
+ .show-clothes .tlabel:after{content:"服装"}
+ .show-hair .tlabel:after{content:"头发"}
 }
 @container stage (max-width:610px){
  .stage-right .snap,.cam-selector>.ic:first-child{display:none}

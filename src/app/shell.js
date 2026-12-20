@@ -1,3 +1,4 @@
+import {searchable} from '../i18n/index.js'
 import {hasClothing} from '../clothing/visibility.js'
 import {presetThumbnail as thumbnail} from './project-catalog.js'
 import {viewportProperties} from './viewport-properties.js'
@@ -211,7 +212,7 @@ export function shell(ctx){
       const list=saveList?ctx.saved.map(p=>({id:p.id,label:p.state.name,img:p.thumb,saved:p})):
         presetsFor(ctx.s.engine).map(k=>({id:k,label:labelOf(k)}))
       for(const {id,label,img,saved} of list){
-        if(ctx.query&&!label.toLowerCase().includes(ctx.query.toLowerCase())&&!id.toLowerCase().includes(ctx.query.toLowerCase()))continue
+        if(ctx.query&&!searchable(label).toLowerCase().includes(ctx.query.toLowerCase())&&!id.toLowerCase().includes(ctx.query.toLowerCase()))continue
         const pic=div('preset-picture',span('tick-mark',icon('Check',12)))
         const preview=saved?img:thumbnail(id,ctx.s.engine)
         if(preview){
@@ -277,7 +278,7 @@ export function shell(ctx){
     status.hidden=ctx.comparing||!status.textContent
     pressed(drawer,gallery.offsetWidth>0)
     pressed(props,inspector.root.offsetWidth>0)
-    const pose=$('select[aria-label=Pose]',editor)
+    const pose=$('select[aria-label=Pose],select[data-label-en=Pose]',editor)
     if(pose){
       if(ctx.s.pose==='sitting'&&!pose.querySelector('option[value="sitting"]')){
         pose.add(attr(new Option(ctx.body.poses.sitting,'sitting'),{hidden:'',disabled:''}))

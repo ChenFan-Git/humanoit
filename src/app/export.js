@@ -8,6 +8,7 @@ import {assemblyProjectFiles} from './storage.js'
 import {zipSync,strToU8} from 'fflate'
 import {capture} from './photo.js'
 import {measurementRows} from './measurement-report.js'
+import {zh} from '../i18n/index.js'
 const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"'
 function wardrobeNote({included,omitted}){
   const names=items=>items.map(({name,type,inactiveMarks:n})=>{
@@ -23,7 +24,8 @@ export function measurements(ctx){
   const rows=[['Group','Measurement','Unit','Target','Fitted','With sculpt','Minimum target','Maximum target','Read only']]
   for(const row of measurementRows(ctx))
     rows.push([row.group,row.label,row.unit,row.target,row.fitted,row.value,row.min,row.max,row.readOnly])
-  return rows.map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n'
+  // Excel needs the byte order mark to read Chinese labels.
+  return '\ufeff'+rows.map(r=>r.map(v=>quote(typeof v==='boolean'?v?'是':'否':typeof v==='string'?zh(v):v)).join(',')).join('\r\n')+'\r\n'
 }
 export async function exportAsset(ctx,kind,save=download){
   if(!isCharacterFile(kind)&&!['glb','obj','assembly','animation','game','csv','maps','faceMaps'].includes(kind))

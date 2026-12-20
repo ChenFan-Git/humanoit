@@ -198,6 +198,14 @@ leg-widths.json
 !/docs/images/studio.webp
 !/docs/images/tiptoe.webp
 !/docs/images/wire.webp
+!/docs/zh-CN/images/anime.webp
+!/docs/zh-CN/images/clothing.webp
+!/docs/zh-CN/images/compare.webp
+!/docs/zh-CN/images/export.webp
+!/docs/zh-CN/images/expression.webp
+!/docs/zh-CN/images/launcher.webp
+!/docs/zh-CN/images/overview.webp
+!/docs/zh-CN/images/pose.webp
 
 # Prepared assets and managed downloads live outside source.
 /src/clothing/assets/stocking-*

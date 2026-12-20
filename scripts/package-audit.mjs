@@ -80,7 +80,15 @@ const guideImages=new Map([
   ['docs/images/stance.webp','c864916b72239469ea5059149be077cdad26dfb23c13532291300fdc44246465'],
   ['docs/images/studio.webp','8a3c0831b33d7264b46a799c4e2c6fe0b7316c3e0c3ad6b3f57e09f0b8127fd2'],
   ['docs/images/tiptoe.webp','a94a809930178f92d728de31d2cad3543c2d19c8e2bacce21a97fb2fd7b6f8aa'],
-  ['docs/images/wire.webp','d1fcea6e24a7706b8e4510e51ea45826b1802e3317c48ccaa09d766ab2d1d46c']
+  ['docs/images/wire.webp','d1fcea6e24a7706b8e4510e51ea45826b1802e3317c48ccaa09d766ab2d1d46c'],
+  ['docs/zh-CN/images/anime.webp','0643be8d8f482f8eae92805f08c00beffde500d87867efeafe3757dfa755aa57'],
+  ['docs/zh-CN/images/clothing.webp','232bed88b5b9e1ab5e28902734d0dbdb9e2b81f1a4ae0d06a3182ae2cd72fbb4'],
+  ['docs/zh-CN/images/compare.webp','ac2dbe7be90d7947de588e20b591601ad0791368b0c727b3f07b0059f1bafb27'],
+  ['docs/zh-CN/images/export.webp','516a9e5d519239ef1e9d02839db5483e68028245f1a508e47193b88477e3be40'],
+  ['docs/zh-CN/images/expression.webp','9e7133b9b2f2fe566b62b0337667bf3dd1b48e0e919d723ddca583a48f3a7af3'],
+  ['docs/zh-CN/images/launcher.webp','0317939e53e815a7c7bbdbabfe9956ffbc6847d36ba70dce391159f3c73c8ffc'],
+  ['docs/zh-CN/images/overview.webp','010bbb16044fcfddbfe621f2ea02e03243a23c90fcc0363b20836243cfceaf82'],
+  ['docs/zh-CN/images/pose.webp','f5d824740e318ac2bc5fe4658c40544e5aae6ff9edd06bb4f26c9d502149cf7c']
 ])
 // The locked meshoptimizer JavaScript embeds WASM in chunks. Match those
 // exact fragments instead of exempting every bundle that contains one.

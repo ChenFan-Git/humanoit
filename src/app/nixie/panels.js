@@ -1,5 +1,6 @@
 import {attr,clamp,div,icon,h} from '../ui.js'
 import {pref,setPref} from '../preferences.js'
+import {searchable} from '../../i18n/index.js'
 
 export function handle(root,panel,left,scope=''){
   const side=left?'left':'right',label=left?'character editor':'inspector',key=scope+side+'Width'
@@ -48,6 +49,12 @@ export function filterFields(ctx,fields,keep){
   const rows=[...fields.querySelectorAll('.param,.axes,.sk-row,.read-row,.color-row')]
   if(!keep)ctx.fieldQuery=''
   if(rows.length<5)return
+  // Read the original labels once, before the page shows them in Chinese.
+  const words=new Map(rows.map(row=>{
+    const name=row.querySelector('label,.line-label,.metric-name')?.textContent||row.textContent
+    const title=row.closest('details')?.querySelector('summary')?.textContent||''
+    return [row,[title,name,row.dataset.search||''].map(searchable).join(' ').toLowerCase()]
+  }))
   const input=attr(h('input'),{type:'search',placeholder:'Filter controls','aria-label':'Filter controls'})
   const empty=div('hint pad','No matching controls')
   fields.append(empty)
@@ -56,9 +63,7 @@ export function filterFields(ctx,fields,keep){
     ctx.fieldQuery=input.value
     const query=input.value.trim().toLowerCase()
     for(const row of rows){
-      const name=row.querySelector('label,.line-label,.metric-name')?.textContent||row.textContent
-      const title=row.closest('details')?.querySelector('summary')?.textContent||''
-      row.hidden=!(title+' '+(row.dataset.search||name)).toLowerCase().includes(query)
+      row.hidden=!words.get(row).includes(query)
     }
     for(const g of groups){
       const children=rows.filter(row=>g.contains(row))

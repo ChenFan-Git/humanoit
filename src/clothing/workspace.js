@@ -551,7 +551,8 @@ export function clothingWorkspace(ctx){
     if(markers)markers.hidden=!editing()||toolbar.hidden
     const playing=animate?testing:item?.pattern?!!bake:running||!paused&&instances().some(r=>r.instance.active)
     const label=animate?(playing?'Stop':'Play'):item?.pattern?(bake?'Cancel bake':'Bake drape'):playing?'Pause':'Simulate'
-    if(tools.run.textContent!==label){
+    if(tools.run.dataset.state!==label){
+      tools.run.dataset.state=label
       tools.run.replaceChildren(icon(playing?animate?'Square':'Pause':'Play'),span('',label))
       tools.run.setAttribute('aria-label',label)
     }

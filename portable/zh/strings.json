@@ -1,0 +1,3315 @@
+{
+ "messages": [
+  [
+   "Outfit changed. Read humanoit_list_outfit again.",
+   "搭配已更改，请重新读取 humanoit_list_outfit。"
+  ],
+  [
+   "Remove the animation rig before smoothing the face.",
+   "平滑面部前请先移除动画绑定。"
+  ],
+  [
+   "Close Settings before requesting edits.",
+   "请求编辑前请先关闭设置窗口。"
+  ],
+  [
+   "Inspect only. Ask the user to check Allow editor control in Settings → Integrations → AI assistant (MCP), then close Settings.",
+   "仅可查看。请让用户在“设置 → 集成 → AI 助手 (MCP)”中勾选“允许控制编辑器”，然后关闭设置。"
+  ],
+  [
+   "That name is taken or the file changed on disk. Save As with a new name.",
+   "该名称已被使用，或磁盘上的文件已改变。请用新名称另存为。"
+  ],
+  [
+   "Invalid fit. Check the input coordinates and pose.",
+   "拟合无效，请检查输入坐标和姿势。"
+  ],
+  [
+   "Checking surface distances…",
+   "正在检查表面距离…"
+  ],
+  [
+   "Reading custom mesh…",
+   "正在读取自定义网格…"
+  ],
+  [
+   "Could not complete the fit. Check the editor for details.",
+   "无法完成拟合，请在编辑器中查看详情。"
+  ],
+  [
+   "Could not bake this garment. Check pins, panel placement and the local NeDO service in the editor.",
+   "无法烘焙此服装。请在编辑器中检查固定点、版片位置和本地 NeDO 服务。"
+  ],
+  [
+   "Bake cancelled. No new drape was applied.",
+   "烘焙已取消，没有应用新的悬垂。"
+  ],
+  [
+   "Choose Full shading before capturing a fit map.",
+   "截取贴合图前请选择“完整”着色。"
+  ],
+  [
+   "Pause playback before editing hair.",
+   "编辑头发前请暂停播放。"
+  ],
+  [
+   "Applying hairstyle…",
+   "正在应用发型…"
+  ],
+  [
+   "Choose Body, Head, Hair or Clothing for a review capture.",
+   "审核截图请选择身体、头部、头发或服装。"
+  ],
+  [
+   "Browser storage unavailable. Preferences could not be saved.",
+   "浏览器存储不可用，无法保存偏好设置。"
+  ],
+  [
+   "Result too large. Request a smaller capture or page.",
+   "结果过大，请减小截图尺寸或分页数量。"
+  ],
+  [
+   "Bridge unreachable · Retrying every 2.5 seconds",
+   "无法连接桥接 · 每 2.5 秒重试一次"
+  ],
+  [
+   "Choose Clothing or an apparel piece.",
+   "请选择“服装”或一件服饰。"
+  ],
+  [
+   "Send apparelBrief with the worn layer ID before previewing this piece.",
+   "预览此单品前，请发送带有穿着图层 ID 的 apparelBrief。"
+  ],
+  [
+   "Show the declared layers. Match the Clothing brief to all visible layers.",
+   "请显示声明的图层，并让服装说明与所有可见图层一致。"
+  ],
+  [
+   "Check the visible layers and renew apparelBrief and evidence for this version.",
+   "请检查可见图层，并为此版本更新 apparelBrief 和证据。"
+  ],
+  [
+   "Return to the idle fitted character before checking apparel.",
+   "检查服饰前请返回待机的拟合角色。"
+  ],
+  [
+   "Outfit changed after approval. Restart Clothing and recheck the current outfit.",
+   "搭配在批准后已更改，请重新开始“服装”并复查当前搭配。"
+  ],
+  [
+   "Legacy clothing is visible. Replace it with reviewable wardrobe layers, hide it or accept this preview as a draft.",
+   "可见旧版服装。请用可检查的衣橱图层替换、隐藏它，或将此预览作为草稿接受。"
+  ],
+  [
+   "Missing garment brief with the visible layers, maker and defining features.",
+   "缺少包含可见图层、制作者和标志性特征的服装说明。"
+  ],
+  [
+   "Missing fresh matched fit-preview.",
+   "缺少新的匹配 fit-preview。"
+  ],
+  [
+   "Missing material light sweep.",
+   "缺少材质灯光扫描。"
+  ],
+  [
+   "Wait for user approval of each garment first.",
+   "请先等待用户批准每件服装。"
+  ],
+  [
+   "Match every visible outfit layer to its own approved garment brief.",
+   "请将每个可见搭配图层与其已批准的服装说明匹配。"
+  ],
+  [
+   "Correct the visible defect before reviewing this version again.",
+   "再次检查此版本前，请修正可见的缺陷。"
+  ],
+  [
+   "Outfit changed. Refresh apparelBrief and capture fresh proof.",
+   "搭配已更改，请刷新 apparelBrief 并捕获新的证据。"
+  ],
+  [
+   "Complete the visual review first.",
+   "请先完成视觉检查。"
+  ],
+  [
+   "The garment changed. Refresh apparelBrief first.",
+   "服装已更改，请先刷新 apparelBrief。"
+  ],
+  [
+   "This version already passed.",
+   "此版本已通过。"
+  ],
+  [
+   "Choose an active garment or Clothing.",
+   "请选择有效的服装或“服装”节点。"
+  ],
+  [
+   "Check the current garment in the editor.",
+   "请在编辑器中检查当前服装。"
+  ],
+  [
+   "Check the latest fit-preview and each garment approval before accepting this draft.",
+   "接受此草稿前，请检查最新的 fit-preview 和每件服装的批准状态。"
+  ],
+  [
+   "Accepted as shown. ",
+   "已按现状接受。 "
+  ],
+  [
+   "Artist requested changes.",
+   "创作者请求修改。"
+  ],
+  [
+   "Could not encode the comparison sheet.",
+   "无法编码对比图。"
+  ],
+  [
+   "Choose a fitting branch to compare.",
+   "请选择要对比的拟合分支。"
+  ],
+  [
+   "Comparison sheet exceeds the 12 MiB image limit.",
+   "对比图超过 12 MiB 图片上限。"
+  ],
+  [
+   "Request interrupted. Check the project and any submitted jobs before retrying.",
+   "请求中断。重试前请检查项目和已提交的任务。"
+  ],
+  [
+   "Choose PNG, JPEG or WebP images up to 12 MB each.",
+   "请选择每张不超过 12 MB 的 PNG、JPEG 或 WebP 图片。"
+  ],
+  [
+   "The file does not match its image format.",
+   "文件与其图片格式不符。"
+  ],
+  [
+   "Cannot decode this image. Choose another file.",
+   "无法解码此图片，请选择其他文件。"
+  ],
+  [
+   "Choose images up to 48 megapixels.",
+   "请选择不超过 4800 万像素的图片。"
+  ],
+  [
+   "Could not read the local fitting template.",
+   "无法读取本地拟合模板。"
+  ],
+  [
+   "Review the ten views before fitting.",
+   "拟合前请检查十张视图。"
+  ],
+  [
+   "This wizard is working in another tab. Use that editor to check progress.",
+   "此向导正在另一个标签页中工作，请在那个编辑器中查看进度。"
+  ],
+  [
+   "Wait for this request to finish or pause it first.",
+   "请等待此请求完成，或先暂停它。"
+  ],
+  [
+   "Check the latest garment comparison first.",
+   "请先检查最新的服装对比图。"
+  ],
+  [
+   "Choose a garment or Clothing.",
+   "请选择一件服装或“服装”节点。"
+  ],
+  [
+   "Garment changed. Publish a new fit-preview first.",
+   "服装已更改，请先发布新的 fit-preview。"
+  ],
+  [
+   "Check the approved front and side reference images.",
+   "请检查已批准的正面和侧面参考图片。"
+  ],
+  [
+   "The character changed while preparing the comparison. Submit again when ready.",
+   "准备对比图时角色已更改，就绪后请重新提交。"
+  ],
+  [
+   "Capturing front and side for review…",
+   "正在捕获正面和侧面以供检查…"
+  ],
+  [
+   "The garment changed during capture. Check the fit again.",
+   "捕获期间服装已更改，请重新检查拟合。"
+  ],
+  [
+   "Check the current review before comparing.",
+   "对比前请先查看当前的检查。"
+  ],
+  [
+   "The previews changed. Review the current views before approving.",
+   "预览已更改，批准前请查看当前视图。"
+  ],
+  [
+   "Wait for the current request to finish.",
+   "请等待当前请求完成。"
+  ],
+  [
+   "Ask the user to enable internal research hair in the Hair node.",
+   "请让用户在“头发”节点中启用内部研究用头发。"
+  ],
+  [
+   "Wait for the current editor fit to finish.",
+   "请等待当前编辑器拟合完成。"
+  ],
+  [
+   "Enable Tripo in New Human first.",
+   "请先在“新建人物”中启用 Tripo。"
+  ],
+  [
+   "Connect a Projects folder before scanning.",
+   "扫描前请连接 Projects 文件夹。"
+  ],
+  [
+   "Enable Nano Banana in New Human first.",
+   "请先在“新建人物”中启用 Nano Banana。"
+  ],
+  [
+   "Preparing Tripo scan…",
+   "正在准备 Tripo 扫描…"
+  ],
+  [
+   "Wizard result could not be saved. Check browser storage and reload before continuing.",
+   "无法保存向导结果。继续前请检查浏览器存储并重新加载。"
+  ],
+  [
+   "Project changed. Check the active editor before fitting.",
+   "项目已更改，拟合前请检查当前编辑器。"
+  ],
+  [
+   "Fit applied. Check the character in the editor.",
+   "拟合已应用，请在编辑器中检查角色。"
+  ],
+  [
+   "Head mesh ready. Mark seven landmarks and fit the surface.",
+   "头部网格就绪，请标记七个特征点并拟合表面。"
+  ],
+  [
+   "Connection failed. Check provider history before retrying.",
+   "连接失败，重试前请查看服务商历史记录。"
+  ],
+  [
+   "3D overview ready. Check the seven landmarks.",
+   "3D 概览就绪，请检查七个特征点。"
+  ],
+  [
+   "The head fit was applied but wizard progress could not be saved. Inspect before continuing.",
+   "头部拟合已应用，但无法保存向导进度，继续前请先检查。"
+  ],
+  [
+   "Could not read this image.",
+   "无法读取此图片。"
+  ],
+  [
+   "Unknown wizard image.",
+   "未知的向导图片。"
+  ],
+  [
+   "Unknown wizard action.",
+   "未知的向导操作。"
+  ],
+  [
+   "Wizard changed. Poll and check the latest feedback.",
+   "向导已更改，请查看最新反馈。"
+  ],
+  [
+   "The wizard is paused.",
+   "向导已暂停。"
+  ],
+  [
+   "The wizard changed. Copy the current wizard instructions.",
+   "向导已更改，请复制当前的向导指令。"
+  ],
+  [
+   "The measured candidate failed safety checks. Inspect ",
+   "测量得到的候选未通过安全检查。请查看"
+  ],
+  [
+   "Open Hair → Hairstyle → Generate and connect the local hair service.",
+   "请打开“头发 → 发型 → 生成”并连接本地头发服务。"
+  ],
+  [
+   "SAFE-Hair is unavailable. Review setup and terms in Hair → Hairstyle → Generate.",
+   "SAFE-Hair 不可用，请在“头发 → 发型 → 生成”中检查设置和条款。"
+  ],
+  [
+   "Wait for the other local SAFE-Hair job to finish.",
+   "请等待另一个本地 SAFE-Hair 任务完成。"
+  ],
+  [
+   "Local SAFE-Hair failed. Check Hair → Generate and use a clear, front-facing portrait with the hair fully visible.",
+   "本地 SAFE-Hair 失败。请检查“头发 → 生成”，并使用头发完全可见的清晰正面肖像。"
+  ],
+  [
+   "Enable internal research hair in the Hair node before fitting.",
+   "拟合前请在“头发”节点中启用内部研究用头发。"
+  ],
+  [
+   "Finish the styled front portrait in Preview assets and resume the Hair node.",
+   "请完成“预览资源”中带发型的正面肖像，然后继续“头发”节点。"
+  ],
+  [
+   "Open a MetaHuman character before fitting hair.",
+   "拟合头发前请打开 MetaHuman 角色。"
+  ],
+  [
+   "Research-only hair is hidden in Settings → Export → Asset use. Choose a library hairstyle.",
+   "仅限研究的头发已在“设置 → 导出 → 资源使用”中隐藏，请选择资源库发型。"
+  ],
+  [
+   "The active project or hairstyle changed. Check your character and request the fit again.",
+   "当前项目或发型已更改，请检查角色并重新请求拟合。"
+  ],
+  [
+   "Finish the open edit or dialog and pause playback before applying the local hairstyle.",
+   "应用本地发型前，请完成打开的编辑或对话框并暂停播放。"
+  ],
+  [
+   "Cannot read the styled front portrait. Check Preview assets.",
+   "无法读取带发型的正面肖像，请检查“预览资源”。"
+  ],
+  [
+   "Missing local SAFE-Hair task. Check Hair → Generate.",
+   "缺少本地 SAFE-Hair 任务，请检查“头发 → 生成”。"
+  ],
+  [
+   "Invalid local hair job. Check Hair → Generate.",
+   "本地头发任务无效，请检查“头发 → 生成”。"
+  ],
+  [
+   "Binding strands to the scalp…",
+   "正在将发丝绑定到头皮…"
+  ],
+  [
+   "Cannot fit the local strands. Check the portrait and active head in Hair → Generate.",
+   "无法拟合本地发丝，请在“头发 → 生成”中检查肖像和当前头部。"
+  ],
+  [
+   "Cannot store hair. Check browser storage space.",
+   "无法存储头发，请检查浏览器存储空间。"
+  ],
+  [
+   "Applying portrait hair…",
+   "正在应用肖像头发…"
+  ],
+  [
+   "Could not apply the fitted hairstyle. Check editor warnings.",
+   "无法应用拟合的发型，请检查编辑器警告。"
+  ],
+  [
+   "SAFE-Hair applied for internal noncommercial research. Check the profile, roots and collar in the editor.",
+   "已应用 SAFE-Hair，仅限内部非商业研究。请在编辑器中检查侧面、发根和领口。"
+  ],
+  [
+   "Expected up to 32 agents.",
+   "最多 32 个智能体。"
+  ],
+  [
+   "Expected a unique agent ID.",
+   "需要唯一的智能体 ID。"
+  ],
+  [
+   "Invalid token count.",
+   "令牌数无效。"
+  ],
+  [
+   "Check the revised fit before continuing.",
+   "继续前请检查修订后的拟合。"
+  ],
+  [
+   "Wait for the active fitting step or its review to finish.",
+   "请等待当前拟合步骤或其检查完成。"
+  ],
+  [
+   "Resume Clothing before restarting a garment.",
+   "重新开始服装单品前请先继续“服装”节点。"
+  ],
+  [
+   "Publish the master image first.",
+   "请先发布主图。"
+  ],
+  [
+   "Replace the rejected preview before requesting approval.",
+   "请求批准前请替换被拒绝的预览。"
+  ],
+  [
+   "Publish a final image first.",
+   "请先发布最终图片。"
+  ],
+  [
+   "Publish the revised final image before review.",
+   "检查前请发布修订后的最终图片。"
+  ],
+  [
+   "One or more images are missing.",
+   "缺少一张或多张图片。"
+  ],
+  [
+   "Write a message or attach an image.",
+   "请输入消息或附加图片。"
+  ],
+  [
+   "Explain what needs to change.",
+   "请说明需要修改的内容。"
+  ],
+  [
+   "This wizard changed. Copy its instructions again.",
+   "此向导已更改，请重新复制其指令。"
+  ],
+  [
+   "Choose whether to allow this service.",
+   "请选择是否允许此服务。"
+  ],
+  [
+   "Resume before changing the template.",
+   "更改模板前请先继续。"
+  ],
+  [
+   "Choose one template image.",
+   "请选择一张模板图片。"
+  ],
+  [
+   "This wizard is already running.",
+   "此向导已在运行。"
+  ],
+  [
+   "Add a reference image to start.",
+   "请添加参考图片以开始。"
+  ],
+  [
+   "Start with a reference image.",
+   "请从参考图片开始。"
+  ],
+  [
+   "The wizard is already in this state.",
+   "向导已处于此状态。"
+  ],
+  [
+   "Resume the wizard first.",
+   "请先继续向导。"
+  ],
+  [
+   "Unknown wizard node.",
+   "未知的向导节点。"
+  ],
+  [
+   "Resume this node first.",
+   "请先继续此节点。"
+  ],
+  [
+   "This node cannot be paused.",
+   "此节点无法暂停。"
+  ],
+  [
+   "This node is not paused.",
+   "此节点未暂停。"
+  ],
+  [
+   "This node is locked or paused.",
+   "此节点已锁定或暂停。"
+  ],
+  [
+   "Compare the approved front and left views first.",
+   "请先对比已批准的正面和左侧视图。"
+  ],
+  [
+   "Choose a pending legacy review.",
+   "请选择待处理的旧版检查。"
+  ],
+  [
+   "This fit is not awaiting review.",
+   "此拟合没有等待检查。"
+  ],
+  [
+   "This comparison changed. Check the latest image before deciding.",
+   "此对比图已更改，决定前请查看最新图片。"
+  ],
+  [
+   "Rejected. Read the latest feedback and submit a revised comparison.",
+   "已拒绝，请阅读最新反馈并提交修订后的对比图。"
+  ],
+  [
+   "Review the comparison first.",
+   "请先检查对比图。"
+  ],
+  [
+   "This node is not awaiting review.",
+   "此节点没有等待检查。"
+  ],
+  [
+   "Clothing is not editable.",
+   "“服装”不可编辑。"
+  ],
+  [
+   "The wardrobe already has 64 pieces.",
+   "衣橱已有 64 件单品。"
+  ],
+  [
+   "Only apparel nodes can be removed.",
+   "只能移除服饰节点。"
+  ],
+  [
+   "Remove the garment from the wardrobe before deleting its review history.",
+   "删除检查历史前，请先从衣橱中移除该服装。"
+  ],
+  [
+   "Capture a fresh reference and result comparison before review.",
+   "检查前请重新捕获参考图与结果的对比图。"
+  ],
+  [
+   "Revised fit ready for review.",
+   "修订后的拟合已可检查。"
+  ],
+  [
+   "User approval is required.",
+   "需要用户批准。"
+  ],
+  [
+   "Restart this node before revising its work.",
+   "修订前请重新开始此节点。"
+  ],
+  [
+   "Invalid progress status.",
+   "进度状态无效。"
+  ],
+  [
+   "Invalid output slot.",
+   "输出槽无效。"
+  ],
+  [
+   "Choose one of the ten preview slots.",
+   "请选择十个预览槽之一。"
+  ],
+  [
+   "Choose one output image.",
+   "请选择一张输出图片。"
+  ],
+  [
+   "Choose a head scan before fitting.",
+   "拟合前请选择头部扫描。"
+  ],
+  [
+   "3D fit measured. Review the surface and motion checks.",
+   "3D 拟合已测量，请检查表面和动作。"
+  ],
+  [
+   "Measure the current head scan before deciding.",
+   "决定前请测量当前的头部扫描。"
+  ],
+  [
+   "Describe why the existing head is a better fit.",
+   "请说明为什么现有头部更合适。"
+  ],
+  [
+   "This candidate failed the surface or motion checks.",
+   "此候选未通过表面或动作检查。"
+  ],
+  [
+   "3D fit applied. Check eyes, lips, skin and the neck join.",
+   "3D 拟合已应用，请检查眼睛、嘴唇、皮肤和颈部接合处。"
+  ],
+  [
+   "Tripo is disabled or unavailable on this node.",
+   "此节点的 Tripo 已停用或不可用。"
+  ],
+  [
+   "Invalid scan filename.",
+   "扫描文件名无效。"
+  ],
+  [
+   "Unknown wizard event.",
+   "未知的向导事件。"
+  ],
+  [
+   "Finish the previews and resume fitting first.",
+   "请先完成预览并继续拟合。"
+  ],
+  [
+   "Open an editable, unrigged MetaHuman project.",
+   "请打开可编辑且未绑定的 MetaHuman 项目。"
+  ],
+  [
+   "Stop motion and finish the current edit before fitting.",
+   "拟合前请停止动作并完成当前编辑。"
+  ],
+  [
+   "The character changed. Check the current project before fitting again.",
+   "角色已更改，再次拟合前请检查当前项目。"
+  ],
+  [
+   "Supply a separate fitting image for every view.",
+   "请为每个视图提供单独的拟合图片。"
+  ],
+  [
+   "These previews are unavailable. Check the generated views.",
+   "这些预览不可用，请检查生成的视图。"
+  ],
+  [
+   "The project changed during fitting. Inspect it before retrying.",
+   "拟合期间项目已更改，重试前请检查。"
+  ],
+  [
+   "Auto Align could not finish. Check landmark packages and the editor warnings.",
+   "自动对齐无法完成，请检查特征点资源包和编辑器警告。"
+  ],
+  [
+   "Finish the previews and resume the Head node first.",
+   "请先完成预览并继续“头部”节点。"
+  ],
+  [
+   "Choose a front portrait from your messages or the approved face or hair previews.",
+   "请从你的消息或已批准的面部、头发预览中选择正面肖像。"
+  ],
+  [
+   "This local portrait is unavailable. Check the selected image.",
+   "此本地肖像不可用，请检查所选图片。"
+  ],
+  [
+   ". Use a clear portrait of one person.",
+   "。请使用清晰的单人肖像。"
+  ],
+  [
+   "Use a front portrait with both eyes and the nose visible.",
+   "请使用能看到双眼和鼻子的正面肖像。"
+  ],
+  [
+   "Unable to fit eyes. Check the front portrait.",
+   "无法拟合眼睛，请检查正面肖像。"
+  ],
+  [
+   "Fitted lip surface. ",
+   "已拟合嘴唇表面。 "
+  ],
+  [
+   "Check the corners and contact line.",
+   "请检查嘴角和接触线。"
+  ],
+  [
+   "Too few landmarks. Use a clear, centered front portrait.",
+   "特征点过少，请使用清晰居中的正面肖像。"
+  ],
+  [
+   "Choose a portrait fitting stage.",
+   "请选择肖像拟合阶段。"
+  ],
+  [
+   "Open an editable, unrigged MetaHuman face.",
+   "请打开可编辑且未绑定的 MetaHuman 面部。"
+  ],
+  [
+   "Enable material inheritance to fit the portrait surface.",
+   "启用材质继承以拟合肖像表面。"
+  ],
+  [
+   "Finish editing, stop playback and close Compare before fitting.",
+   "拟合前，请完成编辑、停止播放并关闭“对比”。"
+  ],
+  [
+   "The project changed during fitting. Check the character before retrying.",
+   "拟合期间项目已更改，重试前请检查角色。"
+  ],
+  [
+   "Install Face landmarks in Settings → Integrations → Packages.",
+   "请在“设置 → 集成 → 资源包”中安装“面部特征点”。"
+  ],
+  [
+   "Cannot open the selected portrait.",
+   "无法打开所选肖像。"
+  ],
+  [
+   "No reliable improvement.",
+   "没有可靠的改善。"
+  ],
+  [
+   "Could not apply the portrait fit. Check editor warnings.",
+   "无法应用肖像拟合，请检查编辑器警告。"
+  ],
+  [
+   "Enable Tripo in New Human before requesting a scan.",
+   "请求扫描前请在“新建人物”中启用 Tripo。"
+  ],
+  [
+   "Finish the previews and resume fitting before requesting a scan.",
+   "请求扫描前请完成预览并继续拟合。"
+  ],
+  [
+   "Provide a different fitting preview for each view.",
+   "请为每个视图提供不同的拟合预览。"
+  ],
+  [
+   "The Tripo download does not contain a readable GLB surface.",
+   "Tripo 下载的文件不包含可读取的 GLB 表面。"
+  ],
+  [
+   "Cannot read the scan. Check Companion and Tripo settings.",
+   "无法读取扫描，请检查 Companion 和 Tripo 设置。"
+  ],
+  [
+   "Missing Tripo job ID. Check the provider before resubmitting.",
+   "缺少 Tripo 任务 ID，重新提交前请查看服务商。"
+  ],
+  [
+   "Unexpected Tripo job status.",
+   "Tripo 任务状态异常。"
+  ],
+  [
+   "The Projects folder changed. Reconnect the original folder to save this scan.",
+   "Projects 文件夹已更改，请重新连接原文件夹以保存此扫描。"
+  ],
+  [
+   "Could not verify the saved scan in Projects.",
+   "无法校验 Projects 中保存的扫描。"
+  ],
+  [
+   "Cannot access the saved wizard.",
+   "无法访问已保存的向导。"
+  ],
+  [
+   "A saved wizard attachment is missing.",
+   "缺少已保存的向导附件。"
+  ],
+  [
+   "This wizard changed in another tab. Reload to continue.",
+   "此向导已在另一个标签页中更改，请重新加载以继续。"
+  ],
+  [
+   "The wizard revision must advance before saving.",
+   "保存前向导修订版必须递增。"
+  ],
+  [
+   "An attachment is missing. Add it again before saving.",
+   "缺少一个附件，保存前请重新添加。"
+  ],
+  [
+   "Unknown slider. List the current controls first.",
+   "未知滑块。请先列出当前控件。"
+  ],
+  [
+   "Duplicate slider ID in batch.",
+   "这一批里有重复的滑块 ID。"
+  ],
+  [
+   "Slider changed: ",
+   "滑块已变化："
+  ],
+  [
+   ". Read controls again before editing.",
+   "。编辑前请重新读取控件。"
+  ],
+  [
+   "Slider is currently locked: ",
+   "滑块当前已锁定："
+  ],
+  [
+   "Value outside slider range: ",
+   "数值超出滑块范围："
+  ],
+  [
+   "Expected a whole number: ",
+   "需要整数："
+  ],
+  [
+   "The editor rejected this batch. Check the rig and active constraints.",
+   "编辑器拒绝了这一批编辑。请检查绑定和生效中的约束。"
+  ],
+  [
+   "Fraction from the left of the capture or tile.",
+   "从截图或分格左侧算起的比例。"
+  ],
+  [
+   "Fraction from the top of the capture or tile.",
+   "从截图或分格顶部算起的比例。"
+  ],
+  [
+   "Read the preview mode, saved fill, both sets of adjustments and saved, available and visible Anime face rig flags. Studio means Full. Requires control.",
+   "读取预览模式、已保存的填充方式、两组调整参数，以及动漫面部绑定的已保存、可用和可见状态。Studio 即界面上的“完整”。需要控制权限。"
+  ],
+  [
+   "Select Realistic or Anime in Full and patch only that fill’s settings in one undoable edit. Omit animeFace to preserve the rig choice. The illustrated head hides native face edits. Read humanoit://stylization. Requires control.",
+   "在“完整”模式下选择写实（realistic）或动漫（anime），并只修改该填充方式的设置，作为一次可撤销的编辑。省略 animeFace 会保留当前绑定选择。插画头部会遮住原生面部的编辑效果。请阅读 humanoit://stylization。需要控制权限。"
+  ],
+  [
+   "Full by default. Use the previous mode to restore a diagnostic view.",
+   "默认为“完整”。可传入之前的模式来恢复诊断视图。"
+  ],
+  [
+   "Switch the illustrated head on or off with Anime fill.",
+   "在动漫填充下开启或关闭插画头部。"
+  ],
+  [
+   "Only fields of the requested fill. Face shading requires the Anime face rig.",
+   "只能填写所选填充方式的字段。面部着色需要动漫面部绑定。"
+  ],
+  [
+   "Pass the complete latest humanoit_get_preview result to reject stale edits.",
+   "传入最近一次 humanoit_get_preview 的完整结果，以拒绝过期的编辑。"
+  ],
+  [
+   "Search sliders and color channels by ID, label or group. Query iris for the active eye material on each side, baseColor for skin, lipColor or browColor for face pigments. Returns values, ranges and units. For exact reads pass ids. Requires control.",
+   "按 ID、标签或分组搜索滑块和颜色通道。查询 iris 可得到两侧当前的眼睛材质，baseColor 为皮肤，lipColor 或 browColor 为面部色素。返回数值、范围和单位。要精确读取请传入 ids。需要控制权限。"
+  ],
+  [
+   "Apply character sliders together as one undoable edit. Use IDs and units from humanoit_list_controls. Pass expected from the latest read to reject stale batches. Body measurements set pins. Sculpt edits enable sculpt. Hand and foot surface edits enable detail on that side. Color channels use whole sRGB bytes (0–255). Color edits select Studio shading and preserve the active eye material. Use innerMix, lipTint and lipLowerMix for pigment strength. Requires control.",
+   "把多个角色滑块作为一次可撤销的编辑一起应用。ID 和单位以 humanoit_list_controls 为准。传入最近一次读取的 expected，以拒绝过期的批次。身体测量值会设置固定值。雕刻编辑会启用雕刻。手部和脚部的表面编辑会启用该侧的细节。颜色通道使用 sRGB 整数字节（0–255）。颜色编辑会切换到 Studio 着色，并保留当前眼睛材质。色素强度请用 innerMix、lipTint 和 lipLowerMix。需要控制权限。"
+  ],
+  [
+   "Smooth a local patch of facial skin or restore earlier brush work. One undoable edit. Requires control. Supply either a welded vertex or a point on exposed skin in a humanoit_capture image (also requires capture permission). Match the head, mouth or eyes focus, side and image dimensions. For a triptych use one tile and its angle. Preview first to check the location and displacement without editing.",
+   "平滑面部皮肤的局部区域，或还原之前的笔刷修改。一次可撤销的编辑。需要控制权限。提供一个焊接后的顶点，或 humanoit_capture 图像中外露皮肤上的一个点（后者还需要截图权限）。焦点（head、mouth 或 eyes）、侧别和图像尺寸必须一致。三联图请使用其中一格及其角度。先预览，可在不编辑的情况下检查位置和位移。"
+  ],
+  [
+   "Editable face vertex ID, for example from a preview.",
+   "可编辑的面部顶点 ID，例如来自预览结果。"
+  ],
+  [
+   "For point edits, reject the edit if the pick differs from this preview vertex.",
+   "用点来编辑时，如果选中的顶点与此预览顶点不同，则拒绝编辑。"
+  ],
+  [
+   "Use exactly one vertex or point. Only a point accepts expectedVertex.",
+   "vertex 与 point 只能二选一。只有 point 可以使用 expectedVertex。"
+  ],
+  [
+   "Number of distinct vertices moved across all passes.",
+   "所有遍次中移动过的不同顶点数量。"
+  ],
+  [
+   "Largest displacement in millimetres across all passes.",
+   "所有遍次中的最大位移，单位毫米。"
+  ],
+  [
+   "Read the current measurement CSV values plus named landmarks in posed model space (millimetres, Y up). Requires control.",
+   "读取当前的测量 CSV 数值，以及已摆姿势的模型空间中的命名特征点（毫米，Y 轴向上）。需要控制权限。"
+  ],
+  [
+   "Read one MetaHuman hand or foot in the rest pose (mm). Length follows the digit chain. Width and depth use the middle of the distal segment. PIP to shaft is a unitless ratio. Missing sections and inapplicable ratios are null. Use humanoit_list_controls for slider units and locks. Requires control.",
+   "读取一只 MetaHuman 手或脚在静止姿势下的尺寸（mm）。长度沿指（趾）节链计算，宽度和厚度取自末节中段。PIP 与指干之比没有单位。缺失的截面和不适用的比例为 null。滑块的单位和锁定状态请用 humanoit_list_controls 查看。需要控制权限。"
+  ],
+  [
+   "Check the visible sewn outfit in the current Body Dynamic routine. Open Body or Clothing and stop playback first. Returns three decoded poses, solver and pin counts. With wizard, publish front then left as review evidence and read the resulting images using wizard_image. Requires control and viewport capture.",
+   "在当前身体动态流程中检查可见的缝制服装。请先打开“身体”或“服装”并停止播放。返回三个解码后的姿势、求解器和固定点数量。带 wizard 时，先发布正面再发布左侧作为审核证据，然后用 wizard_image 读取生成的图像。需要控制权限和视口截图权限。"
+  ],
+  [
+   "Use front or left for wizard motion evidence.",
+   "向导的动态证据请使用正面或左侧。"
+  ],
+  [
+   "Render a PNG at the requested angle, focus and size, then restore the editor view. Use angle triptych for front, threeQuarter and left across one image (try 1536x512). Use handPair for both hands. Angle current skips auto-framing, ignores focus and side and uses the requested aspect. Pause playback and spin. Compare cameraKey across captures to detect camera drift. Requires control and viewport capture permission.",
+   "按指定角度、焦点和尺寸渲染 PNG，然后恢复编辑器视图。角度 triptych 会在一张图里并排显示正面、threeQuarter 和左侧（可试用 1536x512）。同时查看双手用 handPair。角度 current 会跳过自动取景，忽略焦点和侧别，使用所要求的宽高比。请先暂停播放和旋转。比较各次截图的 cameraKey 可发现相机偏移。需要控制权限和视口截图权限。"
+  ],
+  [
+   "Inspect named settled lock centers in scalp-relative XYZ mm, root to tip. Peak and tip displacement include binding, edits and contact against source guides. Check both rendered views. Requires project access.",
+   "查看已沉降的命名发束中心线，坐标为相对头皮的 XYZ（mm），从发根到发梢。峰值位移和发梢位移包含了绑定、编辑和接触造成的、相对源引导线的变化。请检查两个渲染视图。需要项目访问权限。"
+  ],
+  [
+   "Propose a new editable cut from a design, no project edit. Read humanoit://hair first. Use scalp-relative mm from approved portraits. For photo paths from reference-hair.py use family reference with explicit locks. Returns a single-use proposal, lock names and estimated signed edge errors before settling. No row means unmeasured. After settling check both edges on each side for extra bends. Use cheek for face clearance. Requires project access.",
+   "根据设计提出新的可编辑发型，不修改项目。请先阅读 humanoit://hair。使用从已批准肖像得到的、相对头皮的 mm 值。来自 reference-hair.py 的照片路径请使用 reference 系列并显式提供 locks。返回一次性提案、发束名称，以及沉降前估算的带符号边缘误差。没有对应行表示未测量。沉降后请检查两侧的内外边缘有没有多余弯折。用 cheek 控制与脸部的间隙。需要项目访问权限。"
+  ],
+  [
+   "Replace active hair using the last proposal, preserving headwear. Checkpoint first. Research-only strand terms. Undoable. Capture both views after settling. Requires project access.",
+   "用最近一次提案替换当前头发，保留头饰。请先保存检查点。发束仅限研究用途的条款。可撤销。沉降后请截取两个视图。需要项目访问权限。"
+  ],
+  [
+   "Reshape applied strands in one edit using revision from apply or fit. Exact group names or omit groups for all. Width, lower, depth and crests are percentages. Other adjustments are mm. Positive drop extends ends. Requires project access.",
+   "用 apply 或 fit 返回的 revision，一次性重塑已应用的发束。填写准确的分组名，或省略 groups 以应用到全部。width、lower、depth 和 crests 为百分比，其他调整为 mm。drop 为正值时延长发梢。需要项目访问权限。"
+  ],
+  [
+   "List project filenames in the authorized Projects folder, 100 at a time. Requires project access.",
+   "列出已授权 Projects 文件夹中的项目文件名，每次 100 个。需要项目访问权限。"
+  ],
+  [
+   "Open a project or switch to its existing tab by filename including extension, in the authorized Projects folder. Leaves other tabs open.",
+   "按文件名（含扩展名）在已授权的 Projects 文件夹中打开项目，或切换到已打开的标签。其他标签保持打开。"
+  ],
+  [
+   "Save the active .humanoit project in place, or supply a new name without extension for Save As. Set expectedFile to the exact current filename to guard against a project switch. Requires project access. Existing copies are never replaced by Save As.",
+   "在原位置保存当前 .humanoit 项目，或提供不带扩展名的新名称进行“另存为”。把 expectedFile 设为当前的准确文件名，可防止项目已被切换。需要项目访问权限。“另存为”不会替换已有文件。"
+  ],
+  [
+   "Export a new GLB to the authorized Projects folder. Supply a name without extension. Animation requires a built rig. Review any terms in the editor. Uses current editor texture size unless specified.",
+   "向已授权的 Projects 文件夹导出新的 GLB。名称不带扩展名。动画需要已构建的绑定。请在编辑器中查看相关条款。未指定时使用编辑器当前的纹理尺寸。"
+  ],
+  [
+   "Fit an OBJ or GLB in the Projects folder without changing the character. Requires control and file access. Use combined for a whole character, body for a headless scan. Axis and OBJ units default to auto. Turn is in degrees. Review RMS and unsigned gaps in mm. The gaps field measures fit to scan. For combined meshes, reverseGaps samples up to 8192 working scan vertices against the fit to flag missed surfaces. Check alignment and limbs before humanoit_apply_fit with the latest fitId.",
+   "用 Projects 文件夹中的 OBJ 或 GLB 进行拟合，不修改角色。需要控制权限和文件访问权限。完整人物用 combined，无头扫描用 body。轴向和 OBJ 单位默认为 auto。turn 的单位是度。请查看以 mm 为单位的 RMS 和无符号间隙。gaps 字段衡量拟合结果到扫描的距离。对于 combined 网格，reverseGaps 会抽取最多 8192 个扫描顶点与拟合结果比较，以标出遗漏的表面。用最新 fitId 调用 humanoit_apply_fit 之前，请检查对齐情况和四肢。"
+  ],
+  [
+   "OBJ or GLB filename in the Projects folder.",
+   "Projects 文件夹中的 OBJ 或 GLB 文件名。"
+  ],
+  [
+   "OBJ only. GLB uses metres.",
+   "仅限 OBJ。GLB 使用米。"
+  ],
+  [
+   "Use the keypoints array from Save points for this scan, with the same registration and zero offset. Give a unique template index or exact point name and [x,y,z] in Y-up cm after axis, units, height and turn. Body excludes head points.",
+   "使用“保存点”为此扫描生成的 keypoints 数组，配准设置相同且偏移为零。提供唯一的模板索引或准确的点名称，以及 [x,y,z]，单位为 cm、Y 轴向上，且已应用轴向、单位、身高和旋转。body 不包含头部的点。"
+  ],
+  [
+   "Also fit the face on a combined scan. Defaults to true.",
+   "在 combined 扫描上同时拟合面部。默认为 true。"
+  ],
+  [
+   "Apply the latest reviewed fit to the unchanged character. Requires control and file access. Undo restores the previous shape.",
+   "把最近一次已审核的拟合应用到未变动过的角色。需要控制权限和文件访问权限。撤销可恢复之前的形状。"
+  ],
+  [
+   "Start one local NeDO drape bake for a visible sewn pattern on the current pose. Use the outfit version. One undoable commit, no file save. Poll humanoit_garment_bake_status with the returned id and job. Requires control.",
+   "为当前姿势下可见的缝制版片启动一次本地 NeDO 悬垂烘焙。请使用服装的 version。一次可撤销的提交，不保存文件。用返回的 id 和 job 轮询 humanoit_garment_bake_status。需要控制权限。"
+  ],
+  [
+   "Check a local pattern bake. Supply id alone after reconnect to inspect the applied drape on this layer. An automatic preview is not an authored bake. Requires control.",
+   "查看本地版片烘焙。重新连接后只传 id，可检查该图层已应用的悬垂效果。自动预览不等于正式烘焙。需要控制权限。"
+  ],
+  [
+   "Stop this assistant’s active garment bake. Keeps any earlier drape. Cannot cancel a manual bake. Requires control.",
+   "停止此助手正在进行的服装烘焙。保留之前的悬垂结果。无法取消手动烘焙。需要控制权限。"
+  ],
+  [
+   "Keep the entire crop within the frame.",
+   "请让整个裁切区域都在画面内。"
+  ],
+  [
+   "Optional independent crop of the approved dressed view. Defaults to the fitted crop.",
+   "可选，已批准着装视图的独立裁切区域。默认与拟合结果的裁切相同。"
+  ],
+  [
+   "Render a worn layer in the assembled editor at native detail resolution. Use id and version from humanoit_list_outfit. Pause motion and spin. Choose area (wearer side) OR roi (x,y,width,height fractions from top left of a full 1024×1152 humanoit_capture at the same angle). Size is the long edge per tile. Sweep shows current light and two opposing grazing keys on one camera. Reuse roi and expectedCameraKey to detect drift. With wizard, supply the declared feature and front or left, current or sweep. This publishes a matched approved-reference detail and returns the wizard id and revision. Otherwise returns PNG and camera metadata. Requires control and viewport capture.",
+   "在组装好的编辑器中，以原生细节分辨率渲染一个已穿着的图层。id 和 version 取自 humanoit_list_outfit。请暂停动作和旋转。area（穿着者的左右侧）与 roi（x、y、宽、高，为同角度 1024×1152 完整 humanoit_capture 从左上角算起的比例）二选一。size 为每格的长边。sweep 在同一相机下显示当前光照和两个相对的掠射主光。重复使用 roi 和 expectedCameraKey 可发现偏移。带 wizard 时，请提供已声明的特征，以及 front 或 left、current 或 sweep；这会发布与已批准参考图配对的细节，并返回向导 id 和 revision。否则返回 PNG 和相机元数据。需要控制权限和视口截图权限。"
+  ],
+  [
+   "In wizard mode both crops must be at most 0.5 per axis with a width:height ratio from 1:4 to 4:1.",
+   "在向导模式下，两个裁切区域在每个方向上最多为 0.5，宽高比为 1:4 到 4:1。"
+  ],
+  [
+   "Up to 1024 for sweeps or 1536 for matched pairs.",
+   "sweep 最大 1024，配对图最大 1536。"
+  ],
+  [
+   "Choose area or roi.",
+   "请选择 area 或 roi。"
+  ],
+  [
+   "Match the approved front or left in current or sweep lighting.",
+   "请与已批准的正面或左侧配对，使用 current 或 sweep 光照。"
+  ],
+  [
+   "Choose a detail crop for both reference and result.",
+   "请为参考图和结果各选择一个细节裁切区域。"
+  ],
+  [
+   "Use up to 1024 for sweeps or 1536 for matched pairs.",
+   "sweep 最大使用 1024，配对图最大使用 1536。"
+  ],
+  [
+   "Capture strain or body proximity on one visible sewn pattern. Use id and version from humanoit_list_outfit. Pause motion and leave Pattern first. Returns the chosen PNG and both signed strain (%) and relative contact (0–1) per panel. Contact cannot measure pressure or identify crossings. Requires control and viewport capture.",
+   "截取一个可见缝制版片的应变或与身体的贴近程度。id 和 version 取自 humanoit_list_outfit。请先暂停动作并离开“版片”。返回所选 PNG，以及每个版片的带符号应变（%）和相对接触度（0–1）。接触度不能衡量压力，也不能识别穿插。需要控制权限和视口截图权限。"
+  ],
+  [
+   "Import one authorized .garment.json or .zmod as an editable project layer, or apply .zfab physical properties to a sewn layer by id and optional region (default whole). No paths. Use the version from humanoit_list_outfit. Send base64 file bytes in consecutive chunks up to 49152 characters, starting at offset 0 and continuing at nextOffset until final. Limit 32 MB. Only final commits. Requires control. Undoable.",
+   "把一个已授权的 .garment.json 或 .zmod 导入为可编辑的项目图层；或者按 id 和可选区域（默认为整体）把 .zfab 的物理属性应用到缝制图层。不接受路径。请使用 humanoit_list_outfit 返回的 version。以连续分块发送 base64 文件内容，每块最多 49152 个字符，从偏移 0 开始，按 nextOffset 继续直到 final。上限 32 MB。只有 final 会提交。需要控制权限。可撤销。"
+  ],
+  [
+   "Specify a worn id and optional panel only for zfab.",
+   "只有 zfab 需要指定已穿着的 id 和可选的版片。"
+  ],
+  [
+   "Inspect a worn layer by id, optionally one region. Reports physical fabric, optical shader, panel grain and UV rotation in degrees, mapScale in repeats per metre, tile sizes and real shader bindings. Active means loaded on a visible material. Unobserved includes whole-layer defaults without their own mesh. No image data. Requires control.",
+   "按 id 检查一个已穿着的图层，可只看一个区域。报告物理面料、光学着色器、版片布纹与 UV 旋转（度）、mapScale（每米重复次数）、图块尺寸和实际的着色器绑定。active 表示已加载到可见材质上。unobserved 包括没有自身网格的整层默认值。不返回图像数据。需要控制权限。"
+  ],
+  [
+   "Set or replace one editable project map, or pass clear:true to remove its override. Use version and key from humanoit_inspect_garment_material. Whole edits all compatible regions. Upload authorized PNG, JPEG or WebP up to 512 px per side and 1.5M encoded characters. No paths or URL prefixes. Send consecutive base64 chunks up to 49152 characters from offset 0, then nextOffset. Only final commits. OpenGL +Y normals, white rough or exposed. Requires control. Undoable.",
+   "设置或替换一张可编辑的项目贴图，或传入 clear:true 移除其覆盖。version 和 key 取自 humanoit_inspect_garment_material。whole 会编辑所有兼容区域。上传已授权的 PNG、JPEG 或 WebP，每边最大 512 px，编码后最多 150 万字符。不接受路径或 URL 前缀。从偏移 0 开始发送连续的 base64 分块，每块最多 49152 个字符，之后按 nextOffset 继续。只有 final 会提交。法线使用 OpenGL +Y，白色表示粗糙或外露。需要控制权限。可撤销。"
+  ],
+  [
+   "Provide chunk or clear.",
+   "请提供 chunk 或 clear。"
+  ],
+  [
+   "Generate periodic 256px PNGs locally in a worn project. Defaults to registered OpenGL +Y normal, roughness and local occlusion. Optional colorMap multiplies dye. repeatMm is one full tile and changes mapScale for all maps using it. Whole applies across regions. Use replace:true to overwrite existing channels. Requires control. Undoable.",
+   "在已穿着的项目中本地生成可平铺的 256px PNG。默认生成互相对齐的 OpenGL +Y 法线、粗糙度和局部遮蔽。可选的 colorMap 会与染色相乘。repeatMm 为一个完整图块，会改变所有使用它的贴图的 mapScale。whole 应用到所有区域。覆盖已有通道请用 replace:true。需要控制权限。可撤销。"
+  ],
+  [
+   "Read current hair and list editable cuts, installed package styles and authorized Projects/Hairstyles .hair files. Requires project access. Use current.revision as expected for edits.",
+   "读取当前头发，并列出可编辑的发型、已安装的资源包发型和已授权 Projects/Hairstyles 中的 .hair 文件。需要项目访问权限。编辑时请把 current.revision 作为 expected。"
+  ],
+  [
+   "Replace the active hairstyle with a listed style, binding it to the head. Undoable. The none choice removes hair. Check researchOnly before using or exporting. Requires project access.",
+   "用列出的某个发型替换当前发型，并绑定到头部。可撤销。选择 none 会移除头发。使用或导出前请检查 researchOnly。需要项目访问权限。"
+  ],
+  [
+   "Add coherent curls to existing visible hair, including custom paths, in one undoable edit. List hairstyles for current.revision and groups. Scope by name or zone. Omit groups to protect short locks. Pitch and radius in mm, start and flatness 0–1. Repeated calls stack. Capture both settled views. Requires project access.",
+   "给现有可见头发（包括自定义路径）添加连贯的卷曲，作为一次可撤销的编辑。先列出发型以取得 current.revision 和 groups。可按名称或区域限定范围。省略 groups 会保护短发束。pitch 和 radius 的单位是 mm，start 和 flatness 为 0–1。重复调用会叠加。请截取沉降后的两个视图。需要项目访问权限。"
+  ],
+  [
+   "Change applied Hair Studio sliders or comb guides in one undo step. Zones accept length, volume, curl, part (sweep) and hold. Other settings are global. Root lengths use mm. Enable strandDetail for dye and strand detail. Requires project access.",
+   "一次性修改已应用的头发工作室滑块或梳理引导线，作为一个撤销步骤。各区域接受 length、volume、curl、part（走向）和 hold，其他设置为全局。发根长度的单位是 mm。染色和发丝细节需要启用 strandDetail。需要项目访问权限。"
+  ],
+  [
+   "Global trim from the original ends up to current.trim.maxMm. Use 0 to restore. Only available on finished strand-only styles.",
+   "从原始发梢开始整体修剪，最多 current.trim.maxMm。用 0 恢复。仅适用于已完成的纯发丝发型。"
+  ],
+  [
+   "Center of stroke from root (0) to tip (1).",
+   "笔触中心在发丝上的位置，从发根（0）到发梢（1）。"
+  ],
+  [
+   "Portrait-local movement, X across, Y up, Z forward.",
+   "肖像局部坐标中的移动，X 横向，Y 向上，Z 向前。"
+  ],
+  [
+   "Left selects negative portrait X, right positive X. Omit for both.",
+   "left 选择肖像 X 为负的一侧，right 选择 X 为正的一侧。省略则两侧都选。"
+  ],
+  [
+   "Read humanoit://hair and use only advertised tools. In New Human, check nodes.hair.nextStep and measure the approved hair-front and hair-side separately. Otherwise use the supplied portrait and label inferred views. Preserve the correct base when possible. For a photo likeness follow Reconstruct a reference hairstyle in humanoit://hair. Use local reference-hair.py on calibrated views, inspect masks and trace missing fringe, temple and shoulder turns separately. Propose family reference with the resulting locks. Check applied paths with humanoit_measure_hair_guides and compare both rendered views before adding curl. For missing paths propose an editable cut with humanoit_design_hair. Check the project, asset terms and current feedback before humanoit_apply_hair_design. Use humanoit_fit_hair_groups for targeted corrections. For coherent curls on existing or explicit locks use humanoit_list_hairstyles then humanoit_curl_hair with current.revision as expected. Check both ends after shoulder contact. Use --curl-probe with local GroomLab when available. Inspect the settled result, using fit-preview in New Human. Trace both outer and face-facing edges from temples to jaw. Flag extra dents or synchronized bends even when mean width error is low. With local models, check contour warnings using photo-hair.py --wizard on the original Hair fit-preview sheet or --review on a three-view strip. Recheck after head and wardrobe changes.",
+   "阅读 humanoit://hair，只使用已提供的工具。在“新建人物”中，检查 nodes.hair.nextStep，并分别测量已批准的 hair-front 和 hair-side；其他情况下使用提供的肖像，并标明哪些视图是推测的。尽可能保留正确的基底。要还原照片中的发型，请按 humanoit://hair 中的“根据参考图重建发型”操作。在已校准的视图上使用本地 reference-hair.py，检查遮罩，并分别补描缺失的刘海、鬓角和肩部转折。用得到的发束以 reference 系列提出方案。用 humanoit_measure_hair_guides 检查已应用的路径，并在添加卷曲前比较两个渲染视图。缺少路径时，用 humanoit_design_hair 提出可编辑的发型。调用 humanoit_apply_hair_design 之前，请检查项目、资源条款和当前反馈。局部修正用 humanoit_fit_hair_groups。要给现有或显式发束添加连贯卷曲，先调用 humanoit_list_hairstyles，再以 current.revision 作为 expected 调用 humanoit_curl_hair。接触肩部后检查两端。本地有 GroomLab 时使用 --curl-probe。检查沉降后的结果，在“新建人物”中使用 fit-preview。从鬓角到下颌描出外侧边缘和朝脸一侧的边缘。即使平均宽度误差很小，也要标出多余的凹陷或同步弯折。有本地模型时，用 photo-hair.py --wizard 检查原始的头发 fit-preview 图，或用 --review 检查三视图长条，留意轮廓警告。头部和服装变化后请重新检查。"
+  ],
+  [
+   "Fitting hair",
+   "正在拟合头发"
+  ],
+  [
+   "Wait for the current job to finish. Poll before proposing changes.",
+   "等待当前任务完成。提出修改前请先轮询。"
+  ],
+  [
+   "Check the hairstyle",
+   "检查发型"
+  ],
+  [
+   "Measure both styled references. Project file access is required before applying an editable cut.",
+   "测量两张带发型的参考图。应用可编辑发型之前需要项目文件访问权限。"
+  ],
+  [
+   "Fit hair to both views",
+   "让头发同时符合两个视图"
+  ],
+  [
+   "Read humanoit://hair. Check referenceViews, feedback and current hair. Use humanoit_design_hair for missing routes, honor researchOnly, checkpoint before replacement, then compare with slot \"fit-preview\" and capture:{}. For photo paths use reference-hair.py, family reference and humanoit_measure_hair_guides. Correct the part, fringe and shoulder turns before adding curls. For curls use humanoit_curl_hair after listing hairstyles. Trace both edges on each side for extra bends at eye and cheek level. Recheck ears, collar and fringe.",
+   "阅读 humanoit://hair。检查 referenceViews、反馈和当前头发。缺少走向时使用 humanoit_design_hair，遵守 researchOnly，替换前保存检查点，然后用 slot \"fit-preview\" 和 capture:{} 进行比较。照片路径请使用 reference-hair.py、reference 系列和 humanoit_measure_hair_guides。添加卷曲前先修正分缝、刘海和肩部转折。添加卷曲时，先列出发型，再使用 humanoit_curl_hair。描出两侧的内外边缘，检查眼睛和脸颊高度处有没有多余弯折。重新检查耳朵、衣领和刘海。"
+  ],
+  [
+   "Render an isolated head GLB or OBJ from Projects as the 900 × 900 Face Precision landmark image. Repeat with another turn until frontal. Include wizardId to publish this overview in Head and track its measured fit. Requires control, project files and captures.",
+   "把 Projects 中独立的头部 GLB 或 OBJ 渲染成 900 × 900 的“面部精修”特征点图像。调整 turn 重复渲染，直到正对镜头。带上 wizardId 可把此概览发布到“头部”并跟踪其测量拟合。需要控制权限、项目文件权限和截图权限。"
+  ],
+  [
+   "Preview editable head changes. guardMotion attempts a bounded eye rollback, refine adds up to 64 safe precision points. Both default off. Every candidate is checked across 101 blink steps and 16 other poses. A null fitId means no safe change. Supply seven [x,y] pixel pairs from the latest head overview, origin top left. Mark four eye corners from screen left to right, nose tip, nose base and front of chin. Compare reserved surface distances in mm by region, including regressions. Keep fitBite off unless jaw and dental changes are intended. Requires control and project files.",
+   "预览可编辑的头部修改。guardMotion 会尝试有限的眼部回退，refine 最多添加 64 个安全的精修点，两者默认关闭。每个候选结果都会在 101 个眨眼步骤和另外 16 个姿势中检查。fitId 为 null 表示没有安全的修改。请从最近一次头部概览提供七组 [x,y] 像素坐标，原点在左上角。依次标记屏幕从左到右的四个眼角、鼻尖、鼻底和下巴前端。按区域比较预留的表面距离（mm），包括变差的部分。除非确实要修改下颌和牙齿，否则保持 fitBite 关闭。需要控制权限和项目文件权限。"
+  ],
+  [
+   "Apply the latest reviewed isolated head preview to the unchanged character. Undo restores the prior shape. Requires control and project files.",
+   "把最近一次已审核的独立头部预览应用到未变动过的角色。撤销可恢复之前的形状。需要控制权限和项目文件权限。"
+  ],
+  [
+   "Longer span to gather onto the other panel. Align edges in 3D before sewing.",
+   "较长的缝段，会抽褶到另一块版片上。缝制前请在 3D 中对齐边缘。"
+  ],
+  [
+   "Folds along the seam. Allow at least four particle steps per fold.",
+   "沿缝线的褶数。每个褶至少需要四个粒子间距。"
+  ],
+  [
+   "Distance into the panel in mm, at least two particle steps.",
+   "伸入版片的距离，单位 mm，至少两个粒子间距。"
+  ],
+  [
+   "Rounded gathers (default) or pressed returns. Incompatible with skirt block pleats.",
+   "圆润的抽褶（默认）或压平的折返。不能与裙片的褶裥同时使用。"
+  ],
+  [
+   "NeDO crease strength in percent. Defaults to zero.",
+   "NeDO 折痕强度，单位为百分比。默认为零。"
+  ],
+  [
+   "Rest length in mm. Defaults to 3.",
+   "静止长度，单位 mm。默认为 3。"
+  ],
+  [
+   "Spring strength. Defaults to 1. Set to 0 to release.",
+   "弹簧强度。默认为 1。设为 0 可释放。"
+  ],
+  [
+   "Join two cloth points on or inside their panels in draft mm. Place layers close in 3D. Edge and pleat marks snap to mesh samples.",
+   "连接版片上或版片内的两个面料点，坐标为制图 mm。各图层在 3D 中应靠近放置。边缘和褶裥标记会吸附到网格采样点。"
+  ],
+  [
+   "Read a native sewing block by kind or an existing project layer by id. Use one only. Returns drafting coordinates, seams, pins, garment tacks, meshBudget estimates and fabric choices without texture data. Requires control and, for existing layers, project files access.",
+   "按 kind 读取内置缝制原型，或按 id 读取现有项目图层，两者只能选一个。返回制图坐标、缝线、固定点、服装钉缝点、meshBudget 估算和面料选项，不含纹理数据。需要控制权限；读取现有图层还需要项目文件权限。"
+  ],
+  [
+   "Create an editable sewn layer from kind or a complete pattern, or update a layer by id in one undoable edit. Get version and a starting block from humanoit_read_pattern. Draft in mm with Y down. Use tacks between fabric points and pins for body support. Optional panel.spacing overrides pattern.spacing (5–100 mm). Use refine with panel IDs, target spacing and optional maxVertices to adapt density within the budget. Read meshBudget for achieved distances. The denser seam wins. Knife pleats share rows. Preview returns panel vertex counts and meshBudget. Outgoing edges own pin, elastic and quadratic control. Seam edge indices start at 0, spans are directed 0–1. Whole fabric resets physical settings and finishes before region overrides. baseCoverage replaces entire parts of the Studio one-piece while visible. Defaults to none for new layers. Preview validates the mesh without editing. Requires control and, with id, project files access.",
+   "用 kind 或完整版片创建可编辑的缝制图层，或按 id 更新图层，作为一次可撤销的编辑。version 和起始原型取自 humanoit_read_pattern。制图单位为 mm，Y 轴向下。面料点之间用 tacks，身体支撑用 pins。可选的 panel.spacing 会覆盖 pattern.spacing（5–100 mm）。用 refine 并提供版片 ID、目标间距和可选的 maxVertices，可在预算内调整密度。实际间距见 meshBudget。缝线两侧以较密的一侧为准。刀褶共用行。preview 返回各版片的顶点数和 meshBudget。固定点、松紧带和二次曲线控制点归属出边。缝线的边索引从 0 开始，区间为有方向的 0–1。whole fabric 会先重置物理设置和表面处理，再应用区域覆盖。baseCoverage 在图层可见时替换 Studio 连体底衣的整个部分，新图层默认为 none。preview 只验证网格，不做编辑。需要控制权限；使用 id 时还需要项目文件权限。"
+  ],
+  [
+   "List included Clothing Library presets and current layers, outermost first. studioBase shows which halves of the painted Studio one-piece remain active. Sewn layers report baseCoverage. Pass a worn id and region for fit and material controls. Sewn patterns also expose physical settings per panel. NeDO averages warp, weft and shear into one isotropic stiffness. Each welded seam particle uses the earliest joined panel in pattern order. Returns the version required by outfit edits. Requires control.",
+   "列出内置服装资源库预设和当前图层，最外层在前。studioBase 显示绘制的 Studio 连体底衣还有哪些部分在起作用。缝制图层会报告 baseCoverage。传入已穿着的 id 和区域可取得版型与材质控件。缝制版片还会按版片提供物理设置。NeDO 会把经向、纬向和剪切平均成一个各向同性刚度。每个焊接缝粒子使用版片顺序中最先连接的版片。返回编辑服装所需的 version。需要控制权限。"
+  ],
+  [
+   "Add one included preset to the outfit as a new layer. Conflicting alternatives may be hidden. Requires control. Undoable.",
+   "把一个内置预设作为新图层添加到服装。有冲突的备选项可能会被隐藏。需要控制权限。可撤销。"
+  ],
+  [
+   "Adjust a worn layer in one undoable edit. Use controls from humanoit_list_outfit. Optional shader resets the optical finish before changes. Inspect overrides with humanoit_inspect_garment_material first. Whole material and physical changes apply across regions. For sewn patterns, set fabric before physical overrides, then bake again and inspect the drape. On a whole sewn layer, baseCoverage replaces parts of the Studio one-piece while visible. Check openings from every angle. Set visible to hide or show, or index to reorder (0 outermost). Requires control.",
+   "用一次可撤销的编辑调整已穿着的图层。控件取自 humanoit_list_outfit。可选的 shader 会在修改前重置光学表面。请先用 humanoit_inspect_garment_material 检查覆盖设置。whole 的材质和物理修改会应用到所有区域。对于缝制版片，请先设置面料再覆盖物理参数，然后重新烘焙并检查悬垂。对整个缝制图层，baseCoverage 会在可见时替换 Studio 连体底衣的部分区域。请从各个角度检查开口。visible 用于隐藏或显示，index 用于重新排序（0 为最外层）。需要控制权限。"
+  ],
+  [
+   "Remove one authorized worn layer from the current project by instance id. Does not delete library items. Undoable. Requires control.",
+   "按实例 id 从当前项目移除一个已授权的穿着图层。不会删除资源库中的项目。可撤销。需要控制权限。"
+  ],
+  [
+   "Check access, active panel, hair and garment IDs and colors. No filenames or images.",
+   "查看访问权限、当前面板，以及头发和服装的 ID 与颜色。不含文件名或图像。"
+  ],
+  [
+   "Bring one editor panel into view. Requires control.",
+   "切换到指定的编辑器面板。需要控制权限。"
+  ],
+  [
+   "Tint the applied hairstyle with a #RRGGBB color. Undoable. Requires control.",
+   "用 #RRGGBB 颜色给已应用的发型染色。可撤销。需要控制权限。"
+  ],
+  [
+   "Dye the whole garment, including all regions. Use the ID from inspect. Undoable. Requires control.",
+   "给整件服装（包括所有区域）染色。ID 取自 inspect。可撤销。需要控制权限。"
+  ],
+  [
+   "Inspect construction of an existing project pattern. Returns directed seam lengths in mm, A/B ratios, supported components, authored pins, welded pin counts and unattached panels. Connections include active tacks. Review isolated trim and fully pinned panels before baking. Requires control and project files access.",
+   "检查现有项目版片的结构。返回有方向的缝线长度（mm）、A/B 比值、受支撑的部件、设定的固定点、焊接后的固定点数量和未连接的版片。连接包含生效的钉缝点。烘焙前请检查孤立的装饰件和完全固定的版片。需要控制权限和项目文件访问权限。"
+  ],
+  [
+   "Paired samples before welding, including both ends.",
+   "焊接前的成对采样点，包括两端。"
+  ],
+  [
+   "Distinct vertex pairs welded by this span. Disabled spans contribute zero.",
+   "此缝段焊接的不同顶点对数量。已停用的缝段计为零。"
+  ],
+  [
+   "Read New Human workflow, feedback and image IDs. During review keep polling with since (last revision) and waitMs:25000. After approval read head.nextStep. Start or recover the enabled Tripo Head scan first, in parallel with Body, Hair and Clothing. Requires the wizard ID from Copy LLM instructions, control and capture. Read humanoit://wizard.",
+   "读取“新建人物”的工作流、反馈和图像 ID。审核期间请持续轮询，传入 since（上一个 revision）和 waitMs:25000。批准后读取 head.nextStep。先启动或恢复已启用的 Tripo 头部扫描，同时并行处理身体、头发和服装。需要“复制 LLM 指令”中的向导 ID，以及控制权限和截图权限。请阅读 humanoit://wizard。"
+  ],
+  [
+   "Read one private image from the selected New Human workflow. Requires control and capture.",
+   "从所选“新建人物”工作流中读取一张私有图像。需要控制权限和截图权限。"
+  ],
+  [
+   "Write progress, chat, output slots or apparel changes, restart a branch, fitPhotos for body or a photo-only head, fitPortrait for a frontal skin, complexion, brows, eyes, lighting or lips pass, retainHead to decline a measured mesh fit with a reason, fitHair for opted-in local SAFE-Hair research, or request an authorized paid generation or scan. The tenth preview triggers user review. Submit fitted parts with status review and agents:[] while visible. For garments and Clothing read humanoit://clothing. Name layers and features with apparelBrief, show fit-preview drafts immediately, capture detail for every garment layer and every feature including the weakest, test light and sewn motion. Use apparelVerdict to record REWORK for visible misses and UNVERIFIED for missing proof. Require independent critic first, maker and lead PASS for the same version. Lead rechecks defects with correction and closes listing their revisions. Submit Clothing after every piece passes and the artist approves. Only the artist can accept a draft with exceptions. Use done only for Assembly. Remove returned workers. For a dependency send progress with agents:[] and a waiting summary. The editor captures the front and left beside their references. Only the artist approves. A rejected decision means revise from the latest feedback and request review again. Use the latest revision. Poll on conflict. Requires control and capture. Scan also requires project files.",
+   "写入进度、聊天、输出槽位或服饰变更；重新开始某个分支；用 fitPhotos 处理身体或仅有照片的头部；用 fitPortrait 处理正面的皮肤、肤色、眉毛、眼睛、光照或嘴唇；用 retainHead 说明理由并拒绝测量得到的网格拟合；用 fitHair 进行用户已同意的本地 SAFE-Hair 研究；或请求已授权的付费生成或扫描。第十张预览会触发用户审核。请在内容可见时，以状态 review 和 agents:[] 提交拟合好的部件。服装单品和“服装”节点请阅读 humanoit://clothing。用 apparelBrief 命名图层和特征，立即展示 fit-preview 草稿，截取每个服装图层和每个特征（包括最薄弱处）的细节，并测试光照和缝制动态。用 apparelVerdict 记录结论：有可见差距为 REWORK，缺少证据为 UNVERIFIED。同一版本必须先由独立评审、再由制作者和负责人都给出 PASS。负责人用 correction 复查缺陷，并用 closes 列出对应的 revision。所有单品通过且创作者批准后，再提交“服装”。只有创作者可以接受带例外的草稿。done 只用于“最终拟合”。移除已结束的工作者。等待依赖项时，发送 agents:[] 的进度和说明等待内容的摘要。编辑器会把正面和左侧截图放在对应参考图旁边。只有创作者可以批准。被拒绝时，请根据最新反馈修改并再次请求审核。使用最新的 revision，冲突时重新轮询。需要控制权限和截图权限。扫描还需要项目文件权限。"
+  ],
+  [
+   "For a fitting comparison use slot \"fit-preview\" and capture:{} on Body, Head, Hair, Clothing or an apparel child with referenceViews. The editor pairs the approved Preview assets with fresh front and left captures, keeping the node in progress. Identify each garment with apparelBrief before its first preview. For Head use face-front and face-side, never an original photo. Publish the separate three-angle Head render as \"triptych\". Other slots accept capture (humanoit_capture settings) or an external image chunk (max 49152 base64 characters, offset starts at 0, continue at nextOffset until final). Requires control and capture.",
+   "拟合对比请在“身体”“头部”“头发”“服装”或带 referenceViews 的服饰子节点上使用 slot \"fit-preview\" 和 capture:{}。编辑器会把已批准的预览素材与新的正面和左侧截图配对，并让节点保持进行中。每件服装首次预览前，先用 apparelBrief 标识。“头部”使用 face-front 和 face-side，绝不使用原始照片。另外把三角度头部渲染发布为 \"triptych\"。其他槽位接受 capture（humanoit_capture 的设置）或外部图像 chunk（最多 49152 个 base64 字符，offset 从 0 开始，按 nextOffset 继续直到 final）。需要控制权限和截图权限。"
+  ],
+  [
+   "Choose one capture or chunk.",
+   "capture 与 chunk 只能选一个。"
+  ],
+  [
+   "Fit an editable hairstyle from approved views",
+   "根据已批准的视图拟合可编辑发型"
+  ],
+  [
+   "How to work with a paired editor",
+   "如何操作已配对的编辑器"
+  ],
+  [
+   "Pair this MCP client with one enabled Humanoit tab using its short-lived code.",
+   "使用短时有效的配对码，把此 MCP 客户端与一个已启用的 Humanoit 标签页配对。"
+  ],
+  [
+   "The local MCP server could not save this pairing. Keep this process running and check that Humanoit can write to its application data folder.",
+   "本地 MCP 服务器无法保存此配对。请保持此进程运行，并检查 Humanoit 能否写入其应用数据文件夹。"
+  ],
+  [
+   "Use the exact HTTPS or loopback editor origin without a trailing slash.",
+   "请使用准确的 HTTPS 或本机编辑器地址，末尾不带斜杠。"
+  ],
+  [
+   "The editor disconnected. Pair again.",
+   "编辑器已断开连接，请重新配对。"
+  ],
+  [
+   "No saved MCP pairing for this configuration. Use the exact server path, editor URL and --profile from the editor. If they match and MCP is enabled, choose Renew pairing and copy in AI assistant settings. Use humanoit_pair only with fresh instructions.",
+   "此配置没有已保存的 MCP 配对。请使用编辑器中给出的准确服务器路径、编辑器 URL 和 --profile。如果都一致且 MCP 已启用，请在 AI 助手设置中选择“更新配对并复制”。只有拿到新的指令后才能使用 humanoit_pair。"
+  ],
+  [
+   "Pairing cancelled.",
+   "配对已取消。"
+  ],
+  [
+   "A new pairing replaced the suspended editor.",
+   "新的配对已取代暂停的编辑器。"
+  ],
+  [
+   "A session is already connected or waiting for this MCP client.",
+   "此 MCP 客户端已有会话连接或正在等待。"
+  ],
+  [
+   "Pairing timed out. Enable MCP in the editor and check the origin and local network permission.",
+   "配对超时。请在编辑器中启用 MCP，并检查地址和本地网络权限。"
+  ],
+  [
+   " is already in use. Use the existing assistant process or close the duplicate before restarting with the same configuration. Keep the saved pairing.",
+   " 已被占用。请使用现有的助手进程，或先关闭重复的进程，再用相同配置重启。请保留已保存的配对。"
+  ],
+  [
+   "Cannot start the local bridge. Check the loopback port.",
+   "无法启动本地桥接。请检查本机端口。"
+  ],
+  [
+   "The editor ended this pairing. Stop and wait for the user to pair again.",
+   "编辑器已结束此配对。请停止操作，等待用户重新配对。"
+  ],
+  [
+   "Editor disconnected during the command. Poll current saved state before continuing.",
+   "编辑器在执行命令时断开连接。继续之前请轮询当前保存的状态。"
+  ],
+  [
+   "Invalid editor result for this tool. Check editor and server versions. Inspect and poll before continuing. Do not replay the command.",
+   "编辑器对此工具返回的结果无效。请检查编辑器和服务器的版本。继续之前请先检查并轮询，不要重放命令。"
+  ],
+  [
+   "Invalid pairing or editor response. Enable MCP again.",
+   "配对或编辑器响应无效。请重新启用 MCP。"
+  ],
+  [
+   "Editor is disconnected. Reopen it and poll current saved state before continuing.",
+   "编辑器已断开连接。请重新打开，并在继续之前轮询当前保存的状态。"
+  ],
+  [
+   "Pairing is still in progress.",
+   "配对仍在进行中。"
+  ],
+  [
+   "Enable MCP in Humanoit and call humanoit_pair first.",
+   "请在 Humanoit 中启用 MCP，并先调用 humanoit_pair。"
+  ],
+  [
+   "Wait for the previous editor command.",
+   "请等待上一条编辑器命令完成。"
+  ],
+  [
+   "Unknown editor command.",
+   "未知的编辑器命令。"
+  ],
+  [
+   "Too many arguments. Request a smaller batch.",
+   "参数过多。请缩小这一批请求。"
+  ],
+  [
+   "Command cancelled. Inspect the editor before retrying.",
+   "命令已取消。重试前请检查编辑器。"
+  ],
+  [
+   "Command timed out. Inspect the editor before retrying.",
+   "命令超时。重试前请检查编辑器。"
+  ],
+  [
+   "Timed out waiting for the editor. Reopen it and poll again.",
+   "等待编辑器超时。请重新打开编辑器并再次轮询。"
+  ],
+  [
+   "Waiting for the editor to reconnect…",
+   "正在等待编辑器重新连接…"
+  ],
+  [
+   "Enable MCP again to get a fresh pairing code.",
+   "请重新启用 MCP 以获取新的配对码。"
+  ],
+  [
+   "Start or resume building my character now in the Humanoit wizard at ",
+   "请现在就在这个 Humanoit 向导中开始或恢复制作我的角色："
+  ],
+  [
+   ". Pairing and inspection are setup. Continue straight into the build without asking for another prompt.",
+   "。配对和检查只是准备工作，完成后直接开始制作，不要再等我的下一条指示。此版本的界面为中文，请用中文与我交流，并用中文填写进度摘要、回复和说明。工具名、参数、节点 ID、槽位名和状态值保持英文原样。"
+  ],
+  [
+   "Use the trusted Humanoit MCP server on this computer. If the bridge has exited, restart it with the same saved configuration. Inspect and poll again without replaying any edit.",
+   "使用这台电脑上可信的 Humanoit MCP 服务器。如果桥接已退出，用保存的同一配置重新启动。重新检查并轮询，不要重放任何编辑。"
+  ],
+  [
+   "Read humanoit://guide and humanoit://wizard. If the server lacks humanoit_set_pattern, humanoit_import_garment or the wizardId field on humanoit_head_overview, relaunch the updated server with the same editor origin and profile. After connecting, inspect the editor with humanoit_inspect. Call humanoit_wizard_poll with ",
+   "阅读 humanoit://guide 和 humanoit://wizard。如果服务器缺少 humanoit_set_pattern、humanoit_import_garment，或 humanoit_head_overview 没有 wizardId 字段，用同样的编辑器地址和 profile 重新启动更新后的服务器。连接后，用 humanoit_inspect 检查编辑器。用下面的参数调用 humanoit_wizard_poll："
+  ],
+  [
+   " for the full saved workflow. Use this ID and the latest revision on each update.",
+   "，读取完整的已保存工作流程。每次更新都使用这个 ID 和最新的 revision。"
+  ],
+  [
+   "If the wizard has started and Ideation is ready, immediately call humanoit_wizard_update with event {\"type\":\"progress\",\"nodeId\":\"ideation\",\"status\":\"working\",\"summary\":\"Reviewing your references\"}. Read the brief and every attached reference via humanoit_wizard_image, then create the master portrait for my review.",
+   "如果向导已开始且“构思”就绪，立即调用 humanoit_wizard_update，event 为 {\"type\":\"progress\",\"nodeId\":\"ideation\",\"status\":\"working\",\"summary\":\"正在查看你的参考图\"}。阅读需求说明，并通过 humanoit_wizard_image 查看每一张附加的参考图，然后制作主肖像供我审核。"
+  ],
+  [
+   "For stylized or anime characters read humanoit://stylization. Carry the approved proportions and style across views. On the working copy use humanoit_get_preview and humanoit_set_preview for Realistic or Anime. Check native likeness with the Anime face rig off. Verify the requested look before each matched review.",
+   "风格化或动漫角色请阅读 humanoit://stylization。把已批准的比例和风格贯穿到所有视图。在工作副本上，用 humanoit_get_preview 和 humanoit_set_preview 选择写实（realistic）或动漫（anime）。关闭动漫面部绑定来检查原生相似度。每次配对审核之前，核实要求的造型。"
+  ],
+  [
+   "On resume, poll and reconcile every open node against its actual workers and evidence. Submit ready results first. Never restart completed steps or duplicate jobs. Report the active roster when work starts, at handoffs and once a minute while working. On an idle dependency send progress with agents:[] and a summary naming the wait and next action. Resume with the actual workers. Do not overwrite an active editor job.",
+   "恢复时，先轮询，并把每个未完成的节点与实际的工作者和依据核对。先提交已就绪的结果。绝不要重新开始已完成的步骤或重复提交任务。开始工作时、交接时，以及工作期间每分钟，都要报告当前名单。等待依赖项时，发送 agents:[] 的进度，并在摘要中写明在等什么、下一步做什么。用实际的工作者恢复。不要覆盖编辑器正在运行的任务。"
+  ],
+  [
+   "With project file access, autosave my work. Before fitting, create or resume one verified working copy for this run. Preserve originals and approved checkpoints. Have one writer call humanoit_save_project immediately after each applied edit batch, import, fit or finished bake and before review or waiting with changes. Use expectedFile when advertised. On reconnect verify the file, controls and layers first. Report failed saves and never replay an uncertain edit.",
+   "有项目文件权限时，自动保存我的工作。拟合之前，为这次运行创建或恢复一个已核实的工作副本。保留原始文件和已批准的检查点。由一个写入者在每次应用一批编辑、导入、拟合或完成烘焙之后，以及带着未保存的修改进入审核或等待之前，立即调用 humanoit_save_project。支持时使用 expectedFile。重新连接后，先核实文件、控件和图层。保存失败要报告，绝不重放不确定的编辑。"
+  ],
+  [
+   "Stay active during review. Keep calling humanoit_wizard_poll with this wizardId, since set to the latest revision and waitMs:25000. Poll again on timeout. Revise requested changes. Never ask what to do next.",
+   "审核期间保持工作。持续用这个 wizardId 调用 humanoit_wizard_poll，把 since 设为最新的 revision，并设 waitMs:25000。超时后重新轮询。按要求修改。绝不要问接下来做什么。"
+  ],
+  [
+   "Once I approve the master, generate the ten preview views. Publishing the tenth opens my approval step. Do not mark previews done. On my approval lead with Head. Read head.nextStep. When Tripo is enabled, monitor its automatic head scan or recover the same job with {\"type\":\"scan\",\"nodeId\":\"head\"} before fitting. Reuse an existing head file. Start Body, Hair and Clothing in parallel, marking each active node working with the latest revision. Do not write progress over a running job.",
+   "我批准主图后，生成十张预览视图。发布第十张会打开我的批准步骤，不要把预览标记为 done。我批准后，先做“头部”，阅读 head.nextStep。启用 Tripo 时，跟踪自动开始的头部扫描，或在拟合之前用 {\"type\":\"scan\",\"nodeId\":\"head\"} 恢复同一个任务。已有的头部文件要复用。并行开始身体、头发和服装，用最新的 revision 把每个进行中的节点标记为 working。不要在任务运行期间写入进度。"
+  ],
+  [
+   "Follow the full face workflow in humanoit://wizard and humanoit://face. Keep the face specialist working through geometry, appearance and final verification. For a scan, include wizardId on humanoit_head_overview. Mark seven landmarks and run humanoit_fit_head with guardMotion and refine both true. Review before applying. Only with Tripo off and no mesh, use fitPhotos for Head. Use fitPortrait for eyes, skin, brows, lighting and lips. Publish triptych, eyes and lips as supporting Head captures. Check the neck and expressions before finishing.",
+   "按照 humanoit://wizard 和 humanoit://face 中的完整面部流程操作。让面部专家持续负责几何、外观和最终核实。使用扫描时，在 humanoit_head_overview 中带上 wizardId。标记七个特征点，并在 guardMotion 和 refine 都为 true 的情况下运行 humanoit_fit_head。应用之前先审核。只有在 Tripo 关闭且没有网格时，“头部”才使用 fitPhotos。眼睛、皮肤、眉毛、光照和嘴唇使用 fitPortrait。把 triptych、eyes 和 lips 作为“头部”的辅助截图发布。完成之前检查颈部和表情。"
+  ],
+  [
+   "Every fitting comparison, including in chat, must match my approved Preview assets to the fitted character. Head uses face-front beside the fitted bald front and face-side beside the fitted bald left profile. Hair uses hair-front and hair-side, Body uses body-front and body-side, Clothing uses dressed-front and dressed-side. Original photos are for detail checks only. For a work-in-progress comparison call humanoit_wizard_publish with the latest wizardId, revision, nodeId, slot \"fit-preview\" and capture:{}. Read outputs[\"fit-preview\"] with humanoit_wizard_image. During review show outputs[\"review-sheet\"]. Never substitute a photo collage or a triptych.",
+   "每一次拟合对比，包括聊天中的展示，都必须把我批准的预览素材与拟合后的角色配对。“头部”把 face-front 与拟合后的无发正面并排，把 face-side 与拟合后的无发左侧面并排。“头发”使用 hair-front 和 hair-side，“身体”使用 body-front 和 body-side，“服装”使用 dressed-front 和 dressed-side。原始照片只用于检查细节。展示进行中的对比时，用最新的 wizardId、revision、nodeId、slot \"fit-preview\" 和 capture:{} 调用 humanoit_wizard_publish，再用 humanoit_wizard_image 读取 outputs[\"fit-preview\"]。审核期间展示 outputs[\"review-sheet\"]。绝不要用照片拼图或三联图代替。"
+  ],
+  [
+   "Read humanoit://clothing and humanoit://clothing-materials before assigning any piece. Use only my project and the examples in humanoit://wizard. Create missing garments and shoes with humanoit_read_pattern, humanoit_set_pattern and humanoit_import_garment. Never change editor source, install assets or call providers for clothing. Pin only at body supports. Sew trim to the cloth and leave free edges loose.",
+   "分派任何单品之前，阅读 humanoit://clothing 和 humanoit://clothing-materials。只使用我的项目和 humanoit://wizard 中的示例。缺少的服装和鞋子，用 humanoit_read_pattern、humanoit_set_pattern 和 humanoit_import_garment 制作。绝不要为了服装修改编辑器源代码、安装资源或调用服务商。只在身体支撑处固定。饰边要缝在布料上，自由边保持松开。"
+  ],
+  [
+   "Show drafts immediately. Before cutting, name the details that identify this piece up close. Track each reference, construction, first miss, fix and latest crop. Bind the visible layer with apparelBrief and follow nextStep. Compare fit-preview and native matched crops of every detail, including the weakest, with humanoit_capture_garment_detail. Inspect a light sweep. For sewn work verify the current bake, check pin counts and publish front and left Dynamic evidence with humanoit_check_garment_motion and the current outfit version.",
+   "草稿立即展示。裁剪之前，先说出近看时能认出这件单品的细节。逐项跟踪参考、结构、第一次偏差、修正和最新裁切。用 apparelBrief 绑定可见图层，并按 nextStep 操作。用 humanoit_capture_garment_detail，比较 fit-preview 和每个细节（包括最薄弱处）的原生配对裁切。检查一组光照扫描。缝制作品要核实当前烘焙、检查固定点数量，并用 humanoit_check_garment_motion 和当前服装版本，发布正面和左侧的“动态”依据。"
+  ],
+  [
+   "For each piece and the assembled outfit, have an independent critic compare the approved views before seeing maker notes. Inspect the same images yourself. Record apparelVerdict for critic, maker and lead. A visible difference means REWORK. Missing proof means UNVERIFIED. Only request normal approval after all three pass and you close every defect on this version. Only I can choose Accept as shown. Preserve my draft and list remaining differences. Checking a save proves only what persisted.",
+   "对每件单品和组装好的整套服装，让独立评审在看到制作者说明之前先比较已批准的视图。你自己也要检查同样的图像。为评审、制作者和负责人分别记录 apparelVerdict。有可见差别为 REWORK，缺少证据为 UNVERIFIED。三方都通过，并且你关闭了这个版本的每一处缺陷之后，才能请求正常批准。只有我可以选择“按现状接受”。保留我的草稿，并列出剩余差别。检查保存文件，只能证明哪些内容已写入。"
+  ],
+  [
+   "As soon as each fit is ready, submit it for my approval immediately. Send progress with status:\"review\" and agents:[] on Body, Head, Hair, each garment, shoe pair or accessory, and Clothing separately. Poll to verify the fresh review-sheet. Never mark my fits done or approved. Respect rejection, revise only that part and request a fresh review. Submit Clothing after each piece is approved. Start final fitting only after all four are approved.",
+   "每个拟合一就绪，立即提交给我批准。在身体、头部、头发、每件服装、每双鞋或配饰，以及“服装”上，分别发送带 status:\"review\" 和 agents:[] 的 progress。轮询核实新的 review-sheet。绝不要把我的拟合标记为完成或已批准。尊重拒绝，只修改那一部分，再请求新的审核。每件单品批准后，再提交“服装”。四项全部批准后，才开始最终拟合。"
+  ],
+  [
+   "Keep one specialist responsible for each fit through corrections, matching views and delivery. Use private candidates in parallel. Serialize shared edits and captures on the existing paired client. If specialists cannot take exclusive turns, relay their exact edits and return captures to them while coordinating other work. Respect pauses and approvals. Only use enabled providers for authorized jobs. Preserve existing projects. Keep provider keys in the editor. Never save or repeat a one-time pairing code.",
+   "每个拟合始终由一位专家负责，包括修正、同条件视图和交付。并行时使用私有候选副本。共享的编辑和截图，在现有的已配对客户端上依次进行。如果专家不能独占操作，转达其准确的编辑并把截图返回给他，同时协调其他工作。尊重暂停和批准。只把已启用的服务商用于已授权的任务。保留现有项目。服务商密钥留在编辑器中。绝不要保存或重复一次性配对码。"
+  ],
+  [
+   "If I have not pressed Start, an editor dialog is open, or access is missing, tell me the specific action needed and resume from a fresh poll once it clears.",
+   "如果我还没有点“开始”、编辑器中有打开的对话框，或缺少权限，请告诉我具体需要做什么，待其解除后重新轮询并恢复。"
+  ],
+  [
+   "Once installed on your computer, it prepares character files and uses your GPU for cloth simulation and 3D hair generation when supported.",
+   "安装到你的电脑后，它会准备角色文件，并在支持时使用你的显卡进行布料模拟和 3D 头发生成。"
+  ],
+  [
+   "Please start Humanoit Companion on the computer where I have ",
+   "请在我打开了以下地址的电脑上启动 Humanoit Companion："
+  ],
+  [
+   " open. ",
+   "。"
+  ],
+  [
+   "If Companion is already running, leave it running and help me reconnect. Otherwise, use the command below for both first setup and recovery. It checks for this release on my computer and starts the verified copy without reinstalling it. If the release is missing, it verifies the download, installs it in my home folder and sets up Node.js and Python tools if needed.",
+   "如果 Companion 已在运行，请让它继续运行，并帮我重新连接。否则，首次设置和恢复都使用下面的命令。它会检查我的电脑上是否已有这个版本，并启动经过校验的副本，不会重新安装。如果没有这个版本，它会校验下载内容，安装到我的用户文件夹，并在需要时设置 Node.js 和 Python 工具。"
+  ],
+  [
+   "Run this exact ",
+   "请以我的用户身份原样运行这条 "
+  ],
+  [
+   " command as my user, without administrator access. If you cannot run commands on this computer, show me how to run it myself. Do not stop a running service, delete files or bypass verification.",
+   " 命令，不要使用管理员权限。如果你无法在这台电脑上运行命令，请告诉我如何自己运行。不要停止正在运行的服务、删除文件或绕过校验。"
+  ],
+  [
+   "Keep the process running and check its output for “Humanoit Companion ready”. If setup fails, report the error and stop. To diagnose missing tools, use the installer’s Node executable to run services/character-tools/setup.mjs --check from the installed folder.",
+   "保持进程运行，并检查其输出中是否出现“Humanoit Companion ready”。如果设置失败，报告错误并停止。要诊断缺少的工具，请在安装文件夹中，用安装程序的 Node 可执行文件运行 services/character-tools/setup.mjs --check。"
+  ],
+  [
+   "Once ready, tell me to return to Humanoit. A saved connection should resume automatically. If asked, I will click Connect, verify the address is ",
+   "就绪后，请告诉我回到 Humanoit。已保存的连接应会自动恢复。如果出现提示，我会自己点“连接”，核实地址为 "
+  ],
+  [
+   " and choose Allow connection. I will review the publisher terms and choose Download in the editor myself. Leave all approvals, model downloads and decoder installation to me.",
+   " 并选择“允许连接”。我会自己在编辑器中查看发布方条款并选择“下载”。所有批准、模型下载和解码器安装都留给我处理。"
+  ],
+  [
+   "Use the Humanoit MCP stdio server for this editor with this exact configuration ",
+   "使用此编辑器的 Humanoit MCP stdio 服务器，严格采用以下配置："
+  ],
+  [
+   "From my trusted Humanoit checkout, use the local MCP stdio server (node mcp/server.mjs ",
+   "在我信任的 Humanoit 代码目录中，使用本地 MCP stdio 服务器（node mcp/server.mjs "
+  ],
+  [
+   ", resolve the script to its absolute path)",
+   "，脚本要换成其绝对路径）"
+  ],
+  [
+   ". Use one server with this exact configuration",
+   "。只使用一个服务器，并严格采用这份配置"
+  ],
+  [
+   ", including --profile",
+   "，包括 --profile"
+  ],
+  [
+   " and the original client name",
+   "和原来的客户端名称"
+  ],
+  [
+   ". Call humanoit_inspect and allow automatic reconnection. If the server reports no saved pairing with this configuration, ask me to click “Renew pairing and copy” in AI assistant settings once. Only call humanoit_pair with fresh instructions. Keep the current wizard and never replay a command.",
+   "。调用 humanoit_inspect，并等待自动重新连接。如果服务器用这份配置仍报告没有已保存的配对，请让我在 AI 助手设置中点一次“更新配对并复制”。只有拿到新的指令后才能调用 humanoit_pair。保留当前向导，绝不重放命令。"
+  ],
+  [
+   "Waiting for the local MCP bridge",
+   "正在等待本地 MCP 桥接"
+  ],
+  [
+   "Pairing changed. Copy the current instructions again.",
+   "配对已改变，请重新复制当前指令。"
+  ],
+  [
+   " on this computer. Read humanoit://guide, call humanoit_pair with code ",
+   "，在这台电脑上运行。阅读 humanoit://guide，调用 humanoit_pair，配对码为 "
+  ],
+  [
+   " and port ",
+   "，端口为 "
+  ],
+  [
+   ", then call humanoit_inspect. Continue any task I supplied immediately, including a wizard build. ",
+   "，然后调用 humanoit_inspect。我已交代的任务请立即继续，包括向导制作。"
+  ],
+  [
+   "If I only requested a connection, confirm it without editing. Never save the pairing code.",
+   "如果我只要求连接，确认连接即可，不要编辑。绝不要保存配对码。此版本的界面为中文，请用中文与我交流。"
+  ],
+  [
+   "Exit the reference board before capturing the character.",
+   "捕捉角色前请先退出参考图画板。"
+  ],
+  [
+   "Pause motion and turntable before capturing the current camera.",
+   "捕捉当前相机前请先暂停动作和转台。"
+  ],
+  [
+   "Show a sewn garment before testing motion.",
+   "测试动作前请先显示一件缝制服装。"
+  ],
+  [
+   "Stop playback, leave Pattern and References, then open Body or Clothing.",
+   "请停止播放，离开“版片”和“参考图”，然后打开“身体”或“服装”。"
+  ],
+  [
+   "The character changed. Check the current fit again.",
+   "角色已改变，请重新检查当前拟合。"
+  ],
+  [
+   "Checking the assembled outfit in Dynamic…",
+   "正在“动态”中检查组装好的服装…"
+  ],
+  [
+   "Dynamic review interrupted or unavailable. Check the editor and local garment solver.",
+   "动态检查被中断或不可用。请检查编辑器和本地服装求解器。"
+  ],
+  [
+   "PNG capture failed. Try a smaller size.",
+   "PNG 截图失败，请使用较小的尺寸。"
+  ],
+  [
+   "Hand and foot measurements require a loaded MetaHuman body.",
+   "手部和脚部测量需要已加载的 MetaHuman 身体。"
+  ],
+  [
+   "Choose a character with a fitted face.",
+   "请选择带有已拟合面部的角色。"
+  ],
+  [
+   "Stop motion playback before smoothing the face.",
+   "平滑面部前请先停止动作播放。"
+  ],
+  [
+   "Return to the character view before smoothing the face.",
+   "平滑面部前请先回到角色视图。"
+  ],
+  [
+   "Choose a visible point on exposed skin in a head, mouth or eyes capture.",
+   "请在头部、嘴部或眼部截图中，选择外露皮肤上可见的点。"
+  ],
+  [
+   "The point no longer picks the expected vertex. Capture and preview the face again.",
+   "该点选中的顶点已与预期不同。请重新截图并预览面部。"
+  ],
+  [
+   "Choose an editable face vertex away from protected areas.",
+   "请选择受保护区域以外的可编辑面部顶点。"
+  ],
+  [
+   "The editor rejected this brush edit. Check the face and active constraints.",
+   "编辑器拒绝了这次笔刷编辑。请检查面部和生效中的约束。"
+  ],
+  [
+   "Updating character…",
+   "正在更新角色…"
+  ],
+  [
+   "Previewing face brush…",
+   "正在预览面部笔刷…"
+  ],
+  [
+   "Applying face brush…",
+   "正在应用面部笔刷…"
+  ],
+  [
+   "Rendering viewport…",
+   "正在渲染视口…"
+  ],
+  [
+   "Unknown control operation.",
+   "未知的控件操作。"
+  ],
+  [
+   "Character or proposal changed. Inspect the current hair and propose again.",
+   "角色或提案已改变。请检查当前头发并重新提案。"
+  ],
+  [
+   "Pause playback before fitting hair.",
+   "拟合头发前请先暂停播放。"
+  ],
+  [
+   "Research-only hair is hidden. Use a cleared library style.",
+   "仅限研究用途的头发已隐藏，请使用已获授权的资源库发型。"
+  ],
+  [
+   "Use a MetaHuman character for Hair Studio.",
+   "头发工作室需要 MetaHuman 角色。"
+  ],
+  [
+   "Pause playback and show an applied strand design with named locks.",
+   "请暂停播放，并显示带有命名发束的已应用发丝设计。"
+  ],
+  [
+   "Use unique, exact group names.",
+   "请使用准确且不重复的分组名。"
+  ],
+  [
+   "Invalid lock recipe. Check omissions, unique names, group count, root positions and path spacing.",
+   "发束配方无效。请检查省略项、名称是否重复、分组数量、发根位置和路径间距。"
+  ],
+  [
+   "Create a new proposal before replacing the hairstyle.",
+   "替换发型前请先创建新的提案。"
+  ],
+  [
+   "The editor could not apply the hairstyle. Inspect the current document.",
+   "编辑器无法应用该发型，请检查当前文档。"
+  ],
+  [
+   "Use the revision returned after applying a visible hair design.",
+   "请使用应用可见头发设计后返回的 revision。"
+  ],
+  [
+   "Unknown hair group. Use exact names from the applied design.",
+   "未知的头发分组。请使用已应用设计中的准确名称。"
+  ],
+  [
+   "No guide movement. Check the selection and adjustment.",
+   "引导线没有移动，请检查选区和调整值。"
+  ],
+  [
+   "Could not commit the guide edit.",
+   "无法提交引导线编辑。"
+  ],
+  [
+   "Unknown hairstyle command.",
+   "未知的发型命令。"
+  ],
+  [
+   "Finish the open dialog first.",
+   "请先关闭打开的对话框。"
+  ],
+  [
+   "Wait for the editor to finish loading.",
+   "请等待编辑器加载完成。"
+  ],
+  [
+   "Wait for the clothing bake to finish.",
+   "请等待服装烘焙完成。"
+  ],
+  [
+   "Finish the clothing edit first.",
+   "请先完成服装编辑。"
+  ],
+  [
+   "Finish the hair preview first.",
+   "请先完成头发预览。"
+  ],
+  [
+   "Exit comparison mode first.",
+   "请先退出对比模式。"
+  ],
+  [
+   "Finish the active edit first.",
+   "请先完成当前编辑。"
+  ],
+  [
+   "Unknown editor tool.",
+   "未知的编辑器工具。"
+  ],
+  [
+   "Invalid editor arguments.",
+   "编辑器参数无效。"
+  ],
+  [
+   "Ask the user to allow viewport captures in MCP settings.",
+   "请让用户在 MCP 设置中允许捕获视口。"
+  ],
+  [
+   "Ask the user to allow project files in MCP settings.",
+   "请让用户在 MCP 设置中允许访问项目文件。"
+  ],
+  [
+   "The character changed. Inspect the face and preview the brush again.",
+   "角色已改变。请检查面部并重新预览笔刷。"
+  ],
+  [
+   "Hair is unavailable for this character.",
+   "此角色不支持头发。"
+  ],
+  [
+   "Could not open this panel.",
+   "无法打开此面板。"
+  ],
+  [
+   "Apply a hairstyle before changing its color.",
+   "更改颜色前请先应用发型。"
+  ],
+  [
+   "The editor rejected this hair color.",
+   "编辑器拒绝了这个头发颜色。"
+  ],
+  [
+   "Unknown garment. Inspect the current outfit again.",
+   "未知的服装，请重新检查当前穿着。"
+  ],
+  [
+   "The editor rejected this dye.",
+   "编辑器拒绝了这次染色。"
+  ],
+  [
+   "Choose and authorize a Projects folder in Open or Save As.",
+   "请在“打开”或“另存为”中选择并授权 Projects 文件夹。"
+  ],
+  [
+   "Could not open this file. Check the project list and any editor warnings.",
+   "无法打开此文件。请检查项目列表和编辑器中的警告。"
+  ],
+  [
+   "The active project changed. Nothing was saved. Verify the working copy with humanoit_list_projects.",
+   "当前项目已改变，没有保存任何内容。请用 humanoit_list_projects 核实工作副本。"
+  ],
+  [
+   "Supply a new name to save this document as a .humanoit project.",
+   "请提供新名称，把此文档保存为 .humanoit 项目。"
+  ],
+  [
+   "Could not save. Check folder permissions and editor warnings.",
+   "无法保存。请检查文件夹权限和编辑器警告。"
+  ],
+  [
+   "Unknown file operation.",
+   "未知的文件操作。"
+  ],
+  [
+   "This character supports the rigged preset only.",
+   "此角色只支持带绑定的预设。"
+  ],
+  [
+   "Build the animation rig in Pose → Rigging first.",
+   "请先在“姿势 → 绑定”中构建动画绑定。"
+  ],
+  [
+   "Preparing GLB export…",
+   "正在准备导出 GLB…"
+  ],
+  [
+   "Preparing GLB. Review any export terms in the editor.",
+   "正在准备 GLB。请在编辑器中查看导出条款。"
+  ],
+  [
+   "Supply a valid export name.",
+   "请提供有效的导出名称。"
+  ],
+  [
+   "Writing GLB to Projects…",
+   "正在把 GLB 写入 Projects…"
+  ],
+  [
+   "Could not verify GLB.",
+   "无法校验 GLB。"
+  ],
+  [
+   "Choose a new export name. Existing files are never replaced.",
+   "请使用新的导出名称，已有文件不会被替换。"
+  ],
+  [
+   "GLB exceeds 256 MB. Reduce the texture size.",
+   "GLB 超过 256 MB，请减小纹理尺寸。"
+  ],
+  [
+   "Export cancelled in the editor.",
+   "导出已在编辑器中取消。"
+  ],
+  [
+   "Could not export the GLB. Check editor warnings.",
+   "无法导出 GLB，请检查编辑器警告。"
+  ],
+  [
+   "The character or Projects folder changed. Run the fit again.",
+   "角色或 Projects 文件夹已改变，请重新运行拟合。"
+  ],
+  [
+   "Choose combined to fit the face.",
+   "拟合面部请选择 combined。"
+  ],
+  [
+   "Use unique template points from Custom mesh → Points for the selected layout. Body excludes head landmarks.",
+   "请使用“自定义网格 → 点”中对应布局的唯一模板点。body 不包含头部特征点。"
+  ],
+  [
+   "Choose an existing OBJ or GLB up to 256 MB in the authorized Projects folder.",
+   "请在已授权的 Projects 文件夹中选择不超过 256 MB 的 OBJ 或 GLB。"
+  ],
+  [
+   "GLB uses metres. Leave units on auto.",
+   "GLB 使用米，单位请保持 auto。"
+  ],
+  [
+   "Mesh preview · RMS ",
+   "网格预览 · RMS "
+  ],
+  [
+   " mm · Fit → scan max ",
+   " mm · 拟合 → 扫描最大 "
+  ],
+  [
+   " · Scan → fit sample max ",
+   " · 扫描 → 拟合采样最大 "
+  ],
+  [
+   " · No changes applied.",
+   " · 尚未应用任何修改。"
+  ],
+  [
+   "Use the latest fitId from this session or run the fit again.",
+   "请使用本次会话最新的 fitId，或重新运行拟合。"
+  ],
+  [
+   "Custom fitting requires the MetaHuman body model.",
+   "自定义拟合需要 MetaHuman 身体模型。"
+  ],
+  [
+   "Remove the animation rig before fitting.",
+   "拟合前请先移除动画绑定。"
+  ],
+  [
+   "Stop motion playback before fitting.",
+   "拟合前请先停止动作播放。"
+  ],
+  [
+   "Applying fitted identity…",
+   "正在应用拟合结果…"
+  ],
+  [
+   "The garment, pose or editor changed. Inspect the layer before baking again.",
+   "服装、姿势或编辑器已改变。重新烘焙前请检查该图层。"
+  ],
+  [
+   "Choose a MetaHuman character to bake a garment.",
+   "烘焙服装请选择 MetaHuman 角色。"
+  ],
+  [
+   "Choose a worn sewn pattern from humanoit_list_outfit.",
+   "请从 humanoit_list_outfit 中选择已穿着的缝制版片。"
+  ],
+  [
+   "Unknown garment bake. Check status by layer id.",
+   "未知的服装烘焙，请按图层 id 查询状态。"
+  ],
+  [
+   "This garment bake is no longer running.",
+   "此服装烘焙已不在运行。"
+  ],
+  [
+   "Unknown garment bake command.",
+   "未知的服装烘焙命令。"
+  ],
+  [
+   "Show the garment before baking.",
+   "烘焙前请先显示该服装。"
+  ],
+  [
+   "Stop animation and exit Pattern or foot inspection before baking.",
+   "烘焙前请停止动画，并退出“版片”或脚部检查。"
+  ],
+  [
+   "Add a pin or pinned edge to the pattern before baking.",
+   "烘焙前请在版片上添加固定点或固定边。"
+  ],
+  [
+   "Open the local editor to use the garment solver.",
+   "请打开本地编辑器以使用服装求解器。"
+  ],
+  [
+   "Could not locate the requested joint. Supply a crop with roi.",
+   "找不到指定的关节，请用 roi 提供裁切区域。"
+  ],
+  [
+   "The selected garment is not discernible in this crop. Check the layer, occlusion and framing.",
+   "在此裁切中看不清所选服装。请检查图层、遮挡和取景。"
+  ],
+  [
+   "Camera changed. Check the full view and crop again.",
+   "相机已改变，请重新检查完整视图和裁切。"
+  ],
+  [
+   "Approved left profile",
+   "已批准的左侧面"
+  ],
+  [
+   "Approved front",
+   "已批准的正面"
+  ],
+  [
+   "Current light",
+   "当前光照"
+  ],
+  [
+   "Grazing left",
+   "左侧掠射光"
+  ],
+  [
+   "Grazing right",
+   "右侧掠射光"
+  ],
+  [
+   "Character or outfit changed. Read humanoit_list_outfit again.",
+   "角色或服装已改变，请重新读取 humanoit_list_outfit。"
+  ],
+  [
+   "Choose a visible worn layer from humanoit_list_outfit.",
+   "请从 humanoit_list_outfit 中选择可见的穿着图层。"
+  ],
+  [
+   "Stop playback and spin. Leave Pattern, References, comparison and custom camera gates.",
+   "请停止播放和旋转，并离开“版片”、“参考图”、对比和自定义相机模式。"
+  ],
+  [
+   "Use Full shading and disable diagnostic overlays first.",
+   "请使用“完整”着色，并先关闭诊断叠加。"
+  ],
+  [
+   "Missing approved dressed view.",
+   "缺少已批准的着装视图。"
+  ],
+  [
+   "Preparing garment detail…",
+   "正在准备服装细节…"
+  ],
+  [
+   "Check skin and garment maps before capturing a detail.",
+   "截取细节前请检查皮肤和服装贴图。"
+  ],
+  [
+   "Wait for the worn layer to finish fitting.",
+   "请等待穿着图层完成贴合。"
+  ],
+  [
+   "Detail PNG too large. Try a smaller size.",
+   "细节 PNG 过大，请使用较小的尺寸。"
+  ],
+  [
+   "Panel statistics count each displayed vertex once per panel. Strain uses the strongest signed edge change from the arranged rest shape, interpolated onto the display mesh. Blue compresses, teal is neutral and yellow to red stretches. Contact estimates unsigned body proximity from blue (0 at ≥10 mm) to red (1 at ≤5 mm). nearFraction counts values ≥0.5. This cannot measure pressure, penetration or inter-layer contact.",
+   "版片统计中，每个显示顶点在每块版片内只计一次。应变取相对初始排布形状的最大带符号边长变化，并插值到显示网格：蓝色为压缩，青色为中性，黄到红为拉伸。接触为无符号的身体贴近程度估计，从蓝色（≥10 mm 为 0）到红色（≤5 mm 为 1）。nearFraction 统计 ≥0.5 的数值。它不能衡量压力、穿插或图层之间的接触。"
+  ],
+  [
+   "No live fit data for this layer. Show the sewn garment and wait for its mesh to load.",
+   "此图层没有实时贴合数据。请显示该缝制服装，并等待网格加载。"
+  ],
+  [
+   "Unknown garment fit command.",
+   "未知的服装贴合命令。"
+  ],
+  [
+   "Choose a visible sewn pattern from humanoit_list_outfit.",
+   "请从 humanoit_list_outfit 中选择可见的缝制版片。"
+  ],
+  [
+   "Pause motion and turntable and exit Pattern or foot inspection first.",
+   "请先暂停动作和转台，并退出“版片”或脚部检查。"
+  ],
+  [
+   "Capturing garment fit…",
+   "正在截取服装贴合图…"
+  ],
+  [
+   "The garment is obscured or outside this view. Check the framing and layers.",
+   "服装被遮挡或不在此视图内，请检查取景和图层。"
+  ],
+  [
+   "Garment upload changed or interrupted. Start again at offset 0.",
+   "服装上传已改变或中断，请从偏移 0 重新开始。"
+  ],
+  [
+   "Use a map up to 1.5 million encoded characters.",
+   "贴图编码后不能超过 150 万个字符。"
+  ],
+  [
+   "Use a garment file up to 32 MB and no more than 8192 chunks.",
+   "服装文件不能超过 32 MB 和 8192 个分块。"
+  ],
+  [
+   "Only the final chunk can contain base64 padding.",
+   "只有最后一块可以包含 base64 填充。"
+  ],
+  [
+   "Incomplete garment upload. Supply the full base64 file.",
+   "服装上传不完整，请提供完整的 base64 文件。"
+  ],
+  [
+   "Choose a garment file up to 32 MB.",
+   "请选择不超过 32 MB 的服装文件。"
+  ],
+  [
+   "Invalid garment image format.",
+   "服装图像格式无效。"
+  ],
+  [
+   "Could not decode a garment texture.",
+   "无法解码服装纹理。"
+  ],
+  [
+   "Upload one saved .garment.json with exactly one item.",
+   "请上传只含一件服装的已保存 .garment.json。"
+  ],
+  [
+   "Use up to 64 distinct garment maps.",
+   "不同的服装贴图最多 64 张。"
+  ],
+  [
+   "Use embedded PNG, JPEG or WebP garment maps. Paths and external images cannot be imported.",
+   "请使用内嵌的 PNG、JPEG 或 WebP 服装贴图。不能导入路径和外部图像。"
+  ],
+  [
+   "Use garment maps up to 4096 px and 32 megapixels total.",
+   "服装贴图每边最大 4096 px，合计不超过 3200 万像素。"
+  ],
+  [
+   "Choose a MetaHuman character to edit the outfit.",
+   "编辑服装请选择 MetaHuman 角色。"
+  ],
+  [
+   "Stop motion and exit Pattern before editing the outfit.",
+   "编辑服装前请停止动作并退出“版片”。"
+  ],
+  [
+   "Choose a sewn layer and region from humanoit_list_outfit.",
+   "请从 humanoit_list_outfit 中选择缝制图层和区域。"
+  ],
+  [
+   "The outfit already has 32 layers.",
+   "服装已有 32 个图层。"
+  ],
+  [
+   "The project changed during garment import.",
+   "导入服装期间项目已改变。"
+  ],
+  [
+   "Reduce garment textures or layers to fit the wardrobe budget.",
+   "请减少服装纹理或图层，以符合衣橱预算。"
+  ],
+  [
+   "The editor rejected the garment import.",
+   "编辑器拒绝了服装导入。"
+  ],
+  [
+   "Invalid or unsupported .",
+   "无效或不受支持的 ."
+  ],
+  [
+   " file. Check the data and upload again from offset 0.",
+   " 文件。请检查数据，并从偏移 0 重新上传。"
+  ],
+  [
+   "Choose a MetaHuman character to inspect the outfit.",
+   "检查服装请选择 MetaHuman 角色。"
+  ],
+  [
+   "Choose a worn layer and region from humanoit_list_outfit.",
+   "请从 humanoit_list_outfit 中选择穿着图层和区域。"
+  ],
+  [
+   "This accessory uses a fixed metal finish.",
+   "此配饰使用固定的金属表面。"
+  ],
+  [
+   "The editor rejected the garment map edit.",
+   "编辑器拒绝了服装贴图编辑。"
+  ],
+  [
+   "A requested channel has a project map. Choose other keys or set replace:true.",
+   "所请求的通道已有项目贴图。请选择其他键，或设置 replace:true。"
+  ],
+  [
+   "Choose an editable map key from humanoit_inspect_garment_material.",
+   "请从 humanoit_inspect_garment_material 中选择可编辑的贴图键。"
+  ],
+  [
+   "The project changed during garment map import.",
+   "导入服装贴图期间项目已改变。"
+  ],
+  [
+   "Use a map up to 512 px per side and 1.5 million encoded characters.",
+   "贴图每边最大 512 px，编码后不超过 150 万个字符。"
+  ],
+  [
+   "Could not set garment maps. Check the layer and image data and start again at offset 0.",
+   "无法设置服装贴图。请检查图层和图像数据，并从偏移 0 重新开始。"
+  ],
+  [
+   "Hair changed. List hairstyles again before editing.",
+   "头发已改变，编辑前请重新列出发型。"
+  ],
+  [
+   "Hairstyle unavailable or changed. List hairstyles again.",
+   "发型不可用或已改变，请重新列出发型。"
+  ],
+  [
+   "Reading the hairstyle…",
+   "正在读取发型…"
+  ],
+  [
+   "Could not read this hairstyle. Check the file or installed package and list hairstyles again.",
+   "无法读取此发型。请检查文件或已安装的资源包，并重新列出发型。"
+  ],
+  [
+   "The hairstyle source changed.",
+   "发型源文件已改变。"
+  ],
+  [
+   "Research-only hair is hidden. Choose another style or review Settings → Export → Asset use.",
+   "仅限研究用途的头发已隐藏。请选择其他发型，或查看“设置 → 导出 → 资源使用”。"
+  ],
+  [
+   "The editor could not apply this hairstyle. Check editor warnings.",
+   "编辑器无法应用此发型，请检查编辑器警告。"
+  ],
+  [
+   "Show the applied hairstyle before combing.",
+   "梳理前请先显示已应用的发型。"
+  ],
+  [
+   "No guides in this area. Try a different zone.",
+   "此区域没有引导线，请换一个区域。"
+  ],
+  [
+   "Apply a finished Hair Studio style first.",
+   "请先应用完成的头发工作室发型。"
+  ],
+  [
+   "Trim requires a finished strand-only hairstyle.",
+   "修剪需要已完成的纯发丝发型。"
+  ],
+  [
+   "Trim exceeds the safe length. Check current.trim.maxMm.",
+   "修剪超过安全长度，请查看 current.trim.maxMm。"
+  ],
+  [
+   "The editor rejected this groom edit.",
+   "编辑器拒绝了这次梳理编辑。"
+  ],
+  [
+   "Hair Studio requires the MetaHuman body.",
+   "头发工作室需要 MetaHuman 身体。"
+  ],
+  [
+   "Show the applied hairstyle before curling.",
+   "卷曲前请先显示已应用的发型。"
+  ],
+  [
+   "Research-only hair is hidden.",
+   "仅限研究用途的头发已隐藏。"
+  ],
+  [
+   "The editor rejected the curl edit.",
+   "编辑器拒绝了卷曲编辑。"
+  ],
+  [
+   "Unknown hair operation.",
+   "未知的头发操作。"
+  ],
+  [
+   "Head scan preview",
+   "头部扫描预览"
+  ],
+  [
+   "Cannot solve the head. Check scan geometry, alignment and installed face packages.",
+   "无法求解头部。请检查扫描几何、对齐和已安装的面部资源包。"
+  ],
+  [
+   "Check the seven marks on the frontal overview. Registration must be within 9 mm RMS.",
+   "请检查正面概览上的七个标记。配准误差必须在 9 mm RMS 以内。"
+  ],
+  [
+   "Fitting face · step ",
+   "正在拟合面部 · 步骤 "
+  ],
+  [
+   "The scan changed. Get a new head overview.",
+   "扫描已改变，请获取新的头部概览。"
+  ],
+  [
+   "Authorize a Projects folder before fitting.",
+   "拟合前请先授权 Projects 文件夹。"
+  ],
+  [
+   "Choose an unrigged MetaHuman with a built-in identity.",
+   "请选择使用内置身份、未绑定的 MetaHuman。"
+  ],
+  [
+   "Stop motion before fitting.",
+   "拟合前请先停止动作。"
+  ],
+  [
+   "Get a new head overview for this character and Projects folder.",
+   "请为此角色和 Projects 文件夹获取新的头部概览。"
+  ],
+  [
+   "Use the latest reviewed fitId from humanoit_fit_head.",
+   "请使用 humanoit_fit_head 返回的、最新且已审核的 fitId。"
+  ],
+  [
+   "The editor rejected this head fit.",
+   "编辑器拒绝了此头部拟合。"
+  ],
+  [
+   "Use the latest head overview.",
+   "请使用最新的头部概览。"
+  ],
+  [
+   "Choose a head GLB or OBJ up to 256 MB in Projects.",
+   "请在 Projects 中选择不超过 256 MB 的头部 GLB 或 OBJ。"
+  ],
+  [
+   "Missing motion report. Reload the editor before fitting again.",
+   "缺少动作报告。再次拟合前请重新加载编辑器。"
+  ],
+  [
+   "Choose a region from humanoit_list_outfit.",
+   "请从 humanoit_list_outfit 中选择区域。"
+  ],
+  [
+   "Specify changes, base coverage, visibility or a layer index.",
+   "请指定修改内容、底层覆盖、可见性或图层索引。"
+  ],
+  [
+   "Set base coverage on a whole sewn garment.",
+   "底层覆盖只能设置在整件缝制服装上。"
+  ],
+  [
+   "Choose an existing layer index.",
+   "请选择已有的图层索引。"
+  ],
+  [
+   "Use unique controls, types and ranges from humanoit_list_outfit.",
+   "请使用 humanoit_list_outfit 中的控件、类型和范围，且不要重复。"
+  ],
+  [
+   "Unknown worn layer. Read humanoit_list_outfit again.",
+   "未知的穿着图层，请重新读取 humanoit_list_outfit。"
+  ],
+  [
+   "Choose a worn layer id to inspect a region.",
+   "检查区域时请选择穿着图层 id。"
+  ],
+  [
+   "Choose a preset from humanoit_list_outfit.",
+   "请从 humanoit_list_outfit 中选择预设。"
+  ],
+  [
+   "Unknown outfit command.",
+   "未知的穿着命令。"
+  ],
+  [
+   "The editor rejected the outfit edit. Check the active project.",
+   "编辑器拒绝了这次服装编辑，请检查当前项目。"
+  ],
+  [
+   "Reduce point pins or tack endpoints.",
+   "请减少固定点或钉缝端点。"
+  ],
+  [
+   "Reduce sewn spans or increase spacing.",
+   "请减少缝合区段，或增大间距。"
+  ],
+  [
+   "Increase spacing on the largest panel or simplify its outline.",
+   "请增大最大版片的间距，或简化其轮廓。"
+  ],
+  [
+   "Pattern too dense. ",
+   "版型过密。"
+  ],
+  [
+   ". Largest contributor is panel ",
+   "。占用最多的是版片 "
+  ],
+  [
+   "Pattern too dense",
+   "版型过密"
+  ],
+  [
+   "Could not mesh the pattern. Check seam spans, panel outlines and spacing.",
+   "无法为版型生成网格。请检查缝线区段、版片轮廓和间距。"
+  ],
+  [
+   "Invalid pattern surface. Check panel arrangement and dimensions.",
+   "版型表面无效，请检查版片排布和尺寸。"
+  ],
+  [
+   "Choose distinct panel IDs from the current pattern.",
+   "请从当前版型中选择不重复的版片 ID。"
+  ],
+  [
+   "The chosen panels already meet the requested distance.",
+   "所选版片已达到要求的间距。"
+  ],
+  [
+   "No refinement fits the mesh budget. Reduce the selected area or raise maxVertices.",
+   "没有符合网格预算的细化方案。请缩小所选范围，或提高 maxVertices。"
+  ],
+  [
+   "Choose a sewn pattern layer, not a fitted garment.",
+   "请选择缝制版型图层，而不是贴身服装。"
+  ],
+  [
+   "Changing the block kind requires a new layer.",
+   "更改原型类型需要新建图层。"
+  ],
+  [
+   "Choose a sewing block by kind or supply an existing layer id.",
+   "请按 kind 选择缝制原型，或提供已有的图层 id。"
+  ],
+  [
+   "Specify a layer id or a new block kind, not both.",
+   "图层 id 与新的原型类型只能指定一个。"
+  ],
+  [
+   "Knife pleats require a skirt block.",
+   "刀褶需要裙片原型。"
+  ],
+  [
+   "Use six points per pleated skirt panel or remove pleats.",
+   "带褶的裙片请使用六个点，或移除褶裥。"
+  ],
+  [
+   "Pattern and block kind must match.",
+   "版型与原型类型必须一致。"
+  ],
+  [
+   "Supply the replacement pattern, a name, base coverage or fabric changes.",
+   "请提供替换版型、名称、底层覆盖或面料修改。"
+  ],
+  [
+   "Specify one color or fabric change per existing region.",
+   "每个已有区域只能指定一项颜色或面料修改。"
+  ],
+  [
+   "Put the whole fabric and color first, before panel changes.",
+   "请把整体面料和颜色放在最前面，再写各版片的修改。"
+  ],
+  [
+   "Preview changed. Read humanoit_get_preview again before editing.",
+   "预览已改变，编辑前请重新读取 humanoit_get_preview。"
+  ],
+  [
+   "The Anime face rig requires Anime fill and a supported head.",
+   "动漫面部绑定需要动漫填充和受支持的头部。"
+  ],
+  [
+   "Enable the Anime face rig before adjusting face shading.",
+   "调整面部着色前请先启用动漫面部绑定。"
+  ],
+  [
+   "Expected a boolean for ",
+   "此项需要布尔值："
+  ],
+  [
+   "Invalid step for ",
+   "步长无效："
+  ],
+  [
+   ". Use increments of ",
+   "。请使用的步长为 "
+  ],
+  [
+   "Editor rejected the preview. Inspect before retrying.",
+   "编辑器拒绝了预览。重试前请先检查。"
+  ],
+  [
+   "The character changed. Capture the comparison again.",
+   "角色已改变，请重新截取对比图。"
+  ],
+  [
+   "Wait for the character to finish loading.",
+   "请等待角色加载完成。"
+  ],
+  [
+   "Check skin and clothing textures before capturing the comparison.",
+   "截取对比图前请检查皮肤和服装纹理。"
+  ],
+  [
+   "Editor control",
+   "可控制编辑器"
+  ],
+  [
+   " · Browser storage unavailable, pairing lasts for this tab",
+   " · 浏览器存储不可用，配对仅在此标签页有效"
+  ],
+  [
+   "Project changed",
+   "项目已改变"
+  ],
+  [
+   "Wait for the current editor command.",
+   "请等待当前编辑器命令完成。"
+  ],
+  [
+   "Editor reopened. Poll the current wizard again before continuing. Check the project and interrupted jobs.",
+   "编辑器已重新打开。继续之前请重新轮询当前向导，并检查项目和被中断的任务。"
+  ],
+  [
+   "Editor reopened. Inspect it before continuing. Check the project and interrupted jobs.",
+   "编辑器已重新打开。继续之前请先检查编辑器、项目和被中断的任务。"
+  ],
+  [
+   "Update Companion to use this tool.",
+   "请更新 Companion 以使用此工具。"
+  ],
+  [
+   "Access revoked. Inspect the editor before retrying.",
+   "访问权限已撤销。重试前请检查编辑器。"
+  ],
+  [
+   "Could not run this editor command.",
+   "无法运行此编辑器命令。"
+  ],
+  [
+   "Waiting for assistant · Reconnecting automatically",
+   "正在等待助手 · 自动重新连接中"
+  ],
+  [
+   "Waiting for the original assistant · Renew if its pairing is missing",
+   "正在等待原来的助手 · 如果配对丢失，请更新配对"
+  ],
+  [
+   "Local connections are blocked in this browser.",
+   "此浏览器阻止了本地连接。"
+  ],
+  [
+   "This editor version does not support that command. Check the server and editor versions. Keep the current pairing.",
+   "此编辑器版本不支持该命令。请检查服务器和编辑器的版本，并保留当前配对。"
+  ],
+  [
+   "Unexpected editor protocol. Pair again.",
+   "编辑器协议异常，请重新配对。"
+  ],
+  [
+   "Could not verify this assistant. Copy fresh pairing instructions.",
+   "无法验证此助手，请复制新的配对指令。"
+  ],
+  [
+   "Code expired · Copy instructions for a new code",
+   "配对码已过期 · 请复制指令以获取新的配对码"
+  ],
+  [
+   "Reconnecting to the paired assistant…",
+   "正在重新连接已配对的助手…"
+  ],
+  [
+   "Ready to pair · Copy instructions below",
+   "可以配对 · 请复制下面的指令"
+  ],
+  [
+   "Reconnect Companion to resume MCP",
+   "请重新连接 Companion 以恢复 MCP"
+  ],
+  [
+   "Connect Companion to resume MCP",
+   "请连接 Companion 以恢复 MCP"
+  ],
+  [
+   "MCP is active in another editor tab",
+   "MCP 正在另一个编辑器标签页中使用"
+  ],
+  [
+   "Could not restore MCP. Enable it to pair again.",
+   "无法恢复 MCP，请启用后重新配对。"
+  ],
+  [
+   "MCP settings changed in another tab",
+   "MCP 设置已在另一个标签页中改变"
+  ],
+  [
+   "Companion disconnected",
+   "Companion 已断开连接"
+  ],
+  [
+   "Renewing pairing…",
+   "正在更新配对…"
+  ],
+  [
+   "Choose a sewn pattern layer.",
+   "请选择缝制版型图层。"
+  ],
+  [
+   "Preview upload changed or interrupted. Start again at offset 0.",
+   "预览上传已改变或中断，请从偏移 0 重新开始。"
+  ],
+  [
+   "Preview exceeds 12 MiB.",
+   "预览超过 12 MiB。"
+  ],
+  [
+   "Preview exceeds 12 MiB. Try a smaller image.",
+   "预览超过 12 MiB，请使用较小的图像。"
+  ],
+  [
+   "Invalid image encoding. Start again at offset 0.",
+   "图像编码无效，请从偏移 0 重新开始。"
+  ],
+  [
+   "Project files needed",
+   "需要项目文件权限"
+  ],
+  [
+   "Ask for project file access to check the Head scan. Never generate a replacement.",
+   "请求项目文件权限以检查头部扫描。绝不要重新生成替代品。"
+  ],
+  [
+   "Wizard changed. Poll before publishing a new preview.",
+   "向导已改变，发布新预览前请先轮询。"
+  ],
+  [
+   "Use fit-preview with capture:{} on Body, Head, Hair, Clothing or an apparel item.",
+   "请在身体、头部、头发、服装或服饰单品上，使用 fit-preview 和 capture:{}。"
+  ],
+  [
+   "Use slot \"fit-preview\" and capture:{} for the approved front and left comparison. Use \"triptych\" for a three-angle Head render.",
+   "已批准的正面和左侧对比，请使用 slot \"fit-preview\" 和 capture:{}。三角度头部渲染使用 \"triptych\"。"
+  ],
+  [
+   " and renew the garment evidence before proceeding.",
+   "，并更新服装依据，然后再继续。"
+  ],
+  [
+   " changed after approval. Recheck the garment before reviewing Clothing.",
+   "在批准后已改变。审核“服装”之前请重新检查该单品。"
+  ],
+  [
+   "Bake the current sewn layer in this pose before signing off: ",
+   "签核之前，请在此姿势下烘焙当前缝制图层："
+  ],
+  [
+   "Missing a matched detail for ",
+   "缺少此特征的配对细节："
+  ],
+  [
+   "Missing a matched detail for layer ",
+   "缺少此图层的配对细节："
+  ],
+  [
+   "Missing current garment motion from the ",
+   "缺少当前的服装动态依据，方向："
+  ],
+  [
+   " was accepted as a draft. ",
+   "是以草稿形式接受的。"
+  ],
+  [
+   " has no verified review.",
+   "没有经过核实的审核。"
+  ],
+  [
+   "independent critic",
+   "独立评审"
+  ],
+  [
+   "Send apparelBrief with the visible layers, maker, defining features and weakest feature.",
+   "请发送 apparelBrief，包含可见图层、制作者、标志性特征和最薄弱的特征。"
+  ],
+  [
+   "Request review with progress, status review and agents:[] while the same garment is visible.",
+   "保持同一件服装可见，用 progress、状态 review 和 agents:[] 请求审核。"
+  ],
+  [
+   " Recheck and include correction and closes for ",
+   " 重新检查，并带上 correction 和 closes，对应的 revision 为 "
+  ],
+  [
+   " Record the ",
+   " 请用 apparelVerdict 记录以下角色的结论："
+  ],
+  [
+   "Name the maker and unique visible layers for this garment.",
+   "请为这件服装写明制作者和不重复的可见图层。"
+  ],
+  [
+   "List distinct defining features and name the weakest one.",
+   "请列出不重复的标志性特征，并指明最薄弱的一个。"
+  ],
+  [
+   "Check whether the outfit needs motion proof.",
+   "请检查这套服装是否需要动态依据。"
+  ],
+  [
+   "Send apparelBrief to identify the garment before previewing.",
+   "预览前请先发送 apparelBrief 标识服装。"
+  ],
+  [
+   "Check the visible layers and motion before previewing.",
+   "预览前请检查可见图层和动作。"
+  ],
+  [
+   "Declare the garment with apparelBrief first.",
+   "请先用 apparelBrief 声明服装。"
+  ],
+  [
+   "Capture the requested garment proof for a declared feature.",
+   "请为已声明的特征截取所需的服装依据。"
+  ],
+  [
+   "Capture a matched detail of a layer in the garment brief.",
+   "请截取服装说明中某个图层的配对细节。"
+  ],
+  [
+   "Name the reviewer, verdict and findings.",
+   "请写明审核者、结论和发现。"
+  ],
+  [
+   "Use distinct reviewers for maker, independent critic and lead.",
+   "制作者、独立评审和负责人必须是不同的审核者。"
+  ],
+  [
+   "Recheck each defect. Include correction and closes for all open defect revisions.",
+   "请重新检查每处缺陷，并为所有未解决的缺陷 revision 带上 correction 和 closes。"
+  ],
+  [
+   "Only the final lead PASS can close open defects.",
+   "只有最后的负责人 PASS 才能关闭未解决的缺陷。"
+  ],
+  [
+   "Record the ",
+   "请先记录此角色的审核："
+  ],
+  [
+   " Last update · ",
+   " 上次更新 · "
+  ],
+  [
+   "Wizard changed. Poll and check the active garment before capturing.",
+   "向导已改变。截图前请轮询并检查当前服装。"
+  ],
+  [
+   "Use the current apparelBrief layer, feature and evidence type.",
+   "请使用当前 apparelBrief 中的图层、特征和依据类型。"
+  ],
+  [
+   "Poll the active wizard and wait for Head to be ready before using this preview.",
+   "使用此预览前，请轮询当前向导，并等待“头部”就绪。"
+  ],
+  [
+   "Use this wizard’s head.scanFile. Get a fresh overview if the scan changed.",
+   "请使用此向导的 head.scanFile。如果扫描已改变，请获取新的概览。"
+  ],
+  [
+   "Poll the saved wizard first or use Open wizard to copy its current instructions.",
+   "请先轮询已保存的向导，或用“打开向导”复制当前指令。"
+  ],
+  [
+   "Unknown apparel node. Poll the current wizard.",
+   "未知的服饰节点，请轮询当前向导。"
+  ],
+  [
+   "For a comparison call humanoit_wizard_publish with nodeId \"head\", slot \"fit-preview\", capture:{}. The editor pairs approved face-front and face-side with the fitted front and left profile. Keep original photos for detail checks only.",
+   "对比时，用 nodeId \"head\"、slot \"fit-preview\"、capture:{} 调用 humanoit_wizard_publish。编辑器会把已批准的 face-front 和 face-side 与拟合后的正面和左侧面配对。原始照片只用于检查细节。"
+  ],
+  [
+   "Poll until the Head job clears. Never submit a second job while one is running.",
+   "持续轮询，直到“头部”任务清空。任务运行期间绝不要再提交第二个。"
+  ],
+  [
+   "Use scan on head with the same approved views. This reuses a saved task. If you already have a private head mesh use humanoit_head_overview with wizardId and its file instead. Never restart the node to retry a download.",
+   "在 head 上用同样的已批准视图使用 scan，这会复用已保存的任务。如果已有私有头部网格，改用 humanoit_head_overview，并带上 wizardId 及其文件。绝不要为了重试下载而重新开始节点。"
+  ],
+  [
+   "Use humanoit_head_overview with wizardId and head.scanFile. Mark seven landmarks, then run humanoit_fit_head with guardMotion and refine. Keep the editor unchanged until the decision.",
+   "用 wizardId 和 head.scanFile 调用 humanoit_head_overview。标记七个特征点，然后在启用 guardMotion 和 refine 的情况下运行 humanoit_fit_head。作出决定之前不要改动编辑器。"
+  ],
+  [
+   ". Recheck the seven marks with the same scan, or use retainHead with the measured reason. Do not apply an unsafe fit.",
+   "。用同一份扫描重新检查七个标记，或用 retainHead 写明测量理由。不要应用不安全的拟合。"
+  ],
+  [
+   "Review the held-out distances, regressions and motion. Apply a safe improvement via humanoit_apply_head_fit, or use retainHead with the specific reason for keeping the original. Refresh an expired preview from the same file.",
+   "检查预留采样距离、变差项和动作。通过 humanoit_apply_head_fit 应用安全的改进，或用 retainHead 写明保留原头部的具体理由。预览过期时，用同一文件刷新。"
+  ],
+  [
+   "Use fitPortrait for appearance and check the eyes, lips, skin, lighting and neck. Publish supporting Head captures in slots ",
+   "用 fitPortrait 处理外观，并检查眼睛、嘴唇、皮肤、光照和颈部。把“头部”的辅助截图发布到以下槽位："
+  ],
+  [
+   " Check expression and neck join. Request review for a fresh review-sheet.",
+   " 检查表情和颈部接缝，然后请求审核以获取新的 review-sheet。"
+  ],
+  [
+   "Tripo is enabled. Complete or recover the Head scan first. Use the approved previews without restarting.",
+   "Tripo 已启用。请先完成或恢复头部扫描，使用已批准的预览，不要重新开始。"
+  ],
+  [
+   "Review the 3D surface first. Use humanoit_head_overview with wizardId, then humanoit_fit_head and apply the reviewed fit or explain why the original is better with retainHead.",
+   "请先审核 3D 表面。用 wizardId 调用 humanoit_head_overview，再调用 humanoit_fit_head，然后应用已审核的拟合，或用 retainHead 说明为什么原来的更好。"
+  ],
+  [
+   "Publish the fitted Head views first in slots ",
+   "请先把拟合后的“头部”视图发布到以下槽位："
+  ],
+  [
+   "A Head scan is already available. Reuse head.scanFile with humanoit_head_overview and wizardId.",
+   "已有头部扫描。请把 head.scanFile 与 humanoit_head_overview 和 wizardId 一起复用。"
+  ],
+  [
+   "Start the Tripo head scan first. Send scan on head, then poll for head.scanFile.",
+   "请先开始 Tripo 头部扫描：在 head 上发送 scan，然后轮询 head.scanFile。"
+  ],
+  [
+   "Fit the 3D Head with humanoit_head_overview and humanoit_fit_head. Use fitPortrait for appearance after the surface review.",
+   "用 humanoit_head_overview 和 humanoit_fit_head 拟合 3D 头部。表面审核之后，用 fitPortrait 处理外观。"
+  ],
+  [
+   "Review the 3D head fit before fitting portrait details.",
+   "拟合肖像细节之前，请先审核 3D 头部拟合。"
+  ],
+  [
+   "SAFE-Hair · fitting strands · ",
+   "SAFE-Hair · 正在拟合发丝 · "
+  ],
+  [
+   "Missing preview images: ",
+   "缺少预览图像："
+  ],
+  [
+   "Recheck the outfit after the revised ",
+   "请重新检查整套服装，以下单品已修改："
+  ],
+  [
+   "For a matched front and left comparison use humanoit_wizard_publish with slot \"fit-preview\" and capture:{}. Publish the Head triptych as \"triptych\".",
+   "需要正面和左侧配对对比时，用 slot \"fit-preview\" 和 capture:{} 调用 humanoit_wizard_publish。头部三联图以 \"triptych\" 发布。"
+  ],
+  [
+   " · Esc to cancel",
+   " · 按 Esc 取消"
+  ],
+  [
+   " Fit error ",
+   " 拟合误差 "
+  ],
+  [
+   " Check the obscured ",
+   " 请检查被遮挡的眉毛，位置："
+  ],
+  [
+   "Unable to fit ",
+   "无法拟合此阶段："
+  ],
+  [
+   ". Check the front portrait, local packages and Studio materials.",
+   "。请检查正面肖像、本地资源包和 Studio 材质。"
+  ],
+  [
+   " need attention",
+   " 项需要处理"
+  ],
+  [
+   " awaiting review",
+   " 项等待审核"
+  ]
+ ],
+ "files": {
+  "src/wizard/apparel.js": [
+   [
+    "Missing ",
+    "缺少"
+   ],
+   [
+    " approval.",
+    "的批准。"
+   ],
+   [
+    " findings with apparelVerdict.",
+    "。"
+   ],
+   [
+    " review first.",
+    "。"
+   ],
+   [
+    ".",
+    "。"
+   ]
+  ],
+  "src/automation/files.js": [
+   [
+    "Exported ",
+    "已导出 "
+   ],
+   [
+    " to Projects.",
+    " 到 Projects 文件夹。"
+   ]
+  ],
+  "src/wizard/photo-fit.js": [
+   [
+    "Check ",
+    "请在“设置 → 集成 → 资源包”中检查："
+   ],
+   [
+    "Face landmarks",
+    "面部特征点"
+   ],
+   [
+    "Body and Face landmarks",
+    "身体和面部特征点"
+   ],
+   [
+    " in Settings → Integrations → Packages.",
+    "。"
+   ],
+   [
+    "Cannot open the ",
+    "无法打开此预览："
+   ],
+   [
+    " preview.",
+    "。"
+   ]
+  ],
+  "src/wizard/apparel-binding.js": [
+   [
+    "Restart ",
+    "请重新开始 "
+   ]
+  ],
+  "src/wizard/portrait-fit.js": [
+   [
+    ".",
+    "。"
+   ],
+   [
+    "Fitted ",
+    "已拟合："
+   ],
+   [
+    " brow.",
+    "。"
+   ]
+  ],
+  "src/wizard/model.js": [
+   [
+    ".",
+    "。"
+   ],
+   [
+    "Ideation",
+    "构思"
+   ],
+   [
+    "Preview assets",
+    "预览资源"
+   ],
+   [
+    "Body",
+    "身体"
+   ],
+   [
+    "Head",
+    "头部"
+   ],
+   [
+    "Hair",
+    "头发"
+   ],
+   [
+    "Clothing",
+    "服装"
+   ],
+   [
+    "Final fitting",
+    "最终拟合"
+   ],
+   [
+    "Final result",
+    "最终结果"
+   ],
+   [
+    "Expected text up to ",
+    "文字最多 "
+   ],
+   [
+    " characters.",
+    " 个字符。"
+   ]
+  ],
+  "src/automation/pattern.js": [
+   [
+    " exceeds ",
+    " 超过 "
+   ],
+   [
+    " at ",
+    "，间距 "
+   ],
+   [
+    " mm. ",
+    " mm。"
+   ]
+  ],
+  "src/automation/session.js": [
+   [
+    "Connected · ",
+    "已连接 · "
+   ],
+   [
+    "Inspect only",
+    "仅查看"
+   ]
+  ],
+  "mcp/server.mjs": [
+   [
+    "Portrait lighting",
+    "肖像灯光"
+   ],
+   [
+    "Exposure offset",
+    "曝光偏移"
+   ],
+   [
+    "Key light",
+    "主光"
+   ],
+   [
+    "Fill light",
+    "补光"
+   ],
+   [
+    "Ambient light",
+    "环境光"
+   ],
+   [
+    "Rim and back lights",
+    "轮廓光和背光"
+   ],
+   [
+    "Microrelief",
+    "微观起伏"
+   ],
+   [
+    "Skin reflections",
+    "皮肤反射"
+   ],
+   [
+    "Nail catchlight",
+    "指甲高光点"
+   ],
+   [
+    "Contact detail",
+    "接触细节"
+   ],
+   [
+    "Dark matte floor",
+    "深色哑光地面"
+   ],
+   [
+    "Skin diffusion",
+    "皮肤扩散"
+   ],
+   [
+    "Second diffusion layer",
+    "第二扩散层"
+   ],
+   [
+    "Light direction",
+    "光线方向"
+   ],
+   [
+    "Light height",
+    "光线高度"
+   ],
+   [
+    "Shadow strength",
+    "阴影强度"
+   ],
+   [
+    "Shadow bands",
+    "阴影色阶"
+   ],
+   [
+    "Edge softness",
+    "边缘柔和度"
+   ],
+   [
+    "Shadow warmth",
+    "阴影暖度"
+   ],
+   [
+    "Face shading",
+    "面部明暗"
+   ],
+   [
+    "Back shading",
+    "背面明暗"
+   ],
+   [
+    "Highlights",
+    "高光"
+   ],
+   [
+    "Line weight",
+    "线条粗细"
+   ],
+   [
+    "Inner lines",
+    "内部线条"
+   ],
+   [
+    "Fabric texture",
+    "面料纹理"
+   ],
+   [
+    " (default ",
+    "（默认 "
+   ],
+   [
+    ", step ",
+    "，步长 "
+   ],
+   [
+    ", default ",
+    "，默认 "
+   ],
+   [
+    "Radius in mm",
+    "半径（mm）"
+   ],
+   [
+    "mm of guide per turn",
+    "每圈对应的引导线长度（mm）"
+   ],
+   [
+    "Fraction of arc to leave untouched",
+    "保持不变的弧长比例"
+   ],
+   [
+    "Tip phase in degrees",
+    "发梢相位（度）"
+   ],
+   [
+    "Turn the ends inward and up in mm. Negative flicks outward.",
+    "发梢向内向上翻的幅度（mm），负值向外翘。"
+   ],
+   [
+    "Radius multiplier at ends",
+    "发梢处的半径倍数"
+   ],
+   [
+    "Exact lock names, default to long locks",
+    "准确的发束名称，默认为长发束"
+   ],
+   [
+    "Coherent curl after fitting, including explicit locks.",
+    "拟合后的整体卷曲，包括明确给出的发束。"
+   ],
+   [
+    "reference uses only the supplied lock paths, with no generated base.",
+    "reference 只使用提供的发束路径，不生成底层头发。"
+   ],
+   [
+    "Part X in mm, positive to viewer right.",
+    "分缝的 X 位置（mm），正值朝向观看者右侧。"
+   ],
+   [
+    "Ear exposed in the front image.",
+    "正面图中露出的耳朵。"
+   ],
+   [
+    "Left/right tip heights in mm, negative below scalp center.",
+    "左右发梢高度（mm），头皮中心以下为负。"
+   ],
+   [
+    "Rows of [height, left X, right X] in scalp-relative mm.",
+    "每行为 [高度, 左 X, 右 X]，单位 mm，相对头皮。"
+   ],
+   [
+    "Rows of [height, back Z, front Z] in mm, positive toward nose.",
+    "每行为 [高度, 后 Z, 前 Z]，单位 mm，朝鼻子方向为正。"
+   ],
+   [
+    "Face-frame clearance at cheek level in mm.",
+    "脸颊高度处修饰脸型的头发间隙（mm）。"
+   ],
+   [
+    "Extra or replacement named 3D paths in mm. Outline fitting preserves these. The optional curl pass can edit them.",
+    "额外或用于替换的命名 3D 路径（mm）。轮廓拟合会保留它们，可选的卷曲步骤可以修改它们。"
+   ],
+   [
+    "Preserve existing bends during shoulder contact without adding curl.",
+    "接触肩部时保留已有弯曲，不增加卷曲。"
+   ]
+  ],
+  "src/hair-studio/locks/game.js": [
+   [
+    "Humanoit • Game hair\n=======================\n\nEach GLB stands alone. Load one level at a time, in metres with Y up and\nthe face toward +Z. Parent the entire imported scene to the character's\nhead socket. The pivot represents the scalp centre. If your rig's head\nbone sits elsewhere, align the socket once at bind pose. For a raw\nportrait-space comparison add [0, 1.61, 0.01] metres to the scene root.\n\nIn Three.js, load the file using GLTFLoader, add gltf.scene to the socket,\nthen use an AnimationMixer on that scene and play gltf.animations[0] if\npresent. Near and mid contain head-relative secondary motion. Use the\nauthored clip with its matching motion. When loop is true the final key\nrepeats the first key at the exact loop duration. Otherwise play once.\nDisable the clip when using your own spring joints. A sample swing, if\nlisted in the manifest, is only a preview. Crowd is rigid.\n\nAll levels derive from the same fitted hair volume. The volume writes\ndepth and uses a grayscale PNG of fitted strand streaks. Near and mid\ntrim the volume tips at a 0.47 alpha cutoff. Crowd is opaque.\n\nNear adds blended contour strips. Mid masks the strips at 0.24. Their\nembedded PNGs store grayscale streaks with coverage in alpha. Coverage\nedits adjust the contour density, retaining 25% optical depth at zero.\nThe half-resolution direction map encodes tangent-space anisotropic\nhighlight direction in RG and coherence in B. Vertex colors bake pigment,\npaint and local occlusion. KHR_materials_anisotropy is optional.\n\nPNGs contain only level zero. The manifest estimates texture memory for\nuncompressed RGBA8 at this level. Full mip chains add about one third.\nFor native compression preserve each mask's cutoff during mip generation\nand keep the direction map linear. Inspect seams after device compression.\n\nSwitch using projected head diameter. The manifest suggests starting\nthresholds. Add hysteresis and preserve clip time when swapping. Test\nframe time, overdraw, transparency and thermals on each actual device.\nThe compressed joints approximate the original motion. Shell and strips\nshare a spatial blend of up to four joints. To protect thin triangles\nthe joint fit soft-limits large pivot shifts to 36 mm and rotations to\n0.09 radians relative to rest. Vertex motion can exceed these values.\nBody animation, live collisions and an editable groom are excluded.\nRebake when the fitted head, outfit, cut or motion changes.\n",
+    "Humanoit • 游戏头发\n===================\n\n每个 GLB 都可以单独使用，一次只加载一个级别。单位为米，Y 轴向上，面部朝向 +Z。\n把导入的整个场景挂到角色的头部插槽上，枢轴位于头皮中心。如果你的绑定中头骨位于\n别处，请在绑定姿势下对齐一次插槽。要在原始肖像空间中对比，请给场景根节点加上\n[0, 1.61, 0.01] 米的偏移。\n\n在 Three.js 中，用 GLTFLoader 加载文件，把 gltf.scene 加到插槽上。如果有动画，\n在该场景上创建 AnimationMixer 并播放 gltf.animations[0]。Near 和 Mid 包含相对头部的\n次级运动，请把附带的片段与对应的动作一起使用。loop 为 true 时，最后一个关键帧在准确的\n循环时长处重复第一个关键帧，否则只播放一次。使用自己的弹簧关节时，请停用该片段。\n清单中如果列有示例摆动，它只是预览。Crowd 是刚性的。\n\n所有级别都来自同一个拟合的头发体积。体积会写入深度，并使用由拟合发丝条纹生成的灰度\nPNG。Near 和 Mid 以 0.47 的 alpha 阈值裁剪体积末端，Crowd 不透明。\n\nNear 另外包含混合的轮廓发片，Mid 以 0.24 的阈值裁剪发片。内嵌的 PNG 保存灰度条纹，\nalpha 中是覆盖率。编辑覆盖率会调整轮廓密度，为零时仍保留 25% 的光学深度。\n半分辨率的方向贴图在 RG 中编码切线空间的各向异性高光方向，在 B 中编码一致性。\n顶点颜色烘焙了色素、涂绘和局部遮蔽。KHR_materials_anisotropy 是可选的。\n\nPNG 只包含第 0 级。清单按该级别的未压缩 RGBA8 估算纹理内存，完整的 mip 链约增加三分之一。\n使用原生压缩时，生成 mip 时要保持每张遮罩的阈值，方向贴图要保持线性。\n设备压缩后请检查接缝。\n\n请按头部投影直径切换级别，清单中给出了建议的起始阈值。切换时要加入滞后，并保持片段时间。\n请在每种实际设备上测试帧时间、过度绘制、透明度和发热。\n压缩后的关节近似原来的运动。体积和发片共用最多四个关节的空间混合。为了保护细小的三角形，\n关节拟合会把较大的枢轴位移柔和地限制在 36 毫米以内，把相对静止姿势的旋转限制在 0.09 弧度\n以内。顶点运动可能超过这些数值。\n不包含身体动画、实时碰撞和可编辑的发型。\n拟合的头部、服装、发型或动作改变后，请重新烘焙。\n"
+   ],
+   [
+    "For close shots, portrait.glb carries a full set of fitted ribbons and\nindividual detail strands with a skinned animation. Keep the two transparent\nlayers in the exported order. A stock glTF 2.0 player can load the asset.\nDirectional highlights use KHR_materials_anisotropy where supported.\nThe Near, Mid and Crowd levels below target smaller projected heads.\n",
+    "近景使用 portrait.glb，它带有整套拟合的发片和单独的细节发丝，以及蒙皮动画。\n两个透明图层要保持导出时的顺序。标准的 glTF 2.0 播放器即可加载。\n支持 KHR_materials_anisotropy 的播放器会显示方向性高光。\n下面的 Near、Mid 和 Crowd 级别用于画面中较小的头部。\n"
+   ],
+   [
+    "Use portrait.bin with the included player or shader integration for the\nclosest match to the editor. See Portrait.txt. Use portrait.glb for standard\nglTF playback. Draw only one of the two close-up representations at once.\n\nLICENSE.txt covers Humanoit's playback code and shaders. The exported\nassets retain their own terms.\n\n",
+    "要获得最接近编辑器的效果，请把 portrait.bin 与附带的播放器或着色器集成代码一起使用，\n说明见 Portrait.txt。标准 glTF 播放请使用 portrait.glb。两种近景形式一次只绘制一种。\n\nLICENSE.txt 涵盖 Humanoit 的播放代码和着色器，导出的素材保留各自的条款。\n\n"
+   ]
+  ],
+  "src/hair-studio/locks/portrait-bake.js": [
+   [
+    "Humanoit    Portrait hair    UHP1\n\nChoose ONE close-up representation. Load portrait.glb for a portable\nskinned asset. For the detailed baked result use portrait.bin with the\nincluded Three.js ES module or adapt the pose helpers to your renderer.\nKeep Near, Mid and Crowd for distance. Load each level only when needed.\n\nThree.js WebGL2\n--------------\nUse an ES module bundler or import map resolving \"three\". Give the player\na Uint8Array and the parsed manifest. Attach the instance to a head socket\ncentred at the scalp. Positions are in metres, Y up, forward +Z.\n\nimport {loadPortrait} from './portrait-player.js'\nconst clips = await loadPortrait(bytes, manifest)\nconst hair = clips.create()\nheadSocket.add(hair.root)\nhair.setTime(animationTimeSeconds)\nhair.setLight(worldDirectionToLight, 1.0)\n\nCall setTime before each frame with the character clip time in seconds.\nA loop wraps to the first key. A one-shot holds the last key. Direction\nand intensity remain adjustable. The hair is head relative. Apply the head\ntransform once. Call hair.dispose() when removing the actor. Call\nclips.dispose() when all actors sharing the maps have been removed.\n\nNative integration\n------------------\nHeader bytes 0..3 are ASCII UHP1. Read the little-endian uint32 at byte 4\nfor the UTF-8 JSON header length. Round 8 + length up to four bytes for\nthe data start. Each layout record has element type, byte offset relative\nto data start and element count. The ES module is the reference reader.\nUse poseIndex as R32_UINT (24 by locks) and poseData as RGBA16_UINT\n(width by height). Use unfiltered texel loads and the supplied HLSL or GLSL\nsamplePose function. poseKey = elapsedSeconds * fps. Set poseKeys to keys,\nposeStride to stride, poseLoop to loop, poseOrigin and poseStep from pose.\nThe index low bit marks a moving station. The remaining bits address the\nfixed group or first sample. Each moving key advances by stride.\nThe returned center is in portrait space. For a head socket subtract\n(0, 1.61, 0.01) metres. For a local offset d use center + widthAxis*d.x\n+ frame[1]*d.y + frame[2]*d.z in GLSL. In HLSL take columns explicitly or\nuse mul(frame, float3(0,d.y,d.z)). Use the orthonormal frame for light.\n\nYou can also decode once per unique animation time before all the passes.\nCompile the same file with UHP_WRITE_PALETTE as compute, entry point main.\nUse GLSL ES 310 or a compatible compute profile. Dispatch (1, ceil(locks/4),\n1) into a 72 x locks RGBA32F texture. Insert a compute-to-vertex resource\nbarrier. Include the file with UHP_READ_PALETTE in each vertex shader and\nbind that texture as hairPalette. Call samplePose just as before. This\noutput is specific to one clip time. Reuse it across passes and actors\nat that time. Skip the dispatch when paused, culled or showing a GLB.\n\nWhen rootSpan is present, apply the painted accent along the whole fiber.\nIts two values give the regrowth and feather lengths in metres. With\npositive regrowth, the arcLengths array gives the distance from the root\nat each rest station. Mix rootDye into the painted color in optical density\nas shown in the included vertex shader. These data are shared across keys.\n\nWith packedDye, each card dye value and each fiber info.z is a float.\nSet code = -value - 1. The low twelve bits divided by 4095 give the accent\nweight. The upper twelve bits times 0.12 / 4095 give the regrowth length\nin metres for that card or fiber, replacing rootSpan.x before variation.\n\nWith packedWidths, the integer part of each fiber's info.x remains the\nlock index. Multiply its fractional part by 256 to recover the local\nwidth percentage. Zero uses the original width. Scale the fine strand\nradius before projecting to pixels and leave card coverage unchanged.\n\nEach body and garment contact is specific to the exported clip and outfit.\nThe reference shader uses precomputed moving support bounds when present.\nA new action requires a new bake or your own simulation. The shaders are\nintegration helpers. This export contains no proprietary console SDK code,\ncompiled console build, engine plugin, character mesh or body animation.\n",
+    "Humanoit    肖像头发    UHP1\n\n近景形式只选一种。portrait.glb 是便携的蒙皮资源。需要精细的烘焙结果时，使用 portrait.bin\n以及附带的 Three.js ES 模块，或把姿势辅助函数改写到你的渲染器中。\nNear、Mid 和 Crowd 用于远处，每个级别只在需要时加载。\n\nThree.js WebGL2\n---------------\n使用 ES 模块打包工具，或能解析 \"three\" 的 import map。向播放器传入 Uint8Array 和解析后的\n清单。把实例挂到以头皮为中心的头部插槽上。位置单位为米，Y 轴向上，朝向 +Z。\n\nimport {loadPortrait} from './portrait-player.js'\nconst clips = await loadPortrait(bytes, manifest)\nconst hair = clips.create()\nheadSocket.add(hair.root)\nhair.setTime(animationTimeSeconds)\nhair.setLight(worldDirectionToLight, 1.0)\n\n每帧之前用角色片段的时间（秒）调用 setTime。循环片段会回到第一个关键帧，单次片段保持在\n最后一个关键帧。光的方向和强度随时可以调整。头发相对于头部，头部变换只应用一次。\n移除角色时调用 hair.dispose()。共用这些贴图的所有角色都移除后，再调用 clips.dispose()。\n\n原生集成\n--------\n文件头的第 0..3 字节是 ASCII 的 UHP1。从第 4 字节读取小端 uint32，即 UTF-8 JSON 头的长度。\n把 8 + 长度向上取整到四字节，就是数据起点。每条布局记录包含元素类型、相对数据起点的字节\n偏移和元素数量。ES 模块是参考读取程序。\nposeIndex 用作 R32_UINT（24 × 发束数），poseData 用作 RGBA16_UINT（width × height）。\n使用不过滤的纹素读取，以及附带的 HLSL 或 GLSL samplePose 函数。\nposeKey = elapsedSeconds * fps。把 poseKeys 设为 keys，poseStride 设为 stride，\nposeLoop 设为 loop，poseOrigin 和 poseStep 取自 pose。\n索引的最低位标记会运动的站点，其余各位指向固定分组或第一个采样。每个运动关键帧前进 stride。\n返回的 center 位于肖像空间。用于头部插槽时减去 (0, 1.61, 0.01) 米。对局部偏移 d，在 GLSL 中\n使用 center + widthAxis*d.x + frame[1]*d.y + frame[2]*d.z。在 HLSL 中请明确取列，或使用\nmul(frame, float3(0,d.y,d.z))。光照使用正交归一的 frame。\n\n也可以在所有渲染通道之前，为每个不同的动画时间解码一次。\n用 UHP_WRITE_PALETTE 把同一文件编译为计算着色器，入口为 main。使用 GLSL ES 310 或兼容的\n计算配置。以 (1, ceil(locks/4), 1) 调度，写入 72 x locks 的 RGBA32F 纹理，并插入从计算到\n顶点的资源屏障。在每个顶点着色器中用 UHP_READ_PALETTE 包含该文件，把该纹理绑定为\nhairPalette，仍像之前一样调用 samplePose。输出只对应一个片段时间，同一时间可在多个通道和\n角色之间复用。暂停、被剔除或显示 GLB 时，跳过调度。\n\n存在 rootSpan 时，沿整根纤维应用涂绘的强调色。它的两个值是新生发根和羽化的长度（米）。\n新生长度为正时，arcLengths 数组给出每个静止站点到发根的距离。按附带顶点着色器的方式，\n在光学密度中把 rootDye 混入涂绘颜色。这些数据在各关键帧之间共用。\n\n存在 packedDye 时，每个发片的染色值和每根纤维的 info.z 都是浮点数。\n令 code = -value - 1。低十二位除以 4095 得到强调色权重，高十二位乘以 0.12 / 4095 得到该发片\n或纤维的新生长度（米），在变化之前替换 rootSpan.x。\n\n存在 packedWidths 时，每根纤维 info.x 的整数部分仍是发束索引。小数部分乘以 256 得到局部宽度\n百分比，零表示使用原宽度。投影到像素之前缩放细发丝的半径，发片覆盖率保持不变。\n\n身体和服装的每处接触都只对应导出的片段和服装。有预先计算的移动支撑边界时，参考着色器会使用\n它们。新的动作需要重新烘焙，或使用你自己的模拟。这些着色器是集成辅助代码。此导出不包含专有的\n主机 SDK 代码、编译好的主机版本、引擎插件、角色网格或身体动画。\n"
+   ]
+  ],
+  "src/app/export.js": [
+   [
+    "Open this ZIP in Humanoit to edit the shape. Rebuild the animation rig in Pose if needed.",
+    "在 Humanoit 中打开此 ZIP 即可编辑形状。需要时在“姿势”中重新构建动画绑定。"
+   ],
+   [
+    "Keep the original Humanoit project to edit this imported identity. Its source files are excluded from this assembly.",
+    "要编辑这个导入的外形，请保留原来的 Humanoit 项目。它的源文件不包含在此组合包中。"
+   ],
+   [
+    "character.glb is a Y-up rig in metres. The visible pose is its bind pose.",
+    "character.glb 是 Y 轴向上、以米为单位的绑定模型，显示的姿势就是绑定姿势。"
+   ],
+   [
+    "It has four influences per vertex and a texture atlas. Pose corrections are baked at the current pose.",
+    "每个顶点最多四个权重，使用纹理图集。姿势修正按当前姿势烘焙。"
+   ],
+   [
+    "character.glb wardrobe · ",
+    "character.glb 的服装 · "
+   ],
+   [
+    "Posed garments use the committed drape, approximate skin weights and standard materials.",
+    "摆好姿势的服装使用已提交的垂坠、近似的蒙皮权重和标准材质。"
+   ],
+   [
+    "Stocking maps carry committed damage. Live tears, fabric highlights, cloth motion and skin response stay in Humanoit.",
+    "丝袜贴图带有已提交的破损。实时破洞、面料高光、布料运动和皮肤响应只在 Humanoit 中有效。"
+   ],
+   [
+    "animation.glb uses a neutral bind and 1,185 joints. Use expression shapes separately from joint animation.",
+    "animation.glb 使用中性绑定姿势和 1,185 个关节。表情形状与关节动画请分开使用。"
+   ],
+   [
+    "animation.glb wardrobe · ",
+    "animation.glb 的服装 · "
+   ],
+   [
+    "Clothing shares the body skeleton. Extreme poses may need corrective shapes.",
+    "服装与身体共用骨架，极端姿势可能需要修正形状。"
+   ],
+   [
+    "Multi-weight GLB. Call enableFullSkin(gltf.scene) from three/influences.js after loading in Three.js.",
+    "多权重 GLB。在 Three.js 中加载后，请调用 three/influences.js 中的 enableFullSkin(gltf.scene)。"
+   ],
+   [
+    "The portable GLB fits four influences per vertex.",
+    "便携 GLB 的每个顶点最多四个权重。"
+   ],
+   [
+    "state/ contains the two Creator records. Import them independently to transfer the body or face.",
+    "state/ 中是两份 Creator 记录，可以分别导入以转移身体或面部。"
+   ],
+   [
+    "The preview image shows the studio camera at export time.",
+    "预览图显示导出时的工作室相机画面。"
+   ],
+   [
+    "Included ",
+    "已包含 "
+   ],
+   [
+    "Omitted ",
+    "未包含 "
+   ],
+   [
+    ". No visible mesh.",
+    "，没有可见网格。"
+   ],
+   [
+    " inactive damage ",
+    " 处未生效的破损"
+   ],
+   [
+    "mark",
+    ""
+   ],
+   [
+    "marks",
+    ""
+   ]
+  ],
+  "src/conform/topology.js": [
+   [
+    "Humanoit · Creator template parts",
+    "Humanoit · Creator 模板部件"
+   ],
+   [
+    "These untextured neutral meshes use centimetres and the Y axis points up.",
+    "这些无纹理的中性网格以厘米为单位，Y 轴向上。"
+   ],
+   [
+    "combined.obj has the welded body and head in body space.",
+    "combined.obj 是在身体空间中焊接好的身体和头部。"
+   ],
+   [
+    "body.obj uses the separate body order. The four face parts use the facial rig’s neutral coordinates.",
+    "body.obj 使用单独的身体顶点顺序。四个面部部件使用面部绑定的中性坐标。"
+   ],
+   [
+    "In a DCC, edit the neutral shape, keeping each part’s vertex order or original UVs.",
+    "在三维软件中编辑中性形状时，请保持每个部件的顶点顺序或原始 UV。"
+   ],
+   [
+    "Keep the four face parts together when applying a transform.",
+    "应用变换时，四个面部部件要一起移动。"
+   ],
+   [
+    "Choose Conform mesh to reopen individual OBJ files. Use the full mesh or separate parts.",
+    "用“适配网格”重新打开单独的 OBJ 文件，可以使用完整网格或单独部件。"
+   ],
+   [
+    "For editable poses and materials, keep your .humanoit project.",
+    "要保留可编辑的姿势和材质，请保存 .humanoit 项目。"
+   ]
+  ],
+  "src/studio/material-export.js": [
+   [
+    "Humanoit surface maps",
+    "Humanoit 表面贴图"
+   ],
+   [
+    "Use these with the matching neutral OBJ templates or DNA UVs.",
+    "请与对应的中性 OBJ 模板或 DNA UV 一起使用。"
+   ],
+   [
+    "The face occupies tile 1001. The body occupies tile 1002 when included.",
+    "面部位于 1001 图块。包含身体时，身体位于 1002 图块。"
+   ],
+   [
+    "Use sRGB for BaseColor. Treat all other PNGs as linear data.",
+    "BaseColor 使用 sRGB，其他 PNG 均按线性数据处理。"
+   ],
+   [
+    "Normals use the OpenGL positive green convention. Flip green in a DirectX material.",
+    "法线使用 OpenGL 的绿色通道正向约定。在 DirectX 材质中请翻转绿色通道。"
+   ],
+   [
+    "Cavity contains local creases, occlusion contains the longer-range baked shadow.",
+    "Cavity 包含局部褶皱，Occlusion 包含范围较大的烘焙阴影。"
+   ],
+   [
+    "The garment mask identifies the integrated outfit. Separate wardrobe meshes are in the GLB.",
+    "服装遮罩标出与身体一体的服装，单独的衣橱网格在 GLB 中。"
+   ],
+   [
+    "The display shader also uses view-dependent effects that are absent from static maps.",
+    "显示用着色器还有随视角变化的效果，静态贴图中没有。"
+   ]
+  ],
+  "src/epic/export-terms.js": [
+   [
+    "For assets from Epic Games, retain the applicable notices and review the publisher terms before sharing.",
+    "For assets from Epic Games, retain the applicable notices and review the publisher terms before sharing.\n对于来自 Epic Games 的素材，请保留适用的声明，并在分享之前阅读发布方条款。"
+   ]
+  ],
+  "src/lips/export.js": [
+   [
+    "Character right to character left",
+    "从角色右侧到角色左侧"
+   ],
+   [
+    "Upper rim to upper contact in rows 0–127, lower contact to lower rim in rows 128–255",
+    "第 0–127 行从上唇外缘到上唇接触线，第 128–255 行从下唇接触线到下唇外缘"
+   ],
+   [
+    "Linear data, raw chart before material controls. Colors are sRGB tint settings. All detail is estimated in artistic units.",
+    "线性数据，为材质控件作用之前的原始贴图。颜色是 sRGB 染色设置。所有细节均为艺术单位下的估计值。"
+   ],
+   [
+    "128 neutral, higher values raised",
+    "128 为中性，数值越高越凸起"
+   ],
+   [
+    "128 neutral, higher values deepen pigment",
+    "128 为中性，数值越高颜色越深"
+   ],
+   [
+    "128 neutral, higher values increase roughness",
+    "128 为中性，数值越高越粗糙"
+   ],
+   [
+    "0 dry, 255 wet",
+    "0 为干，255 为湿"
+   ]
+  ]
+ },
+ "server": [
+  "Fit an editable hairstyle from approved views",
+  "How to work with a paired editor",
+  "Pair this MCP client with one enabled Humanoit tab using its short-lived code.",
+  "The local MCP server could not save this pairing. Keep this process running and check that Humanoit can write to its application data folder.",
+  "Use the exact HTTPS or loopback editor origin without a trailing slash.",
+  "The editor disconnected. Pair again.",
+  "No saved MCP pairing for this configuration. Use the exact server path, editor URL and --profile from the editor. If they match and MCP is enabled, choose Renew pairing and copy in AI assistant settings. Use humanoit_pair only with fresh instructions.",
+  "Pairing cancelled.",
+  "A new pairing replaced the suspended editor.",
+  "A session is already connected or waiting for this MCP client.",
+  "Pairing timed out. Enable MCP in the editor and check the origin and local network permission.",
+  " is already in use. Use the existing assistant process or close the duplicate before restarting with the same configuration. Keep the saved pairing.",
+  "Cannot start the local bridge. Check the loopback port.",
+  "The editor ended this pairing. Stop and wait for the user to pair again.",
+  "Editor disconnected during the command. Poll current saved state before continuing.",
+  "Invalid editor result for this tool. Check editor and server versions. Inspect and poll before continuing. Do not replay the command.",
+  "Invalid pairing or editor response. Enable MCP again.",
+  "Editor is disconnected. Reopen it and poll current saved state before continuing.",
+  "Pairing is still in progress.",
+  "Enable MCP in Humanoit and call humanoit_pair first.",
+  "Wait for the previous editor command.",
+  "Unknown editor command.",
+  "Too many arguments. Request a smaller batch.",
+  "Command cancelled. Inspect the editor before retrying.",
+  "Command timed out. Inspect the editor before retrying.",
+  "Timed out waiting for the editor. Reopen it and poll again.",
+  "Waiting for the editor to reconnect…"
+ ]
+}

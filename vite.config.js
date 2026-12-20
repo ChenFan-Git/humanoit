@@ -11,6 +11,7 @@ import {lipService} from './services/lips.mjs'
 import {previewVersionPlugin} from './services/preview-version.mjs'
 import {webAssets} from './services/web-assets.mjs'
 import {coffeeRoutes} from './deploy/coffee.mjs'
+import {chineseMessages} from './portable/zh/strings.mjs'
 import {defineConfig} from 'vite'
 import {fileURLToPath} from 'node:url'
 // Several studios launch Vite against the same package. A second optimizer
@@ -24,7 +25,7 @@ function coffeeServer(server){
 }
 export default defineConfig(({mode,command})=>{
   const web=mode==='web'
-  const plugins=web?[webAssets()]:[epicLocal,packageService,apiKeys,wizardService,projects,localMotion,hairService,clothService,lipService,voiceService]
+  const plugins=web?[webAssets(),chineseMessages()]:[epicLocal,packageService,apiKeys,wizardService,projects,localMotion,hairService,clothService,lipService,voiceService]
   return {
     // A local assistant must use the bridge belonging to this dev checkout.
     // Never emit workstation paths in distributions.
@@ -35,7 +36,7 @@ export default defineConfig(({mode,command})=>{
       '@/lib':fileURLToPath(new URL('./src/app/nixie/vfx-editor/lib',import.meta.url))}},
     esbuild:{jsx:'automatic'},
     cacheDir:'node_modules/.vite-humanoit-'+cacheKey,
-    base:web?'/':'./',worker:{format:'es',plugins:()=>[previewVersionPlugin(web)]},
+    base:web?'/':'./',worker:{format:'es',plugins:()=>[previewVersionPlugin(web),...(web?[chineseMessages({complete:false})]:[])]},
     plugins:[previewVersionPlugin(web),...plugins,...(!web?[webAssets(false)]:[]),
       {name:'humanoit-coffee',configureServer:coffeeServer,configurePreviewServer:coffeeServer}],
     // Prebundle the lazy wizard’s development JSX runtime so the first open

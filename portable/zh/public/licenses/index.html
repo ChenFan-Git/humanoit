@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoit · 许可与鸣谢</title>
+<style>
+  :root{color-scheme:dark;background:#1c1a18;color:#eae4dd;font:16px/1.75 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:46rem;margin:auto;padding:2rem 1rem 4rem}
+  h1,h2{line-height:1.3;margin:1.7em 0 .55em}
+  h1{margin-top:0}a{color:#ffb492;text-underline-offset:.16em}
+  li{margin-block:.65em}ul{padding-left:1.2rem}
+  .note{border-left:3px solid #ffb492;padding-left:1rem;color:#cfc6bc}
+</style>
+<main>
+<h1>Humanoit 许可与鸣谢</h1>
+<p class="note">本页是方便阅读的中文参考译文，不是法律意见。许可条件以各链接中的英文原文为准。</p>
+<p>Humanoit 由 Avetis Zakharyan 创建并维护。本软件是非官方的中文修改版，原作者未参与、也未认可此版本。</p>
+<p><a href="Humanoit.txt">MIT 许可证</a>涵盖 Humanoit 的原创代码、文档和三张“柔瓷 v1”纹理贴图。
+第三方组件、模型和其他素材有各自的条款。分享任何文件之前，请检查其中包含的素材。</p>
+<h2 id="library">Humanoit 内容资源库</h2>
+<p>Humanoit 提供 Sora 05 v1（面部设置和外观贴图）和“暗影金发 · 层次波浪”v1（可编辑发型和人台预览），供在编辑器中使用。
+MIT 代码许可证不涵盖这些素材。再分发之前，请另行确认是否获得许可。角色模型有自己的条款。</p>
+<p>编辑器包含“中性”和 Sora 05 的渲染肖像。MIT 代码许可证不涵盖这些图片。</p>
+<p>银饰 v1 包含程序化配饰配方和预览，不包含参考照片。分享导入的设计之前，请先确认创作者是否许可。</p>
+<p id="footsie2"><strong>Footsie 2 · 本地研究和拟合外形</strong><br>
+只能使用获得授权的本地副本。源照片、Tripo 重建、HappyWan 表演、研究绑定、改编皮肤、拟合、动画和相关预览，都没有再分发授权。
+请将它们以及包含它们的项目保密，并保留原研究的声明。</p>
+<p><a href="BodyParts3D.txt">BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International</a>
+（生命科学数据库中心，以 CC 署名 4.0 国际许可协议授权）。
+该研究从 <a href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20130619/">20130619 存档</a>中选取并简化结构，
+对部件进行分组和镜像、修复面的朝向、贴合到脚部并制作动画。压力垫是单独建模的。这些都是用于动画的估计。发布方没有审核这一改编。</p>
+<p id="local-faces"><strong>Lexi v1 · 本地面部资源包</strong><br>
+只能使用获得授权的副本。代码许可证不授予对该人物形象、肖像、贴图或参考图片的任何权利。再分发尚未获得授权。
+使用源代码目录时，把获准使用的文件放到 <code>~/Humanoit/PrivateAssets/Epic/Addons/faces/lexi.face</code>，
+运行 <code>npm run library:import -- lexi</code>，校验完成后重新打开“面部预设”。</p>
+<p id="porcelain"><strong>柔瓷 v1（Soft Porcelain v1）</strong> · <a href="Humanoit.txt">MIT 许可证</a><br>
+你可以使用、修改和再分发 <code>Addons/skin/porcelain/</code> 中的 <code>color.png</code>、<code>gray.png</code> 和 <code>normal.png</code>，
+包括用于商业用途和在 Humanoit 之外使用。分享副本或贴图的主要部分时，请保留版权声明和许可声明。
+此许可不包括参考照片、角色模型和第三方面料纹理。</p>
+<h2 id="exports">导出之前</h2>
+<p id="character">通过 Companion 安装的角色数据有自己的<a href="Unreal-Engine.txt">发布方条款</a>。
+分享几何、绑定、纹理或包含这些素材的项目之前，请先阅读这些条款。</p>
+<p><a href="https://www.metahuman.com/license">Epic 允许在其他引擎中使用 MetaHuman</a>，包括 Unity。
+发布商业项目之前，请针对你的项目查看该协议。更改骨架或拟合扫描后，仍然使用了角色模板。
+GLB 包含几何和绑定，OBJ 保留模板几何，导出的贴图可能使用发布方的纹理。测量值 CSV 只包含数值和标签，不含网格、绑定或纹理。</p>
+<p>SAFE-Hair 肖像拟合仅限内部非商业研究。可以在“设置 → 导出 → 资源使用”中隐藏它。丝袜细节贴图请另行检查，其再分发权利仍在审核中。</p>
+<p id="terms">To the fullest extent permitted by law, the Humanoit contributors and distributors expressly disclaim
+all representations, warranties, conditions and liabilities related to third-party materials.<br>
+（参考译文：在法律允许的最大范围内，Humanoit 的贡献者和分发者明确否认与第三方材料有关的一切陈述、保证、条件和责任。）</p>
+<p>请检查导入的扫描、服装、语音和动作的权利。对于由肖像生成的头发，在分享发丝或可编辑项目之前，请阅读<a href="SAFE-Hair.txt">数据和模型条款</a>。</p>
+<h2>鸣谢</h2>
+<p>Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere.<br>
+（Unreal® 是 Epic Games, Inc. 在美国及其他国家和地区的商标或注册商标。）</p>
+<p>Unreal® Engine, Copyright 1998 - 2026, Epic Games, Inc. All rights reserved.（保留所有权利。）</p>
+<ul>
+<li>取色器、面板、视口控件和项目对话框，改编自 <a href="NixieFX.txt">Pileupp Solutions LLC 的 NixieFX</a> · MIT。</li>
+<li><a href="OpenRigLogic.txt">OpenRigLogic</a> · Epic Games, Inc. · MIT 仅适用于该组件。</li>
+<li><a href="GroomLab-NOTICE.txt">GroomLab 卷发算法</a> · Nick Rutlinh · <a href="GroomLab-LICENSE.txt">Apache 2.0</a>。</li>
+<li><a href="../hair-solver/NOTICE.txt">AnyHair</a> · DSH Studio · <a href="../hair-solver/LICENSE">Apache 2.0</a>。</li>
+<li><a href="MediaPipe.txt">Google MediaPipe Tasks Vision</a> · Apache 2.0。此中文版随附特征点模型。</li>
+<li><a href="Native-Web.txt">WebAssembly 依赖</a> · MediaPipe 和 AnyHair。</li>
+<li>Uses Separable SSS. Copyright (C) 2012 by Jorge Jimenez and Diego Gutierrez.<br>
+Uses Separable SSS. Copyright (C) 2011 by Jorge Jimenez and Diego Gutierrez.
+<a href="SeparableSSS.txt">着色器条款</a></li>
+<li><a href="Dependencies.txt">浏览器库、图标和字体</a> · 版本、版权声明和许可证全文。</li>
+</ul>
+<h2 id="packages">可选的本地资源包</h2>
+<ul>
+<li><a href="SAFE-Hair.txt">SAFE-Hair 肖像生成头发</a> · 当前的模型与数据集组合仅限内部非商业研究。</li>
+<li><a href="../body/NOTICE.txt">Momentum Human Rig v1.2.2</a> · Meta Platforms, Inc. and affiliates · <a href="../body/LICENSE.txt">Apache 2.0</a>。Humanoit 重新打包了绑定和网格。</li>
+<li><a href="BodyParts3D.txt">BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International</a>。Humanoit 对该图谱进行了变换和简化。</li>
+<li>布料烘焙 · <a href="https://github.com/Ni-zav/nedo-blender/blob/50feb2ca5fa6e9c20010ca0a78c32f7b3c757720/THIRD_PARTY_NOTICES.md">NeDO Blender 集成</a> · GPL-3.0-or-later，上游组件为 Apache-2.0。<a href="https://github.com/eDeveloperOZ/NeDO-Metal/blob/6322482fb651c9f0c5016c982587b8d3acc442a2/LICENSE">NeDO-Metal</a> · Apache 2.0。</li>
+<li>丝袜细节 · Sakura Rabbit 的 Stocking Tears 项目，分发权利仍在审核中。</li>
+</ul>
+<p>其他权利仍在审核中。进行任何分发之前，请阅读软件包中的 LICENSES.md（中文参考见“中文文档”文件夹中的《许可清单译文》）。</p>
+</main>
+</html>

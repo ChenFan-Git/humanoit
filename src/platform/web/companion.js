@@ -1,4 +1,5 @@
 import {zh} from '../../i18n/index.js'
+import {requiresUpdate} from './companion-compatibility.js'
 import {supportsPackageRoute} from '../../../services/package-catalog.mjs'
 import {companionCommand} from './install-command.js'
 import {companionPurpose} from './install-instructions.js'
@@ -23,6 +24,7 @@ const features={
 const routes={
   cloth:['/api/clothing/bake'],garment:['/api/clothing/nedo/garment'],voice:['/api/voice/bake'],
   wizard:['/api/humanoit/wizard/generate','/api/humanoit/wizard/scan','/api/humanoit/wizard/poll'],
+  projects:['/api/humanoit/projects','/api/humanoit/projects/hairstyles'],
   keys:['/api/humanoit/keys'],lips:['/api/forma-lips/status','/api/forma-lips/height'],
   hair:['/api/forma-hair/status','/api/forma-hair/concept','/api/forma-hair/shape','/api/forma-hair/poll',
     '/api/forma-hair/safe-start','/api/forma-hair/safe-poll','/api/forma-hair/safe-setup']
@@ -128,7 +130,7 @@ export function createConnection(){
     clear()
     await Promise.all([revoke(previous),forgetGrant(previous?.id)])
   }
-  const enabled=key=>validGrant(grant)&&!!services[key]?.available
+  const enabled=key=>validGrant(grant)&&!!services[key]?.available&&!requiresUpdate(key,services[key])
   async function sessionOnly(current){
     if(current?.expires!==null)return
     const result=await send('/v1/session',current.token,{method:'POST',signal:AbortSignal.timeout(3000)})
@@ -191,8 +193,15 @@ export function createConnection(){
         const feature=data.capabilities?.[key]
         if(typeof feature?.available!=='boolean')throw Error()
         const changed=!services.connection||JSON.stringify(services[key])!==JSON.stringify(feature)
-        services.connection={available:true}
+        services.connection??={available:true}
         services[key]=feature
+        // Older versions, and any Companion without a configured folder,
+        // simply omit it. Never probe for the service separately.
+        if(key==='connection'){
+          const {projects}=feature
+          if(/^companion-[a-f0-9]{16}$/.test(projects))services.projects={available:true,folder:projects}
+          else delete services.projects
+        }
         checked.set(key,Date.now())
         if(feature.available&&['cloth','garment','voice'].includes(key)){
           try{localStorage.setItem(storageKey(key),feature.backend)}catch{}
@@ -218,13 +227,15 @@ export function createConnection(){
       return {running:false,connected:false,reason:offline()}
     }
   }
-  async function prompt(key,signal,startup){
+  async function prompt(key,signal,startup,migration){
     const controller=new AbortController()
     const close=signal?AbortSignal.any([signal,controller.signal]):controller.signal
     let connecting=false
     try{
       const [{showCompanion},installation]=await Promise.all([import('../../app/companion-dialog.js'),installer()])
-      const [title,description]=features[key]
+      const [title,description]=migration&&key==='packages'
+        ?['Open older project','Connect once to read this character’s original format. Companion checks for local DNA files first. The editor keeps the original project unchanged.']
+        :features[key]
       return await showCompanion({feature:{key,title,description},...installation,signal:close,startup,access,
         remember,returning:grant&&(grant.expires===null?'saved':'session'),
         setRemember:enabled('connection')?undefined:setRemember,
@@ -257,7 +268,7 @@ export function createConnection(){
       })
     }finally{controller.abort()}
   }
-  async function ensure(key,{signal,interactive=true,startup=false}={}){
+  async function ensure(key,{signal,interactive=true,startup=false,migration=false,report=()=>{}}={}){
     if(!Object.hasOwn(features,key)||signal?.aborted)return false
     // Wizard permissions survive reloads, but the capability cache does not.
     // Allow a status check with an existing grant, never a silent new pairing.
@@ -273,24 +284,37 @@ export function createConnection(){
     if(pending){
       if(!interactive)return false
       const ok=await pending
-      return ok&&ensure(key,{signal,interactive,startup})
+      return ok&&ensure(key,{signal,interactive,startup,migration,report})
     }
-    if(grant){
-      const result=await status(key,signal??new AbortController().signal)
-      if(result.available)return true
+    if(grant)await status(key,signal??new AbortController().signal)
+    if(signal?.aborted)return false
+    if(!services[key]?.available&&!requiresUpdate(key,services[key])){
+      if(!interactive||signal?.aborted)return false
+      if(!pending)pending=prompt(key,signal,startup,migration).finally(()=>{pending=null})
+      if(!await pending)return false
     }
-    if(!interactive||signal?.aborted)return false
-    if(!pending)pending=prompt(key,signal,startup).finally(()=>{pending=null})
-    return await pending&&enabled(key)&&!signal?.aborted
+    if(signal?.aborted||!grant)return false
+    if(!requiresUpdate(key,services[key]))return enabled(key)
+    if(!interactive)return false
+    // Never install from a background probe. Recheck the requested capability
+    // after an automatic reload or an explicit manual retry.
+    if(!services.packages)await status('packages',signal??session.signal)
+    while(grant&&!signal?.aborted){
+      const retry=await update(report,signal)
+      if(!grant||signal?.aborted)return false
+      await status(key,signal??session.signal)
+      if(!retry||!requiresUpdate(key,services[key]))return enabled(key)
+    }
+    return false
   }
-  // Run before mounting any files. Refresh the authenticated capabilities
-  // after a service reload, including when the POST response was lost.
-  async function update(report){
-    const {install,sha256}=await installer()
+  // A checksum identifies a download, never a compatibility requirement.
+  async function update(report,signal){
     const current=services.packages
-    if(!install||!current||current.updates==='standalone'||current.release===sha256.slice(0,16))return
+    if(!current||current.updates==='standalone'||!grant)return
+    const {install,sha256}=await installer()
+    if(signal?.aborted||!install||current!==services.packages||!grant||current.release===sha256.slice(0,16))return
     const channel=location.protocol==='http:'?'local':location.origin
-    let reason='This version needs a one-time manual update to enable automatic updates.'
+    let reason='This feature needs a newer Companion. Install the current version to continue.'
     if(current.updates===channel&&grant){
       report('Updating Humanoit Companion…')
       const before=grant
@@ -316,7 +340,8 @@ export function createConnection(){
   async function request(key,url,options={}){
     let path=url.replace(/^\.\//,'/')
     if(path==='/api/clothing/nedo/metal')path='/api/clothing/nedo/garment'
-    const supported=key==='packages'?supportsPackageRoute(path,services.packages):routes[key]?.includes(path)
+    const supported=key==='packages'?supportsPackageRoute(path,services.packages):
+      routes[key]?.includes(key==='projects'?path.split('?')[0]:path)
     if(!supported||!enabled(key))throw Error('Unavailable companion request.')
     const current=grant
     const signal=options.signal?AbortSignal.any([options.signal,session.signal]):session.signal
@@ -386,7 +411,7 @@ export function createConnection(){
     schedule(12000)
     signal.addEventListener('abort',()=>{clearTimeout(timer);banner?.remove()},{once:true})
   }
-  return {enabled,ensure,update,request,disconnect,checkNative,setRemember,monitor,installer,backend:key=>services[key]?.backend??lastBackend(key),
+  return {enabled,ensure,request,disconnect,checkNative,setRemember,monitor,installer,backend:key=>services[key]?.backend??lastBackend(key),
     get remember(){return remember},get supportsRemember(){return supportsRemember},get services(){return services},get connected(){return enabled('connection')}}
 }
 

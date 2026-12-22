@@ -1,5 +1,5 @@
 import {mcpPorts} from '../../companion/ports.mjs'
-import {commands,editorSuspend,endpoint,maxInput,maxOutput,permission,port,proof,request,requestEnvelope,sign,signingKey} from './protocol.js'
+import {commands,editorSuspend,endpoint,maxInput,maxOutput,permission,port,proof,request,requestEnvelope,sign,signingKey,wizardNeedsFiles} from './protocol.js'
 import {clearPendingFit,CommandError,runEditorCommand} from './editor.js'
 import {forgetKey,preference,preferences,remember,rememberKey,restoreKey} from './session-store.js'
 import {web} from '../platform/host.js'
@@ -49,13 +49,17 @@ export function editorSession(ctx){
       active.scans=new AbortController()
       if(scope==='control'||scope===active.job?.grant||scope==='capture'&&['humanoit_head_overview','humanoit_verify_head','humanoit_fit_head'].includes(active.job?.name))
         active.job?.abort.abort()
-      if(scope!=='capture')clearPendingFit(ctx)
+      if(scope!=='capture'){
+        ctx.files?.cancelAutosave?.()
+        clearPendingFit(ctx)
+      }
     }
     if(active.paired)connected()
     else update(message)
   }
   function stop(reason,code=1000,keepJobs=false){
     const old=active
+    ctx.files?.cancelAutosave?.()
     active=null
     old?.job?.abort.abort()
     if(!keepJobs){
@@ -103,7 +107,7 @@ export function editorSession(ctx){
     }
     if((session.recheck||session.pollRequired)&&poll)args={wizardId:args?.wizardId}
     const abort=new AbortController()
-    const projectAccess=name==='humanoit_wizard_poll'||(name==='humanoit_wizard_update'&&args?.event?.type==='scan')
+    const projectAccess=poll||wizardNeedsFiles(name,args)
     const signal=commands[name].handler==='wizard'?
       AbortSignal.any([abort.signal,(projectAccess?session.scans:session.wizard).signal]):abort.signal
     session.job={name,grant:permission(name,args),abort}
@@ -216,6 +220,20 @@ export function editorSession(ctx){
           clearTimeout(session.handshake)
           clearTimeout(session.expiry)
           connected()
+          return
+        }
+        // Discovery is read-only and independent of a long-running tool or
+        // a pending reconnect inspection. Older bridges never request it.
+        if(packet.name==='humanoit_editor_catalog'){
+          const {id}=requestEnvelope.parse(packet)
+          try{
+            const {liveCatalog}=await import('./live-catalog.js')
+            const response=JSON.stringify({id,result:liveCatalog()})
+            if(new TextEncoder().encode(response).length>maxOutput)throw Error()
+            if(current()&&session.paired)socket.send(response)
+          }catch{
+            if(current()&&session.paired)socket.send(JSON.stringify({id,error:'Editor catalog unavailable.'}))
+          }
           return
         }
         const command=request.safeParse(packet)

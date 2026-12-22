@@ -4,13 +4,14 @@ import {deform} from '../../epic/shape.js'
 import {updateHelpers} from '../../epic/bind.js'
 import {packModel} from '../fit-runtime.js'
 import {prepareFit,pins,geometry} from './config.js'
+import {scanMasks} from './regions.js'
+import {faceVertexCount,maskNames} from './presets.js'
 import {packViews} from './camera.js'
 import {instantiateCustom} from './runtime.js'
 export {alignCustom,customDefaults,refinementDefaults,scheduleKeys,faceDefaults,faceScheduleKeys,cameraScheduleKeys} from './config.js'
 export {cameraForScan,projectScanPoint} from './camera.js'
-export {customFaceCurves} from './curves.js'
 export {exportPosedBodyDNA} from './posed.js'
-export {customKeypoints,customFaceLandmarks} from './presets.js'
+export {customKeypoints,customFaceLandmarks,customFaceCurves} from './presets.js'
 
 const running=new WeakMap()
 async function background(init){
@@ -53,7 +54,12 @@ async function background(init){
     estimate:(...estimate)=>request({estimate})}
 }
 async function create(b){
-  const masks=await readRuntime('epic/custom-masks.bin')
+  let masks
+  if(import.meta.env?.HUMANOIT_PROFILE_ONLY){
+    const {inventory,converted}=await import('../../character/compatibility.js')
+    masks=(await inventory()).passes?new Uint8Array((await converted('passes')).masks.slice().buffer)
+      :scanMasks(b,faceVertexCount,maskNames)
+  }else masks=await readRuntime('epic/custom-masks.bin')
   const init={masks,model:packModel(b)}
   return typeof window!=='undefined'&&typeof Worker==='function'?background(init):instantiateCustom(init)
 }
@@ -142,7 +148,7 @@ async function faceFit(b,solved,cfg){
   const {faceData:data,vertexDeltasCm,seamDeltasCm,info}=solved
   if(!b.head){
     if(!b.enableHead)throw Error('The custom face pass requires the matching head archive.')
-    await b.enableHead({bytes:await readRuntime('head/model-v1.bin')})
+    await b.enableHead()
   }
   const base=b.head.neutral(),snapshot={},templateFit=[]
   let offset=0
@@ -185,15 +191,15 @@ export async function fitCustom(b,positionsCm,triangles,options={}){
 }
 /** Head-only prealignment from matched marker pairs or calibrated scan rays. Returns the full rig
  * in scan coordinates. Draw only the first 24,049 vertices for a head. */
-export async function alignCustomHead(b,keypoints,{signal,viewports,positionsCm,triangles}={}){
+export async function alignCustomHead(b,keypoints,{signal,viewports,positionsCm,triangles,lockScale=false,fitRotation=true}={}){
   signal?.throwIfAborted()
   const p=pins(keypoints),views=packViews(viewports,true)
   checkHeadPins(p,views.points+views.curveRays)
   const surface=views.points+views.curveRays?geometry(positionsCm,triangles):null
-  return enqueue(b,signal,app=>app.align({keypoints:p,views,surface}))
+  return enqueue(b,signal,app=>app.align({keypoints:p,views,surface,headAlignment:{lockScale,fitRotation}}))
 }
 function checkHeadPins(p,markers){
-  if(p.length<12&&markers<3)throw Error('Place at least 3 matched points on the head.')
+  if(p.length/4+markers<3)throw Error('Place at least 3 matched points on the head.')
   for(let i=0;i<p.length;i+=4)if(p[i]>=24049)throw Error('Place all pins on the head for a single head scan.')
 }
 function enqueue(b,signal,task){

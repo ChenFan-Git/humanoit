@@ -20,6 +20,7 @@ async function changeMap(ctx,slot,clear=false){
       const raw=new Uint8Array(await file.arrayBuffer())
       const image=await bitmap(raw)
       const dimensions={width:image.width,height:image.height}
+      if(ctx.runtime.root.nativeOnly)dimensions.chart='petite-v1'
       image.close()
       state.attachments[slot]=await saveAsset(raw,file.name,dimensions)
       present(state)
@@ -49,7 +50,7 @@ export function texturePanel(ctx){
   },'commit',{panel:true}))
   const intro=div('pad stack',check('textureOverrides','Enable texture overrides'),
     check('textureDirectX','DirectX normal maps'),
-    info('Use the original UV tiles. Color maps use sRGB. Normals and grayscale maps use linear data. PNG, JPEG and WebP are supported.'))
+    info((ctx.runtime.root.nativeOnly?'Use the Petite UV tiles.':'Use the original UV tiles.')+' Color maps use sRGB. Normals and grayscale maps use linear data. PNG, JPEG and WebP are supported.'))
   if(count)intro.append(button('Clear '+count+(count===1?' map':' maps'),()=>changeMap(ctx,null,true),'Trash2','link'))
   if(ctx.body.head)intro.append(toggle('Show teeth',ctx.textureTeeth===true,on=>{
     ctx.textureTeeth=on
@@ -61,6 +62,7 @@ export function texturePanel(ctx){
     const id='map'+tile+'Strength'
     const rows=channels.map(k=>field(ctx,tile,k))
     rows.push(component(ctx,{id,label:'Strength',min:0,max:100,unit:'%',default:100,step:1},s=>s.look))
+    if(tile==='Face'&&ctx.body.head)rows.push(component(ctx,{id:'mapFaceDetail',label:'Skin detail over maps',min:0,max:100,unit:'%',default:0,step:1},s=>s.look))
     box.append(section(ctx,tile+' · '+(1001+i),rows,true))
   }
   if(ctx.body.head)box.append(

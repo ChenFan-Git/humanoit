@@ -1,6 +1,8 @@
+import {directLibrary} from '../platform/library-cache.js'
+import {web} from '../platform/host.js'
 import {libraryItems} from '../../services/content-catalog.mjs'
 import {characterBase,characterPackages,characterInstallSize,missingCharacter,requiredKeys,sourceManifest} from '../../services/character-catalog.mjs'
-import {managed,modelRoute} from '../../services/package-catalog.mjs'
+import {managed,modelRoute,packageBase,supportsPackageRoute} from '../../services/package-catalog.mjs'
 import {currentCompanion,ensureCompanion,localFetch} from '../platform/companion.js'
 import {attr,button,div,h,icon,info,span} from './ui.js'
 import {editorFileSize} from './editor-file-size.js'
@@ -19,9 +21,11 @@ let active
 export function characterSetup(options={}){
   return active??=openSetup(options).finally(()=>{active=null})
 }
-async function openSetup({referenceOnly=false,startup=false}){
-  if(!await ensureCompanion('packages'))return
-  const dialog=attr(h('dialog','window package-window character-setup'),{'aria-label':'Editor files'})
+async function openSetup({referenceOnly=false,startup=false,migration=false,addon}){
+  if(!await ensureCompanion('packages',{migration}))return
+  const caption=addon?managed[addon].title:'Editor files'
+  const extrasOnly=referenceOnly||!!addon
+  const dialog=attr(h('dialog','window package-window character-setup'),{'aria-label':caption})
   const lifetime=new AbortController()
   const progress=attr(h('progress'),{max:1,value:0,'aria-label':'Download progress'})
   const title=h('h3','','Checking installed files…')
@@ -33,7 +37,7 @@ async function openSetup({referenceOnly=false,startup=false}){
   const notice=div('character-terms')
   let task,ready=false,coreReady=false,installed=false,queue=[],verified=[]
   progress.hidden=install.hidden=recheck.hidden=true
-  dialog.append(div('modal-top',h('h2','',icon('Download'),'Editor files')),
+  dialog.append(div('modal-top',h('h2','',icon('Download'),migration?'Open older project':caption)),
     div('modal-main',title,list,notice,progress,status),div('modal-bottom',recheck,cancel,install))
   const done=new Promise(resolve=>{
     dialog.onclose=()=>{lifetime.abort();task?.abort();dialog.remove();resolve({ready,coreReady,installed,verified})}
@@ -52,15 +56,18 @@ async function openSetup({referenceOnly=false,startup=false}){
     status.textContent='Cancelling…'
   }
   function render({present,installed:models},missing){
-    const groups=referenceOnly?[]:character.filter(item=>item.outputs.some(key=>!present.includes(key)))
+    const groups=migration?[characterPackages.dna]:extrasOnly?[]:character.filter(item=>item.outputs.some(key=>!present.includes(key)))
     verified=models
-    const addons=extras.filter(item=>!(referenceOnly&&item.key)&&!models.includes(item.id))
+    const service=currentCompanion()?.services?.packages
+    const addons=migration?[]:extras.filter(item=>{
+      if(addon)return item.id===addon&&!models.includes(addon)
+      return !(referenceOnly&&item.key)&&!models.includes(item.id)&&(!service||supportsPackageRoute(item.route,service))
+    })
     addons.push(...missing)
     queue=[...groups,...addons]
-    coreReady=referenceOnly||!missingCharacter(present).length
+    coreReady=migration||extrasOnly||!missingCharacter(present).length
     ready=coreReady&&!queue.length
     if(startup&&coreReady&&!ready)cancel.lastElementChild.textContent='Open editor'
-    const service=currentCompanion()?.services?.packages
     const tools=!service||service.tools===true
     const {total,needsPython}=editorFileSize(groups,addons)
     title.textContent=ready?'All files verified':total?
@@ -76,6 +83,7 @@ async function openSetup({referenceOnly=false,startup=false}){
     recheck.hidden=true
     notice.replaceChildren()
     if(queue.length){
+      if(migration)notice.append(h('p','hint','Companion needs the DNA package to read this older character. The original stays unchanged. Save the converted copy to reopen it without Companion.'))
       if(startup&&coreReady)notice.append(h('p','hint','The editor is ready. You can finish these optional downloads later in Settings → Integrations → Packages.'))
       if(needsPython)notice.append(h('p','hint',tools?
         'Missing Python tools download separately.':'Update Companion for automatic setup of Python.'))
@@ -121,13 +129,16 @@ async function openSetup({referenceOnly=false,startup=false}){
         await currentCompanion()?.checkNative(lifetime.signal,['packages'])
         if(!await ensureCompanion('packages',{signal:lifetime.signal}))throw Error('Reconnect Companion and try again.')
       }
-      const result=await localFetch('packages',characterBase,{cache:'no-store',signal:lifetime.signal},{interactive:false})
+      // An optional model needs the package inventory, not the character rig.
+      if(addon&&web&&!supportsPackageRoute(modelRoute(addon),currentCompanion()?.services.packages))
+        return await showUpdate('Update Companion to install “'+managed[addon].title+'”.')
+      const result=await localFetch('packages',addon?packageBase:characterBase,{cache:'no-store',signal:lifetime.signal},{interactive:false})
       if(!result.ok||!result.headers.get('content-type')?.includes('application/json'))throw Error('Update the local service to prepare editor files.')
       const data=await result.json()
       if(!Array.isArray(data.installed)||!Array.isArray(data.present))throw Error('Update Companion to prepare editor files.')
       const missing=[]
       let warning=''
-      if(!referenceOnly)for(const item of libraryItems){
+      if(!migration&&!directLibrary&&!extrasOnly)for(const item of libraryItems){
         if(!item.starter)continue
         try{
           const state=await libraryStatus(item,lifetime.signal)
@@ -173,7 +184,7 @@ async function openSetup({referenceOnly=false,startup=false}){
         }catch(error){
           // Only independent extras may fail without stopping the queue.
           // Recheck the store at the end before offering to open the editor.
-          if(task.signal.aborted||item.outputs?.some(key=>requiredKeys.includes(key)))throw error
+          if(migration||task.signal.aborted||item.outputs?.some(key=>requiredKeys.includes(key)))throw error
           message||=item.title+' · '+error.message
           row.classList.remove('active')
           row.lastElementChild.textContent='Failed'
@@ -193,7 +204,8 @@ async function openSetup({referenceOnly=false,startup=false}){
       progress.hidden=true
       cancel.disabled=false
       cancel.lastElementChild.textContent='Close'
-      if(update)await showUpdate(message)
+      if(migration&&installed&&!message){ready=true;dialog.close()}
+      else if(update)await showUpdate(message)
       else if(await check()){
         status.textContent=ready?'':message||'Some files still need preparation.'
         if(ready)dialog.close()

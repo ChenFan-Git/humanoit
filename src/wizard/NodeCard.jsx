@@ -3,15 +3,16 @@ import {createPortal} from 'react-dom'
 import {
   ArrowDown, Blend, Brush, Check, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, CircleX, Download, Eye,
   Clock, Copy, Images, Layers, LoaderCircle, LockKeyhole, Pause, PersonStanding, Play, RotateCcw,
-  ScanFace, Shirt, Upload, UserRoundCheck, X, ZoomIn
+  ScanFace, Shirt, UserRoundCheck, X, ZoomIn
 } from 'lucide-react'
-import {Composer,imageError} from './Composer.jsx'
+import {Composer} from './Composer.jsx'
 import {ApparelReview,DraftDecision,DraftExceptions} from './ApparelReview.jsx'
 import {isApparel,proofSlot} from './apparel.js'
 import {headStep} from './head.js'
 import {isFittingBranch} from './model.js'
 import {overviewContent} from './overview.js'
-import {nodePhase,phases} from './status.js'
+import {drawPiece,piecePreview} from './piece-preview.js'
+import {nodePhase,phases,phaseLabel,scheduleText} from './status.js'
 import './cards.css'
 
 const stages={
@@ -97,35 +98,6 @@ function Viewer({items,initial,imageUrl,close,reviewImage,children}){
     </dialog>,document.querySelector('.hw-root'))
 }
 
-function Template({id,disabled,act,notify,thumbnail,hasWork}){
-  const input=useRef(null)
-  const [over,setOver]=useState(false)
-  function choose(files){
-    if(disabled||!files.length)return
-    if(files.length!==1)return notify('Choose one template image.')
-    const error=imageError(files[0])
-    if(error)return notify(error)
-    if(hasWork&&!window.confirm('Replace the template and clear existing previews and dependent fits? Chat history stays.'))return
-    act({type:'template',files:[files[0]]}).catch(()=>{})
-  }
-  return <div className={'hw-template'+(over?' hw-over':'')+(hasWork&&id?' hw-compact':'')}
-    onDragOver={e=>{e.stopPropagation();e.preventDefault();if(!disabled)setOver(true)}}
-    onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOver(false)}}
-    onDrop={e=>{e.stopPropagation();e.preventDefault();setOver(false);choose(e.dataTransfer.files)}}>
-    {id&&thumbnail(id,'Fitting template')}
-    <input hidden type="file" ref={input} accept="image/png,image/jpeg,image/webp" onChange={e=>{
-      choose(e.target.files)
-      e.target.value=''
-    }}/>
-    <button type="button" disabled={disabled} onClick={()=>input.current.click()}>
-      {!id&&<Upload size={18}/>}
-      <span><strong>Fitting template</strong>
-        {id?(hasWork?'':'Drop an image or click to replace'):'Drop a bald T-pose in fitted clothing'}</span>
-      {id?'Replace':'Browse'}
-    </button>
-  </div>
-}
-
 function PreviewSet({outputs,thumbnail,started}){
   const count=Object.keys(outputs).filter(slot=>slot!=='template').length
   return <div className={started?'hw-views hw-compact':'hw-views'}>
@@ -172,7 +144,7 @@ function Activity({node,phase}){
       {node.summary&&<span title={node.summary}>{node.summary}</span>}
     </summary>
     {node.summary&&<p>{node.summary}</p>}
-    {node.agents.map(agent=><div key={agent.id} className="hw-agent">
+    {count>0&&node.agents.map(agent=><div key={agent.id} className="hw-agent">
       <strong>{agent.name}</strong>
       <span>{agent.tokens==null?'Tokens unavailable':tokenCount.format(agent.tokens)+' tokens'}</span>
       {agent.summary&&<div>{agent.summary}</div>}
@@ -237,8 +209,55 @@ function ReviewSheet({outputs,thumbnail}){
   </div>
 }
 
-function Comparison({url,reviewing,portrait,previous,preview,draft,accepted,open}){
+function PieceImage({plan,url}){
+  const ref=useRef(null)
+  const {kind,angle,top,bottom,offset}=plan
+  useEffect(()=>{
+    const canvas=ref.current
+    if(!canvas||!url)return
+    // Graph cards stay mounted while navigating. Decode only visible crops
+    // and release the large source image once the thumbnail is painted.
+    let image
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return
+      observer.disconnect()
+      image=new Image()
+      image.onload=()=>{
+        drawPiece(canvas,image,{kind,angle,top,bottom,offset})
+        image=null
+      }
+      image.src=url
+    })
+    observer.observe(canvas)
+    return ()=>{
+      observer.disconnect()
+      if(image)image.onload=null
+    }
+  },[kind,url,angle,top,bottom,offset])
+  if(kind==='detail')return <img className="hw-piece-image" loading="lazy" src={url} alt="" draggable={false}/>
+  return <canvas className="hw-piece-image" key={[url,angle,top,bottom,offset].join(':')} ref={ref}/>
+}
+
+function PieceFocus({plan,imageUrl,overview=false}){
+  const url=imageUrl(plan.id)
+  const single=plan.kind==='reference'
+  const secondary=overview&&plan.kind==='crop'&&!(plan.angle==='front'&&plan.offset)
+  return <div className="hw-piece-focus" data-single={single} data-second={!!secondary}>
+    <div className="hw-graph-legend"><b>Reference</b>{!single&&<b>Result</b>}</div>
+    {url&&<PieceImage plan={plan} url={url}/>}
+    {secondary&&url&&<PieceImage plan={{...plan,offset:0,angle:plan.angle==='side'?'front':'side'}} url={url}/>}
+  </div>
+}
+
+function Comparison({url,piece,imageUrl,reviewing,portrait,previous,preview,draft,accepted,open}){
   const [side,showSide]=useState(false)
+  if(piece)return <button type="button" className="hw-piece-button"
+    aria-label={draft?'Preview draft':'Inspect reference vs result'} disabled={!url} onClick={open}>
+    <PieceFocus plan={piece} imageUrl={imageUrl}/>
+    <span>{piece.angle==='side'?'Left':'Front'} {piece.kind==='detail'?'detail':'crop'}
+      <b><ZoomIn size={14}/>{draft?'Preview draft':accepted?'Accepted draft':previous?'Previous comparison':'View full sheet'}</b>
+    </span>
+  </button>
   if(reviewing)return <div className="hw-review-comparison">
     <button type="button" className="hw-compare-frame" aria-label="Inspect reference vs result" disabled={!url} onClick={open}>
       {url&&<img src={url} draggable={false} alt="" style={{objectPosition:portrait&&side?'bottom':'top'}}/>}
@@ -259,11 +278,13 @@ function Comparison({url,reviewing,portrait,previous,preview,draft,accepted,open
   </button>
 }
 
-function Assets({node,thumbnail,children}){
+function Assets({node,thumbnail,template,children}){
   const slots=Object.entries(node.outputs).filter(([key])=>key!=='template')
   return <>
+    {!slots.length&&template}
     <details className="hw-assets">
-      <summary><ChevronRight size={14}/><Images size={14}/>Template and views <span>{slots.length} / 10</span></summary>
+      <summary><ChevronRight size={14}/><Images size={14}/>{slots.length?'Template and views':'Reference views'} <span>{slots.length} / 10</span></summary>
+      {slots.length>0&&template}
       {children}
     </details>
     {slots.length>0&&<div className="hw-asset-strip">
@@ -300,10 +321,11 @@ function OverviewComparison({id,url}){
 // Keep the underlying card mounted so a trip to Fit all preserves drafts.
 export function NodeOverview({state,pieces,node,imageUrl,phase=node.status}){
   const Icon=stages[node.id]?.[0]||Shirt
-  const {kind,images,rows,caption}=overviewContent(state.nodes,node,pieces)
+  const {kind,images,rows,caption,piece}=overviewContent(state.nodes,node,pieces)
   const matched=kind==='matched'&&imageUrl(images[0].id)
   return <div className="hw-graph-label" data-kind={kind} aria-hidden="true">
-    {matched?<OverviewComparison id={node.id} url={matched}/>:
+    {piece?<PieceFocus plan={piece} imageUrl={imageUrl} overview/>:
+      matched?<OverviewComparison id={node.id} url={matched}/>:
       rows?<OverviewList state={state} rows={rows} imageUrl={imageUrl}/>:
       images?.length?<div className="hw-graph-images" data-count={images.length}>
         {images.map(({slot,id})=>{
@@ -314,11 +336,11 @@ export function NodeOverview({state,pieces,node,imageUrl,phase=node.status}){
         })}
       </div>:<Icon size="1.65em" strokeWidth={1.6}/>}
     <strong>{node.title}</strong>
-    <div className="hw-graph-phase">{caption&&<small>{caption}</small>}<span>{phases[phase].label}</span></div>
+    <div className="hw-graph-phase">{caption&&<small>{caption}</small>}<span>{phaseLabel(node,phase)}</span></div>
   </div>
 }
 
-export function NodeCard({node,state,imageUrl,act,notify,busy,downloadScan,phase=nodePhase(state,node)}){
+export function NodeCard({node,state,imageUrl,act,busy,downloadScan,phase=nodePhase(state,node)}){
   const {id,status,title,outputs}=node
   const [Icon,description]=stages[id]||[Shirt,'Fit this piece on the dressed character.']
   const BadgeIcon=badges[phase]
@@ -336,9 +358,12 @@ export function NodeCard({node,state,imageUrl,act,notify,busy,downloadScan,phase
   const accepted=phase==='acceptedDraft'
   const review=status==='review'&&active&&!fitting
   const reviewPreviews=review&&id==='previews'
+  const reopen=active&&fitting&&(status==='approved'||status==='done')
+  const rejecting=(review||reopen)&&reject
   const step=id==='head'&&headStep(state)
   const slots=Object.entries(outputs).filter(([slot,image])=>slot!=='template'&&image!==sheet&&!proofSlot(slot))
-  const hasActivity=node.agents.length>0||!!node.summary
+  const note=scheduleText(state,node,phase)
+  const hasActivity=phase==='working'&&node.agents.length>0||!!node.summary&&!note.includes(node.summary)
   useEffect(()=>{setReject(false);setRestart(false)},[status,state.paused])
   function action(type){
     const event={type,nodeId:id}
@@ -361,15 +386,15 @@ export function NodeCard({node,state,imageUrl,act,notify,busy,downloadScan,phase
       {url?<img src={url} draggable="false" alt={label}/>:<Images size={16}/>}
     </button>
   }
-  const template=id==='previews'&&<Template id={outputs.template} disabled={busy||state.paused||status==='paused'}
-      act={act} notify={notify} thumbnail={thumbnail} hasWork={slots.length>0||status==='working'}/>
-  const views=id==='previews'&&<>
-    {template}
-    <PreviewSet outputs={outputs} thumbnail={thumbnail} started={state.started}/>
-  </>
-  const comparison=sheet&&<Comparison url={imageUrl(sheet)} reviewing={reviewingFit} portrait={id==='head'||id==='hair'}
+  const template=id==='previews'&&<div className="hw-template">
+    {thumbnail(outputs.template,'Fitting template')}
+    <span><strong>Fitting template</strong>Sent with the approved portrait for all six preview requests.</span>
+  </div>
+  const views=id==='previews'&&<PreviewSet outputs={outputs} thumbnail={thumbnail} started={state.started}/>
+  const piece=piecePreview(state.nodes,node)
+  const comparison=sheet?<Comparison piece={piece} imageUrl={imageUrl} url={imageUrl(sheet)} reviewing={reviewingFit} portrait={id==='head'||id==='hair'}
     draft={draft} accepted={accepted} previous={!reviewingFit&&node.decision==='rejected'} preview={preview}
-    open={()=>setViewer({items:[{id:sheet,label:title+(draft?' · Draft':accepted?' · Accepted draft':' · Approved views vs fitted result')}],initial:0})}/>
+    open={()=>setViewer({items:[{id:sheet,label:title+(draft?' · Draft':accepted?' · Accepted draft':' · Approved views vs fitted result')}],initial:0})}/>:piece&&<PieceFocus plan={piece} imageUrl={imageUrl}/>
   const details=<>
     {step&&<div className="hw-head-step" title={step.action}>
       <ScanFace size={14}/><strong>{step.label}</strong>
@@ -386,7 +411,7 @@ export function NodeCard({node,state,imageUrl,act,notify,busy,downloadScan,phase
         <summary><ChevronRight size={14}/>Fitting template</summary>
         {template}
       </details>
-    </React.Fragment>:id==='previews'?<Assets node={node} thumbnail={thumbnail}>{views}</Assets>:slots.length>0&&
+    </React.Fragment>:id==='previews'?<Assets node={node} thumbnail={thumbnail} template={template}>{views}</Assets>:slots.length>0&&
       <div className="hw-outputs">
         {slots.map(([slot,image])=>{
           const label=slot==='comparison'&&fitting?'Earlier capture':slot==='review-sheet'?'Previous comparison':slot.replaceAll('-',' ')
@@ -406,7 +431,7 @@ export function NodeCard({node,state,imageUrl,act,notify,busy,downloadScan,phase
     style={{'--hw-status':phases[phase].color}}>
     <div className="hw-card-header">
       <Icon size={17}/><h3 title={title}>{title}</h3>
-      <span className="hw-card-status" role="status"><BadgeIcon size={14}/>{phases[phase].label}</span>
+      <span className="hw-card-status" role="status"><BadgeIcon size={14}/>{phaseLabel(node,phase)}</span>
       {active&&['working','review','error','done','approved'].includes(status)&&
         <IconButton label="Restart step" icon={RotateCcw} disabled={busy} onClick={()=>setRestart(!restart)}/>}
       {active&&['ready','working','review','error','paused'].includes(status)&&
@@ -425,10 +450,11 @@ export function NodeCard({node,state,imageUrl,act,notify,busy,downloadScan,phase
         onSubmit={({text,files})=>act({type:'start',text,files})}/>
     </div>:<>
       <div className={'hw-card-main'+(state.started?' hw-chat-main':'')}>
-        {!state.started?(id==='previews'?<><p>{description}</p>{views}</>:
+        {!state.started?(id==='previews'?<><p>{description}</p>{template}{views}</>:
           <div className="hw-card-wait"><Icon size={32} strokeWidth={1.3}/><span>{description}</span></div>):
           <>
             <div className={'hw-node-info'+(reviewPreviews?' hw-review-info':sheet?' hw-fit-info':'')} key={sheet||'info'}>
+              {note&&<p>{note}</p>}
               {reviewingFit&&node.legacyReview&&!sheet&&<button className="hw-card-btn" disabled={busy}
                 title="Capture the current character beside the approved front and side views" onClick={()=>action('compare')}>
                 <Images size={15}/>Compare current fit</button>}
@@ -448,8 +474,11 @@ export function NodeCard({node,state,imageUrl,act,notify,busy,downloadScan,phase
       </div>
       {state.started&&<div className="hw-card-controls">
         {reviewingFit&&<FitDecision title={title} busy={busy} decide={action}/>}
-        {active&&fitting&&(status==='approved'||status==='done')&&<div className="hw-card-decision hw-fit-reopen">
-          <button type="button" className="hw-card-btn" disabled={busy} onClick={()=>action('reject')}>Request changes</button>
+        {/* This replaces Approve in the same place, so a second click on Approve can land here. Never reject on that click. */}
+        {reopen&&<div className="hw-card-decision hw-fit-reopen">
+          {reject?<><span>Explain what needs to change.</span>
+            <button type="button" className="hw-card-btn" onClick={()=>setReject(false)}>Cancel</button>
+          </>:<button type="button" className="hw-card-btn" disabled={busy} onClick={()=>setReject(true)}>Request changes</button>}
         </div>}
         {reviewPreviews&&!reject&&<p className="hw-review-note">{state.tripo?'Approval starts one paid Tripo head scan with your paired assistant.':'Approval unlocks Body, Head, Hair and Clothing.'}</p>}
         {review&&<div className={'hw-card-decision'+(reviewPreviews&&!reject?' hw-review-actions':'')}>
@@ -461,10 +490,10 @@ export function NodeCard({node,state,imageUrl,act,notify,busy,downloadScan,phase
               <Check size={14}/>{reviewPreviews?'Approve 10 views':id==='result'?'Approve character':'Approve'}</button>
           </>}
         </div>}
-        <Composer placeholder={review&&reject?'Describe the changes you want…':
+        <Composer placeholder={rejecting?'Describe the changes you want…':
             phase==='rejected'?'Add feedback for the next fit…':'Message the agent…'}
-            requireText={review&&reject} disabled={busy} submitLabel={review&&reject?(reviewPreviews?'Send request':'Reject'):'Send'}
-            onSubmit={({text,files})=>act({type:review&&reject?'reject':'message',nodeId:id,text,files})}/>
+            requireText={rejecting} disabled={busy} submitLabel={rejecting?(reviewPreviews?'Send request':'Reject'):'Send'}
+            onSubmit={({text,files})=>act({type:rejecting?'reject':'message',nodeId:id,text,files,...(rejecting&&reopen&&{reviewImage:outputs['review-sheet']})})}/>
       </div>}
     </>}
     {viewer&&<Viewer {...viewer} imageUrl={imageUrl} close={()=>setViewer(null)} reviewImage={reviewingFit?sheet:draft}>

@@ -25,11 +25,13 @@ description: 针对照片、图画、扫描、姿势和动作，规划、拟合�
 | 依据或症状 | 第一步 |
 | --- | --- |
 | 站立全身、比例或多个身体视图 | [身体](../humanoit-body/SKILL.md)。正面、侧面和后斜方一起检查。 |
+| 胡须、小胡子、胡茬或面部毛发缺口 | [照片胡须拟合](../humanoit-hair/references/beard.md)。先拟合头部和嘴唇，在两个视图中比较发根来源和重新打开后的毛发。 |
 | 发型、发际线、分缝、发束走向、染色或头发动态 | [头发](../humanoit-hair/SKILL.md)。在看单个发束和光泽之前，先检查正面和侧面的整体大小、轮廓和垂肩效果。 |
 | 风格化比例、插画头部或写实 / 动漫预览 | [风格化](../humanoit-stylization/SKILL.md)或 `humanoit://stylization`。形状、头部和填充分别选择。 |
 | 线稿、多视图姿势不一致、墨线或插画头发渲染 | [动漫](../humanoit-anime/SKILL.md)。把图画校准、面部绑定和视口填充分开处理。 |
 | 深度不明确、重建或自定义扫描 | [Tripo 与扫描拟合](../humanoit-tripo/SKILL.md)。选择原生目标，并做双向检查。 |
-| 肖像、视线、嘴唇、独立头部或颈部接缝 | [面部](../humanoit-face/SKILL.md)。尽早检查侧面、底面和半程表情。 |
+| 带审核过的 3D 嘴部局部模型的闭合嘴唇 | [拟合嘴唇表面](../humanoit-face/SKILL.md#fit-a-closed-mouth-from-a-3d-patch)。同时匹配正面轮廓、侧面轮廓和曲率，并在完整面部上核实。 |
+| 肖像、视线、独立头部或颈部接缝 | [面部](../humanoit-face/SKILL.md)。尽早检查侧面、底面和半程表情。 |
 | 凹陷、生硬转折、脸颊或下颌底部的阴影 | [平滑](../humanoit-smoothing/SKILL.md)。先分清投影物、材质和表面。 |
 | 手指、交叉、指节或指甲 | [手部](../humanoit-hands/SKILL.md)。比较每个弯折、中性截面和末端视图。 |
 | 脚趾、足弓、站立平衡、脚跟或抬脚 | [脚部](../humanoit-feet/SKILL.md)。把膝盖、鞋底和部分受力也算进来。 |

@@ -7,6 +7,8 @@ import {existsSync} from 'node:fs'
 import {join,relative,sep} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {zipSync} from 'fflate'
+import {build} from 'esbuild'
+import {plan} from '../scripts/local-setup.mjs'
 import {stageShared} from '../companion/build.mjs'
 import {models} from '../services/package-catalog.mjs'
 import {serverMessages,translateStrings} from './zh/strings.mjs'
@@ -21,8 +23,24 @@ await rm(out,{recursive:true,force:true})
 await mkdir(out,{recursive:true})
 await stageShared(stage)
 await cp(from('output/web'),to('output/web'),{recursive:true})
-for(const file of ['web','coffee','donate','usage','usage-page'])await cp(from('deploy',file+'.mjs'),to('deploy',file+'.mjs'))
+for(const file of ['web','coffee','donate','usage','usage-page','release-assets'])await cp(from('deploy',file+'.mjs'),to('deploy',file+'.mjs'))
 await cp(from('portable/launch.mjs'),to('portable/launch.mjs'))
+// The character loader, the official download routine and the library reader
+// in one module, with their dependencies.
+await build({absWorkingDir:root,entryPoints:[from('portable/character-entry.mjs')],outfile:to('portable/character.mjs'),
+  bundle:true,platform:'node',format:'esm',target:'node22.12',logLevel:'warning',
+  // The map baker starts copies of itself as workers. Keep Companion's own
+  // copy of it as a separate file instead of folding it into this module.
+  plugins:[{name:'map-baker',setup(build){
+    build.onResolve({filter:/character-maps\/index\.mjs$/},()=>({path:'../services/character-maps/index.mjs',external:true}))
+  }}],
+  banner:{js:"import {createRequire as createBundleRequire} from 'node:module';const require=createBundleRequire(import.meta.url);"}})
+// The character files this editor was tested with. Each user downloads them
+// from humanoit.dev after agreeing to Epic's terms. None are in the ZIP.
+const pinned=JSON.parse(await readFile(from('portable/character.json'),'utf8'))
+const bytes0=Object.values(plan(pinned)).flat().reduce((sum,entry)=>sum+entry.bytes,0)
+if(pinned.summary?.bytes!==bytes0)throw Error('portable/character.json has a wrong summary.')
+await cp(from('portable/character.json'),to('portable/character.json'))
 
 // The separate Companion archive is not needed, because the launcher already
 // runs Companion.
@@ -96,7 +114,7 @@ const packed=Object.keys(files).filter(key=>/\.(webp|png|jpe?g|gif|avif)$/i.test
 const foreign=packed.filter(key=>!own.delete(digest(files[key][0]))&&!key.includes('/public/hair-bust/')&&!key.includes('/output/web/hair-bust/'))
 if(foreign.length)throw Error('Unknown images in the package:\n'+foreign.join('\n'))
 if(own.size)throw Error('Missing interface images:\n'+[...own.values()].join('\n'))
-const zip=join(out,'Humanoit-zh-CN-v'+version+'-r'+zhEdition+'-Windows-x64.zip')
+const zip=join(out,'Humanoit-zh-CN-v'+version+(zhEdition>1?'-r'+zhEdition:'')+'-Windows-x64.zip')
 await writeFile(zip,zipSync(files))
 const longest=Object.keys(files).reduce((a,b)=>b.length>a.length?b:a)
 console.log(Object.keys(files).length+' files, '+(bytes/1e6).toFixed(1)+' MB, zip '+((await stat(zip)).size/1e6).toFixed(1)+' MB; longest path '+longest.length+' '+longest)

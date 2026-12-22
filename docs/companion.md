@@ -1,6 +1,6 @@
 # Humanoit Companion
 
-The website and [local editor](http://localhost:5848/editor) both require Companion to prepare character files on your computer. Companion also runs cloth simulation and 3D hair generation on your GPU when supported. Projects stay in a browser-selected folder. The static server serves the browser app and installer downloads.
+The [local browser preview](packages.md#browser-preview) opens Petite without Companion. Companion runs native tools such as cloth simulation and 3D hair generation on supported hardware. Projects stay in a browser-selected folder unless you [serve one from Companion](#serve-a-projects-folder).
 
 ## First use
 
@@ -11,7 +11,7 @@ If you missed the prompt or blocked access in Chrome, click the sliders icon bes
 1. In Chrome or Edge, choose **Copy AI instructions** and paste them into an assistant that can run commands on this computer. Or choose **Copy Terminal command** on Mac or **Copy PowerShell command** on Windows, paste it into that app and press Enter. If the browser blocks copying, copy the selected text manually.
 2. Leave the installer running. It checks the ZIP against the editor’s SHA-256 digest, sets up Node.js and local tools if needed, and starts Companion. Only run commands from an editor you trust. Use **Show command** to inspect the command first. The editor checks for Companion automatically.
 3. Return to the editor. Click **Connect**, allow pop-ups for the trusted site if prompted, verify the exact editor address in the companion window, then select **Allow connection**. The editor resumes the pending operation when its dependencies are ready. The editor needs Companion to display even the default character. The startup dialog stays open until you connect. You can dismiss later prompts without leaving an open workspace.
-4. Review the editor file list and click **Download**. The dialog shows the installer size and the maximum editor file download separately. Node.js and Python tools download separately if needed. Companion downloads and verifies the publisher inputs. See [prerequisites](packages.md#what-a-new-computer-still-needs). Choose a Projects folder in **Open** or **Save As**.
+4. In editions that use a Companion character pack, review the editor file list and click **Download**. The dialog shows the installer size and the maximum editor file download separately. Node.js and Python tools download separately if needed. Companion downloads and verifies the publisher inputs. See [prerequisites](packages.md#what-a-new-computer-still-needs). Choose a Projects folder in **Open** or **Save As**.
 5. Use **Check this computer** in Companion settings to test each native service with small samples. Ordinary editing does not run those tests. The first test may compile kernels. The companion remembers successful tests for one minute and failed ones for two seconds. If setup is incomplete, follow the dialog and use **Check again**.
 6. With **Remember this connection** enabled, this browser reconnects after refreshes and restarts until you choose **Disconnect** in **Settings → Integrations → Companion**. Disconnect revokes this approval and ends the bundled MCP session. Clearing site data, changing browser profiles or using another editor address requires a new approval. Submitted provider jobs can still finish and incur charges. Press **Ctrl+C** in the terminal to stop Companion for every tab.
 
@@ -19,9 +19,9 @@ If you missed the prompt or blocked access in Chrome, click the sliders icon bes
 
 If Companion stops, the editor shows **Start Companion again**. Use either copy button or the restart command printed in the terminal. The command verifies the installed release and starts it without downloading it again. It resumes unfinished tool setup when needed. Leave that terminal open. The editor reconnects automatically with a valid saved approval and never resubmits an interrupted job.
 
-When you open a workspace, the editor checks the connected CLI against its release manifest before mounting packages. The CLI verifies and installs an update in a separate release directory, reloads its services and reconnects the tab using its existing approval. Active jobs defer the update until the next workspace. An interrupted or invalid update leaves the running release available.
+When a feature connects to Companion, the editor checks package compatibility and the minimum security revision. Optional features check their own API when you use them. A different ZIP checksum, a new guide or an editor change alone never requires an update. If a newer capability is required, the editor requests the verified release. The CLI verifies and installs an update in a separate release directory, reloads its services and reconnects the tab using its existing approval. Active jobs defer the update until the next request for that capability. An interrupted or invalid update leaves the running release available.
 
-The official CLI checks the manifest directly at `https://humanoit.dev/companion/manifest.json` and verifies the archive and installed files. Local development uses a separate channel. `npm run dev` stages the local build under `~/Humanoit/Companion/.local`. A page on localhost can request only the staged digest. The CLI never takes a URL or command from a tab.
+The official CLI checks the manifest directly at `https://humanoit.dev/companion/manifest.json` and verifies the archive and installed files. Local development uses a separate channel. Both `npm run dev` and `npm run build:web` stage the local build under `~/Humanoit/Companion/.local`. A page on localhost can request only the staged digest. The CLI never takes a URL or command from a tab.
 
 If you see **Update Humanoit Companion**, finish active jobs and choose **Copy update command**. Press **Ctrl+C** in the terminal running Companion, run the copied command, leave it open and choose **Check again**. Reconnect if prompted. Older CLIs need this one-time upgrade. **Continue for now** keeps compatible features available. Source checkouts and standalone native launchers have a separate release lifecycle. The installer adds no login item. Previous releases, projects and private packages stay on disk.
 
@@ -43,8 +43,22 @@ Your own files stay where they are, whatever `HUMANOIT_HOME` is set to, so movin
 
 | Location | Contents |
 | --- | --- |
-| `~/Humanoit/Projects` | Projects saved by the local dev server |
+| `~/Humanoit/Projects`, or `HUMANOIT_PROJECTS` if set | Projects saved by the local dev server, and by the web editor when Companion serves the folder |
 | `~/Library/Application Support/Humanoit/api-keys.json` (Mac), `%LOCALAPPDATA%\Humanoit\api-keys.json` (Windows), `~/.config/humanoit/api-keys.json` (Linux) | Provider keys |
+
+### Serve a Projects folder
+
+The web editor normally asks you to pick a Projects folder in the browser. A headless browser cannot open that picker. Set `HUMANOIT_PROJECTS` to an absolute path, then start Companion from the same terminal with the restart command it printed. It serves that folder instead.
+
+```sh
+export HUMANOIT_PROJECTS="$HOME/Humanoit/Projects"
+```
+
+In PowerShell use `$env:HUMANOIT_PROJECTS="$HOME\Humanoit\Projects"`. The browser still needs one approved connection. Turn on **Remember this connection** so later headless runs reuse it.
+
+While no browser folder is connected, the editor lists, opens, saves and exports through Companion. A folder chosen in the browser always takes priority. `humanoit_inspect` reports the current one as `"projects":{"source":"companion","writable":true}`.
+
+This is off by default. When it is on, every editor you approve or already approved can list, read and save project files in that one folder, read its meshes and **Hairstyles**, and write new GLB exports. It cannot browse subfolders or replace an existing export. Companion never sends the folder’s path to the page.
 
 Earlier versions used `~/Library/Application Support/Humanoit/safe-hair` (Mac) or `%LOCALAPPDATA%\Humanoit\safe-hair` (Windows) for the hair runtime, `~/.local/share/ultrahuman/cloth-bake` (Mac) or `%LOCALAPPDATA%\Humanoit\cloth-bake` (Windows) for the cloth solver, `~/.cache/forma/cloth`, `~/.forma/hair-jobs` and `~/Library/Logs/Humanoit`. Without `HUMANOIT_HOME`, Companion keeps using such a folder while the new one is missing, so nothing has to move.
 
@@ -90,9 +104,9 @@ The optional runtime stays in `~/Humanoit/Runtimes/safe-hair`. Close Companion b
 
 Review the [SAFE-Hair notices](../public/licenses/SAFE-Hair.txt). The reference head and scalp roots come from Liwen Hu, Chongyang Ma, Linjie Luo and Hao Li, *Single-View Hair Modeling Using a Hairstyle Database* (2015). [USC-HairSalon](https://huliwenkidkid.github.io/liwenhu.github.io/) prohibits redistribution and requires citation and forwarding of public reports or papers to the principal investigator on release. The [SAFE-Hair weights](https://huggingface.co/WANGAndyYucheng/SAFE-Hair) and [face parser](https://huggingface.co/jonathandinu/face-parsing#license-and-citation) have additional terms.
 
-**Cloth** requires a separate setup. Open the installed release directory printed by Companion. On Mac install uv and Xcode Command Line Tools, then run `sh scripts/cloth-bake/setup.sh`. On Windows install Git, uv and Visual Studio Build Tools with Desktop development with C++ and the Windows SDK. Run `node companion/windows/setup.mjs` in an x64 Visual Studio Developer PowerShell. These are developer preview prerequisites. Setup fetches pinned NeDO sources and Python packages and builds a local accelerator. Wait for running cloth jobs to finish before setup.
+**Cloth** requires a separate setup. Open the installed release directory printed by Companion. On Mac install uv and Xcode Command Line Tools, then run `sh scripts/cloth-bake/setup.sh`. On Windows install Git and uv, then run `node companion\windows\setup.mjs` in PowerShell. You don't need Visual Studio. Setup fetches pinned NeDO sources and Python packages. On Windows it installs NeDO's official prebuilt accelerator and a pinned Zig compiler (about 100 MB) from PyPI for Humanoit's contact library. On Mac it builds both with Xcode Command Line Tools. Wait for running cloth jobs to finish before setup.
 
-From source use `npm run setup:cloth` on macOS or `scripts/cloth-bake/setup-windows.ps1` from an x64 Visual Studio Developer PowerShell on Windows. The solver directory is `~/Humanoit/Runtimes/cloth-bake`. Setup keeps uv's cache and the Python it downloads in the same folder. Set `HUMANOIT_HOME` or `FORMA_NEDO_HOME` consistently for setup and launch to change it.
+From source use `npm run setup:cloth` on macOS or `scripts/cloth-bake/setup-windows.ps1` on Windows. The solver directory is `~/Humanoit/Runtimes/cloth-bake`. Setup keeps uv's cache and the Python it downloads in the same folder. Set `HUMANOIT_HOME` or `FORMA_NEDO_HOME` consistently for setup and launch to change it.
 
 **Experimental CUDA graph update (pattern garments only).** To also run the learned update on NVIDIA GPUs, install a [CUDA build of PyTorch](https://pytorch.org/get-started/locally/) in the cloth solver's core `venv` (not the Metal environment). Set `HUMANOIT_CUDA_GRAPH=1` before starting Companion. Check the garment probe or job's `device` field for `CUDA graph network`. Unset the variable and restart to revert. Normal setup does not install or import PyTorch.
 
@@ -144,16 +158,23 @@ For the official site, see [usage reporting](usage.md) for the persistent volume
 
 ## Build and verify
 
-Run `npm ci`. For a source preview, start `npm run companion` alongside `npm run preview:web` after building the web editor. The default allowed origins are HTTP on localhost or 127.0.0.1 at ports 5848, 5850 and 5872. An extra origin can be specified explicitly with `HUMANOIT_EDITOR_ORIGIN`.
+Run `npm ci` and prepare the [private preview directory](packages.md#browser-preview). For a local preview, run `npm run build:web` followed by `npm run preview:web`. For features that need Companion, start `npm run companion` on the computer running the browser. Companion accepts HTTP on localhost or 127.0.0.1 at ports 5848, 5850 and 5872 by default. Keep port 5868 on loopback.
 
-The static site build creates the command-line package automatically. For a hosted build, replace the example origin with the dedicated site's exact HTTPS origin, excluding the path and trailing slash.
+For a static container preview, run these commands from the repository root.
+
+```sh
+npm run build:web
+docker build -f deploy/Dockerfile.web -t humanoit-web .
+docker run --rm -p 127.0.0.1:5850:8080 humanoit-web
+```
+
+Open [the editor](http://127.0.0.1:5850/editor) on the host. The [Dockerfile](../deploy/Dockerfile.web) runs `node deploy/web.mjs` with `HUMANOIT_WEB_HOST=0.0.0.0` and `PORT=8080` inside the container. Use that same entry point and environment for a custom image. Both `npm run dev` and `npm run preview:web` serve private preview files and always bind to loopback.
+
+The static container serves the interface only. Loading a character requires [separately configured data sources](packages.md#release-configuration). Keep private preview files out of the image. For a hosted build, specify the dedicated site's exact HTTPS origin without a path or trailing slash.
 
 ```sh
 HUMANOIT_EDITOR_ORIGIN=https://editor.example npm run build:web
-npm run preview:web
 ```
-
-To serve the static editor from a container, build with `npm run build:web` and start `deploy/web.mjs` with `HUMANOIT_WEB_HOST=0.0.0.0` and `PORT` (or build [the static web Dockerfile](../deploy/Dockerfile.web) from the repository root). Publish the container port to an allowed host origin—such as `127.0.0.1:5850`—or build with `HUMANOIT_EDITOR_ORIGIN` set to the exact HTTPS origin. Both `npm run dev` and Companion intentionally stay bound to `127.0.0.1`; run Companion on the host computer alongside the browser rather than exposing port `5868` across a container bridge.
 
 The web build stages only approved service files, dependencies and notices. It emits a versioned archive and a manifest under `output/web/companion/`. Serve these with the editor from the same origin. The browser constructs the command locally from its own origin and validated package metadata. The local `npm run dev` build clears any deployment-specific origin.
 

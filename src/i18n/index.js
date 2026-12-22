@@ -6,7 +6,7 @@
 // An unknown string stays in English instead of breaking a control.
 // The language setting in src/app/i18n turns it on and off, so the page can
 // return to the original text at any time.
-import dictionary from './zh-CN.json'
+import dictionary from './zh-CN.json' with {type:'json'}
 
 const {exact,patterns,heads,words}=dictionary
 const lower=new Map()

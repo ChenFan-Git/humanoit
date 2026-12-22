@@ -2,6 +2,8 @@
 
 当形状已经足够像、可以评判外观，或者同一份几何换了光照就显得不对时，使用 [portrait-style](../../../scripts/fit/portrait-style.mjs)。该对比在隔离的本地 Chrome 会话中运行，以 Petite 起始模板为基础，头发隐藏。每一行都有一个可导入的私有项目。用户的编辑器、项目和资源库不受影响。
 
+闭合嘴唇如果已有审核过的 3D 局部模型，请[先拟合几何](../SKILL.md#fit-a-closed-mouth-from-a-3d-patch)，之后的外观处理中不要再使用 `lip-shape`。
+
 向导的 `fitPortrait` 把 `lip-shape`（只改形状）与 `lips`（只改表面）分开。这个私有命令行工具在 `lip-shape` 试验中同时处理两者。采用胜出的形状之前，请单独比较色调。
 
 ## 选择输入

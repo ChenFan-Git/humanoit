@@ -15,8 +15,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Humanoit 中文版启动器")]
 [assembly: AssemblyProduct("Humanoit 中文版")]
 [assembly: AssemblyDescription("启动本机的 Humanoit 编辑器和 Companion")]
-[assembly: AssemblyVersion("1.1.0.2")]
-[assembly: AssemblyFileVersion("1.1.0.2")]
+[assembly: AssemblyVersion("1.2.0.1")]
+[assembly: AssemblyFileVersion("1.2.0.1")]
 
 static class Program {
   const string Id = "Local\\HumanoitZhLauncher";
@@ -41,11 +41,12 @@ class Launcher : Form {
   readonly string log = Path.Combine(Path.GetTempPath(), "Humanoit中文版-运行日志.txt");
   readonly Label status = new Label(), detail = new Label();
   readonly Button open = new Button(), quit = new Button();
+  LinkLabel terms, credits;
   readonly object gate = new object();
   IntPtr job;
   Process node;
   string url, failure;
-  bool closing;
+  bool closing, asking, pointer;
 
   public Launcher(EventWaitHandle signal) {
     AutoScaleDimensions = new SizeF(96, 96);
@@ -69,7 +70,12 @@ class Launcher : Form {
 
     Style(open, "打开编辑器", 24, Color.FromArgb(204, 120, 92), Color.FromArgb(28, 26, 24));
     open.Enabled = false;
-    open.Click += delegate { if (failure != null) Show(log); else OpenEditor(); };
+    open.MouseDown += delegate { pointer = true; };
+    open.Click += delegate {
+      if (asking) Agree();
+      else if (failure != null) Show(log);
+      else OpenEditor();
+    };
     Style(quit, "停止并退出", 156, Color.FromArgb(58, 52, 47), ForeColor);
     quit.Click += delegate { Close(); };
     var help = new LinkLabel { Text = "使用说明", AutoSize = true, Location = new Point(332, 146),
@@ -78,7 +84,14 @@ class Launcher : Form {
     var official = new LinkLabel { Text = "官方编辑器", AutoSize = true, Location = new Point(332, 169),
       LinkColor = help.LinkColor, ActiveLinkColor = Color.White };
     official.LinkClicked += delegate { Show("https://humanoit.dev/"); };
-    Controls.AddRange(new Control[] { status, detail, open, quit, help, official });
+    // Shown only while asking for agreement before the first download.
+    terms = new LinkLabel { Text = "查看 Epic 条款", AutoSize = true, Location = new Point(24, 126), Visible = false,
+      LinkColor = help.LinkColor, ActiveLinkColor = Color.White };
+    terms.LinkClicked += delegate { Show("https://www.unrealengine.com/eula/unrealengine"); };
+    credits = new LinkLabel { Text = "许可与署名", AutoSize = true, Location = new Point(132, 126), Visible = false,
+      LinkColor = help.LinkColor, ActiveLinkColor = Color.White };
+    credits.LinkClicked += delegate { Show(Path.Combine(root, "许可与声明")); };
+    Controls.AddRange(new Control[] { status, detail, open, quit, help, official, terms, credits });
 
     Shown += delegate { Start(); };
     FormClosing += OnClosing;
@@ -145,10 +158,24 @@ class Launcher : Form {
         url = address;
         status.Text = "正在运行";
         detail.Text = "使用编辑器时请保持此窗口打开（可以最小化）。\n" +
-          "首次使用：点“新建项目”→“连接”→“允许连接”，再按提示下载角色文件（约 185 MB）。";
+          "面部识别、小腿解剖等功能第一次使用时，会自动从 humanoit.dev 下载所需文件。";
+        open.Text = "打开编辑器";
         open.Enabled = true;
         OpenEditor();
       });
+    } else if (e.Data.StartsWith("@terms ")) {
+      long bytes;
+      long.TryParse(e.Data.Substring(7).Trim(), out bytes);
+      Ui(delegate { AskTerms(bytes); });
+    } else if (e.Data.StartsWith("@progress ")) {
+      var parts = e.Data.Substring(10).Split(' ');
+      long done, total;
+      if (parts.Length == 2 && long.TryParse(parts[0], out done) && long.TryParse(parts[1], out total))
+        Ui(delegate {
+          status.Text = "正在下载角色文件";
+          detail.Text = "正在从官方网站 humanoit.dev 下载到这台电脑，只需下载一次。\n" +
+            "已下载 " + Mb(Math.Min(done, total)) + " / " + Mb(total) + " MB";
+        });
     } else if (e.Data.StartsWith("@note ")) {
       var note = e.Data.Substring(6);
       Ui(delegate { detail.Text = note; });
@@ -158,9 +185,47 @@ class Launcher : Form {
     }
   }
 
+  static string Mb(long bytes) { return (bytes / 1e6).ToString("0.0"); }
+
+  // Epic's terms apply to the MetaHuman data in the character files. Nothing
+  // is downloaded until the user chooses to agree.
+  void AskTerms(long bytes) {
+    asking = true;
+    status.Text = "首次使用：下载角色文件";
+    detail.Text = "角色文件包含 Epic Games 的 MetaHuman 数据，需要你同意 Epic 的条款后才能下载。" +
+      "同意后从官方网站 humanoit.dev 下载约 " + Mb(bytes) + " MB，只需一次。";
+    // Keep the links clear of the text so the terms can always be opened.
+    detail.Height = 64;
+    terms.Visible = credits.Visible = true;
+    terms.BringToFront();
+    credits.BringToFront();
+    open.Text = "同意并下载";
+    open.Enabled = true;
+    WindowState = FormWindowState.Normal;
+    Activate();
+    // A key pressed while this window takes focus must not agree for the user.
+    terms.Focus();
+  }
+
+  void Agree() {
+    asking = false;
+    lock (gate) { try { File.AppendAllText(log, "已同意 Epic 条款（" + (pointer ? "鼠标" : "键盘") + "）\r\n", Encoding.UTF8); } catch (IOException) { } }
+    terms.Visible = credits.Visible = false;
+    detail.Height = 74;
+    open.Enabled = false;
+    open.Text = "打开编辑器";
+    status.Text = "正在下载角色文件";
+    detail.Text = "正在连接 humanoit.dev…";
+    try { node.StandardInput.WriteLine("agree"); node.StandardInput.Flush(); }
+    catch (Exception e) { Fail("无法开始下载：" + e.Message); }
+  }
+
   void Fail(string message) {
     failure = message;
     url = null;
+    asking = false;
+    terms.Visible = credits.Visible = false;
+    detail.Height = 74;
     status.Text = "没有启动成功";
     detail.Text = message;
     open.Text = "查看日志";

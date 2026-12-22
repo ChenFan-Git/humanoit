@@ -1,0 +1,124 @@
+{
+ "version": 1,
+ "revision": "72b4b9adf080895dcb8b07009205c661cd8893851a5a854e90a6ea7fc4b6527f",
+ "files": {
+  "model.json": {
+   "bytes": 1530766,
+   "sha256": "3d8e74bd82c585ab802c9941c7e5b53a0dd7d665973133085b573b3675cb2527"
+  },
+  "calibration.bin": {
+   "bytes": 5326564,
+   "sha256": "c002cef13dc90e65280a6e2bc950d47aa2d7efec4d11ca0a9319fb10b495db8c"
+  },
+  "body.student": {
+   "bytes": 16826160,
+   "sha256": "13dfcadf9b844d7c2a1fb5689253e275f68eeda70281c1318dc1ab9464b0ab9b"
+  },
+  "face.student": {
+   "bytes": 25630296,
+   "sha256": "a8c51e55ca7fe2ecface5ca3f0e26573aa4e11fc4909035380972661328fb4a0"
+  },
+  "skinning.student": {
+   "bytes": 15491200,
+   "sha256": "2fbae7b132f57e20b05f8d17fbd10390e00ffd6a491e95045b286c2f21c2c26e"
+  },
+  "pose.student": {
+   "bytes": 370432,
+   "sha256": "8baf1b6a09f759f478dba8d4a501ebd71691121ebb1206e70576a9fec8deaa19"
+  },
+  "detail.student": {
+   "bytes": 16151968,
+   "sha256": "02caf4b007958d6f3a24aadde9a6422987c1871d4c117b1c44b059c05ca95d28"
+  },
+  "layout.bin": {
+   "bytes": 2146668,
+   "sha256": "30e97dab24f447cd42e7020dc870b65de8696acbd00128848345bb131dff369f"
+  },
+  "foot.gz": {
+   "bytes": 302418,
+   "sha256": "5a81930dd2a24b729ebb5e9ad29550b6609d8e81bd7f18e19c6b2a69a5447648"
+  },
+  "lining.bin": {
+   "bytes": 9888,
+   "sha256": "a09dcd71d36aa68a847d805e81474785545772ca3cb9a13db583adc2faf23173"
+  },
+  "makeup-Foundation.gz": {
+   "bytes": 545404,
+   "sha256": "c594b99ba7b73486e1faca0474bb422459ccd696eac51ee0605331b1d02f14c5"
+  },
+  "makeup-ThinLiner.gz": {
+   "bytes": 75336,
+   "sha256": "c3ed1029cebd23f680a6d2ed154159b7c58ea592d952ee44583da0dd02095dde"
+  },
+  "makeup-SoftSmokey.gz": {
+   "bytes": 98785,
+   "sha256": "e7b7f94af3ae8114f7fa8179f0f951f03780644cb590d1274098500401da7cab"
+  },
+  "makeup-FullThinLiner.gz": {
+   "bytes": 85480,
+   "sha256": "addb5d60ea2d1d11d487ce02ee09bcfd2a1fb4ae969df7bba05384c274bbab78"
+  },
+  "makeup-CatEye.gz": {
+   "bytes": 98861,
+   "sha256": "74bba6edd716dfda6f52c495926fee3c739fd5d5b33b330635dc898776d0ef76"
+  },
+  "makeup-PandaSmudge.gz": {
+   "bytes": 110031,
+   "sha256": "bcb3c6f1ffffd458a55ad1ef7b4410133eb5e64f186cb8c550708a1d7330ce61"
+  },
+  "makeup-DramaticSmudge.gz": {
+   "bytes": 88118,
+   "sha256": "e7e7f3fddf127262f8f2cbd5b962627f998c0374c0cdcc3e6c97c23121ca550f"
+  },
+  "makeup-DoubleMod.gz": {
+   "bytes": 109217,
+   "sha256": "f9d2a37074f43f1d601477f625f0547d381222213d34a77246e7c3aa3e51243f"
+  },
+  "makeup-ClassicBar.gz": {
+   "bytes": 79873,
+   "sha256": "d47528352323b7b8e0fb8034fad26e5089a8a4b9f812ac54539e2dea4101ea33"
+  },
+  "makeup-Angled.gz": {
+   "bytes": 108327,
+   "sha256": "dc93bf0648ea03bdf6b422eae61984e8021ab96b71566d18f2390732a7ef7bf0"
+  },
+  "makeup-Apple.gz": {
+   "bytes": 117412,
+   "sha256": "eebc6ff8f69eacd4fbf48b93e5047adc84bccefb0a53754c172d2fb60d918125"
+  },
+  "makeup-LowSweep.gz": {
+   "bytes": 142630,
+   "sha256": "dd4d6e92118c24509ceca8a48b52acfcaf278e0af4159f987794c30c3a5768d7"
+  },
+  "makeup-HighCurve.gz": {
+   "bytes": 102278,
+   "sha256": "a1a31ebd76e7e5b447330ef73a369bc8116d0b6e79a7a2d385d8e2a6b5e13bdd"
+  },
+  "makeup-Natural.gz": {
+   "bytes": 33980,
+   "sha256": "4313710f9bf6852378ab5a66edd039527e47e8822a24739c9c6cf35660220270"
+  },
+  "makeup-Hollywood.gz": {
+   "bytes": 33996,
+   "sha256": "1e58ee03c64469cbdb4954785202610f00a6e977dbcd797f642d8d965183c67d"
+  },
+  "makeup-Cupid.gz": {
+   "bytes": 33907,
+   "sha256": "8087a66e1f8d0b15922369c64323a447911aaf2af69ce1a1d56643352f96756e"
+  },
+  "studio/epic.ao": {
+   "bytes": 108824,
+   "sha256": "45fae6d856666de447dc1f170c78439ca537d7037c4b88da5a3ceca59b50f735"
+  },
+  "studio/epic.skin": {
+   "bytes": 108824,
+   "sha256": "11f029f6ff49577c26353040855cf7e218cff5e4e5b3099e994212b723e59513"
+  }
+ },
+ "summary": {
+  "bytes": 83503327,
+  "files": 25,
+  "source": "https://humanoit.dev/character/manifest.json",
+  "pinned": "2026-12-22"
+ }
+}

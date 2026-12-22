@@ -117,7 +117,7 @@ export function readyPage(res){
 <p>使用本机功能时请保持 Humanoit Companion 运行。此标签页可以关闭。</p>`)
 }
 
-export function connectPage(res,query,origins,grants){
+export function connectPage(res,query,origins,grants,projects=false){
   const origin=query.get('origin'),nonce=query.get('nonce')
   const remember=grants.supportsRemember&&query.get('remember')==='1'
   if(query.size!==(remember?3:2)||!origins.has(origin)||!uuid.test(nonce))return res.writeHead(400).end()
@@ -127,7 +127,7 @@ export function connectPage(res,query,origins,grants){
   // restricted to UUID/base64url characters. The URL never carries a grant.
   page(res,`<h1>允许此编辑器连接？</h1>
 <code>${origin}</code>
-<p>此网站可以烘焙布料和语音、在本地处理头发，并更改你的服务商设置。它可以读取经过校验的角色资源包，并安装模型或头发软件。AI 工具可能会将图片发送给 Google 或 Tripo，并产生费用。</p>
+<p>此网站可以烘焙布料和语音、在本地处理头发，并更改你的服务商设置。它可以读取经过校验的角色资源包，并安装模型或头发软件。AI 工具可能会将图片发送给 Google 或 Tripo，并产生费用。${projects?'它还可以列出、读取和保存 Companion 所设“项目”文件夹中的项目和导出文件。':''}</p>
 <p role="status">请只允许你信任的网站。${remember?'在你于 Humanoit 中选择“断开连接”之前，Companion 重启后此浏览器可以自动重新连接。':'断开连接、退出 Companion 或临时会话过期后，访问权限即失效。'}</p>
 <footer><button id="cancel">取消</button><button id="allow">允许连接</button></footer>`,`
 const allow=document.querySelector('#allow')

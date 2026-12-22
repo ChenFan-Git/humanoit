@@ -8,7 +8,7 @@ import './companion-dialog.css'
 function setup(key,platform){
   if(key==='voice')return 'Check the models, face mapping and .venv in Humanoit/PrivateAssets/Speech inside your home folder.'
   if(key!=='garment'&&key!=='cloth')return ''
-  if(platform==='windows')return 'In the installed Companion folder, run node companion/windows/setup.mjs from an x64 Visual Studio Developer PowerShell. Setup requires Git, uv and the C++ build tools.'
+  if(platform==='windows')return 'In the installed Companion folder, run node companion/windows/setup.mjs in PowerShell. Setup requires Git and uv.'
   return 'In the installed Companion folder, run sh scripts/cloth-bake/setup.sh. Setup requires Git, uv and C++ build tools.'+
     (platform==='macos'&&key==='garment'?' Pattern baking on Mac requires Apple silicon.':'')
 }
@@ -27,7 +27,7 @@ export function commandPanel(install,{onCopy,update=false}={}){
   const preview=h('details','companion-preview',summary,field)
   const files=Math.ceil(editorFileSize().total/1e6)
   const meta=div('companion-size',
-    span('',(size/1e6).toFixed(1)+' MB installer + up to '+files+' MB of editor files after approval'),
+    span('',(size/1e6).toFixed(1)+' MB installer'+(files?' + up to '+files+' MB of editor files after approval':'')),
     span('','Node.js and Python tools download separately if needed.'))
   const panel=div('companion-install',div('companion-build',!update&&ai,shell),guide,
     div('companion-details',update?span('',(size/1e6).toFixed(1)+' MB installer · keeps existing packages'):meta,preview))

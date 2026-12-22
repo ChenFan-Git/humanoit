@@ -11,8 +11,8 @@
 | | 官方版 | 中文整合版 |
 | --- | --- | --- |
 | 使用方式 | 打开 [humanoit.dev](https://humanoit.dev/)，或用命令行在本机运行 | Windows 上解压后双击 EXE，在本机运行 |
-| 版本 | 1.2.0，持续更新 | 以 1.1.0 之后、仍可在本机独立运行的版本为基础，加入了部分后续更新 |
-| 中文 | 可在设置中切换，覆盖常用面板 | 默认中文，7600 多条译文，包括专业工具、报错和 AI 助手说明，也能切回英文 |
+| 版本 | 持续更新 | 基于官方 1.2.0 |
+| 中文 | 可在设置中切换，覆盖常用面板 | 默认中文，8700 多条译文，包括专业工具、报错和 AI 助手说明，也能切回英文 |
 | 中文教程 | 快速入门一页 | 11 篇，随包附带 |
 | 运行环境 | 网页版不需要，本机运行要准备 Node.js | Node.js 和 Python 已经打包在内 |
 
@@ -22,16 +22,16 @@
 
 ## 下载和启动
 
-1. 打开本仓库首页右侧的 **Releases**，下载 `Humanoit-zh-CN-v1.1.0-r2-Windows-x64.zip`。
+1. 打开本仓库首页右侧的 **Releases**，下载 `Humanoit-zh-CN-v1.2.0-Windows-x64.zip`。
 2. **完整解压**到较短的路径，例如 `D:\Humanoit`。
-3. 双击 **启动 Humanoit 中文版.exe**，几秒后会用 Chrome 或 Edge 打开编辑器。
-4. 第一次使用时点 **新建项目 → 连接 → 允许连接**，阅读条款后下载角色文件，最多约 185 MB。
+3. 双击 **启动 Humanoit 中文版.exe**。
+4. 第一次启动时，启动器会显示 Epic Games 的条款。阅读后点 **同意并下载**，从 humanoit.dev 下载约 84 MB 的角色文件。下载完会自动用 Chrome 或 Edge 打开编辑器，以后启动只要几秒。
 
 <p align="center"><img src="../docs/zh-CN/images/launcher.webp" width="436" alt="启动器窗口，显示“正在运行”"></p>
 
 需要 64 位 Windows 10 或 11，以及桌面版 Chrome 或 Edge。启动器没有购买代码签名证书，Windows 可能会弹出提醒，请先确认文件来自本仓库。
 
-角色文件来自 Epic Games 等发布方，按条款不能转发，所以不在压缩包里，由每个人的电脑直接下载。完整说明见 [使用说明](../docs/zh-CN/使用说明.md)。
+角色文件包含 Epic Games 的 MetaHuman 数据，按条款不能转发，所以不在压缩包里。经原作者同意，启动器会在你同意条款后，把它们从 humanoit.dev 下载到你的电脑。面部识别、小腿解剖等功能第一次使用时，也会自动下载所需的文件。完整说明见 [使用说明](../docs/zh-CN/使用说明.md)。
 
 ## 能做什么
 
@@ -66,11 +66,11 @@ npm run package:zh-cn
 
 ## 致谢
 
-- [Avetis Zakharyan](https://github.com/azakhary) 和 [Humanoit 贡献者](https://github.com/azakhary/humanoit/graphs/contributors)：编辑器本身，以及这一版加入的新功能
+- [Avetis Zakharyan](https://github.com/azakhary) 和 [Humanoit 贡献者](https://github.com/azakhary/humanoit/graphs/contributors)：编辑器本身和 1.2.0 的全部新功能。原作者还同意这个版本从 humanoit.dev 下载角色和资源库文件
 - 官方简体中文界面的译者 [@trsoliu](https://github.com/trsoliu)（[#17](https://github.com/azakhary/humanoit/pull/17)）和 [@HYQ-MSY](https://github.com/HYQ-MSY)（[#51](https://github.com/azakhary/humanoit/pull/51)）：语言切换功能和官方译文
 
 ## 许可
 
 Humanoit 的原创代码和文档使用 [MIT 许可证](../LICENSE)，版权归 Avetis Zakharyan 和 Humanoit 贡献者所有。这里新增的翻译和启动程序同样使用 MIT 许可证。
 
-原项目的模型、数据、美术素材和品牌**不在** MIT 许可范围内。原作者同意这个版本使用 Humanoit 的名称、标志和自有界面图片（[Issue #47](https://github.com/azakhary/humanoit/issues/47)）。第三方组件也有各自的条款，详见 [LICENSES.md](../LICENSES.md) 和它的 [中文参考译文](../docs/zh-CN/许可清单译文.md)。
+原项目的模型、数据、美术素材和品牌**不在** MIT 许可范围内。原作者同意这个版本使用 Humanoit 的名称、标志和自有界面图片，并同意在用户接受条款后从 humanoit.dev 下载角色和资源库文件（[Issue #47](https://github.com/azakhary/humanoit/issues/47)）。第三方组件也有各自的条款，详见 [LICENSES.md](../LICENSES.md) 和它的 [中文参考译文](../docs/zh-CN/许可清单译文.md)。
